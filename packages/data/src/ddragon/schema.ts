@@ -23,6 +23,11 @@ export const DdragonChampionFileSchema = z.object({
 });
 export type DdragonChampionFile = z.infer<typeof DdragonChampionFileSchema>;
 
+/** Only the names from a non-English champion.json; everything else comes from en_US. */
+export const DdragonNamesFileSchema = z.object({
+  data: z.record(z.string(), z.object({ id: z.string().min(1), name: z.string().min(1) })),
+});
+
 /**
  * A champion as fetched from Data Dragon. It has no release year (Data Dragon
  * doesn't provide one) and no curated tags; those get merged in later to make
