@@ -1,6 +1,8 @@
+import { DDRAGON_LOCALE, LOCALES, type Locale, type LocalizedName } from "../schema/index.js";
 import {
   DdragonChampionFileSchema,
   DdragonDatasetSchema,
+  DdragonNamesFileSchema,
   DdragonVersionsSchema,
   type DdragonDataset,
 } from "./schema.js";
@@ -46,10 +48,27 @@ export async function getLatestVersion(fetchFn: typeof fetch = fetch): Promise<s
   return versions[0]!;
 }
 
+/** Champion names for one non-English locale, keyed by champion id. */
+async function getLocaleNames(
+  fetchFn: typeof fetch,
+  version: string,
+  locale: Locale,
+): Promise<Map<string, string>> {
+  const file = DdragonNamesFileSchema.parse(
+    await getJson(
+      fetchFn,
+      `${BASE_URL}/cdn/${version}/data/${DDRAGON_LOCALE[locale]}/champion.json`,
+    ),
+  );
+  return new Map(Object.values(file.data).map((champion) => [champion.id, champion.name]));
+}
+
 /**
- * Downloads the English champion list for a patch and returns a validated,
- * deterministic dataset: champions sorted by id and no timestamps, so
- * re-running for the same patch gives identical output.
+ * Downloads the champion list for a patch (English for the stats, all 8
+ * locales for the names) and returns a validated, deterministic dataset:
+ * champions sorted by id and no timestamps, so re-running for the same patch
+ * gives identical output. A champion missing from a locale falls back to its
+ * English name.
  */
 export async function fetchDdragonDataset(
   options: FetchDdragonOptions = {},
@@ -61,11 +80,27 @@ export async function fetchDdragonDataset(
     await getJson(fetchFn, `${BASE_URL}/cdn/${version}/data/en_US/champion.json`),
   );
 
+  const otherLocales = LOCALES.filter((locale) => locale !== "en");
+  const localeNames = new Map(
+    await Promise.all(
+      otherLocales.map(
+        async (locale) => [locale, await getLocaleNames(fetchFn, version, locale)] as const,
+      ),
+    ),
+  );
+
   const champions = Object.values(file.data)
     .map((champion) => ({
       id: champion.id,
       key: champion.key,
-      name: { en: champion.name },
+      name: Object.fromEntries(
+        LOCALES.map((locale) => [
+          locale,
+          locale === "en"
+            ? champion.name
+            : (localeNames.get(locale)?.get(champion.id) ?? champion.name),
+        ]),
+      ) as LocalizedName,
       roles: champion.tags,
       resource: normalizeResource(champion.partype),
       attackRange: champion.stats.attackrange,

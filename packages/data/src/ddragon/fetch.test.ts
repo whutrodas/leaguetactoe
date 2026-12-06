@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
+import { DDRAGON_LOCALE, LOCALES } from "../schema/index.js";
 import { fetchDdragonDataset, getLatestVersion } from "./fetch.js";
 
 const entry = (id: string, overrides: Record<string, unknown> = {}) => ({
@@ -13,15 +14,33 @@ const entry = (id: string, overrides: Record<string, unknown> = {}) => ({
   ...overrides,
 });
 
-/** A fake fetch serving versions.json and champion.json, recording requested URLs. */
-function fakeFetch(data: Record<string, unknown>, versions = ["16.2.1", "16.1.1"]) {
+/**
+ * A fake fetch serving versions.json and champion.json for every locale,
+ * recording requested URLs. Non-English locales return "<id> (<locale>)" as the
+ * name unless `localized` overrides the file for that locale.
+ */
+function fakeFetch(
+  data: Record<string, unknown>,
+  versions = ["16.2.1", "16.1.1"],
+  localized: Record<string, Record<string, unknown>> = {},
+) {
   const urls: string[] = [];
   const impl = vi.fn(async (input: string | URL | Request) => {
     const url = String(input);
     urls.push(url);
     if (url.endsWith("/api/versions.json")) return Response.json(versions);
-    if (url.includes("/data/en_US/champion.json")) {
-      return Response.json({ version: versions[0], data });
+    const locale = /\/data\/([a-z]{2}_[A-Z]{2})\/champion\.json$/.exec(url)?.[1];
+    if (locale === "en_US") return Response.json({ version: versions[0], data });
+    if (locale) {
+      const names =
+        localized[locale] ??
+        Object.fromEntries(
+          Object.entries(data).map(([key, value]) => {
+            const { id } = value as { id: string };
+            return [key, { id, name: `${id} (${locale})` }];
+          }),
+        );
+      return Response.json({ version: versions[0], data: names });
     }
     return new Response("not found", { status: 404, statusText: "Not Found" });
   });
@@ -40,7 +59,7 @@ describe("fetchDdragonDataset", () => {
     const { fetch, urls } = fakeFetch({ Ahri: entry("Ahri") });
     const dataset = await fetchDdragonDataset({ fetch });
     expect(dataset.version).toBe("16.2.1");
-    expect(urls.at(-1)).toBe(
+    expect(urls).toContain(
       "https://ddragon.leagueoflegends.com/cdn/16.2.1/data/en_US/champion.json",
     );
   });
@@ -49,8 +68,9 @@ describe("fetchDdragonDataset", () => {
     const { fetch, urls } = fakeFetch({ Ahri: entry("Ahri") });
     const dataset = await fetchDdragonDataset({ fetch, version: "16.1.1" });
     expect(dataset.version).toBe("16.1.1");
-    expect(urls).toHaveLength(1);
-    expect(urls[0]).toContain("/cdn/16.1.1/");
+    expect(urls).not.toContain("https://ddragon.leagueoflegends.com/api/versions.json");
+    expect(urls).toHaveLength(8);
+    expect(urls.every((url) => url.includes("/cdn/16.1.1/"))).toBe(true);
   });
 
   it("maps Data Dragon fields to the dataset shape", async () => {
@@ -61,12 +81,43 @@ describe("fetchDdragonDataset", () => {
     expect(ahri).toEqual({
       id: "Ahri",
       key: "103",
-      name: { en: "Ahri" },
+      name: {
+        en: "Ahri",
+        ko: "Ahri (ko_KR)",
+        zh: "Ahri (zh_CN)",
+        ja: "Ahri (ja_JP)",
+        fr: "Ahri (fr_FR)",
+        es: "Ahri (es_ES)",
+        pt: "Ahri (pt_BR)",
+        tr: "Ahri (tr_TR)",
+      },
       roles: ["Mage", "Assassin"],
       resource: "Mana",
       attackRange: 550,
       icon: "Ahri.png",
     });
+  });
+
+  it("requests all 8 locales", async () => {
+    const { fetch, urls } = fakeFetch({ Ahri: entry("Ahri") });
+    await fetchDdragonDataset({ fetch });
+    const locales = urls
+      .map((url) => /\/data\/(\w+)\/champion\.json$/.exec(url)?.[1])
+      .filter(Boolean)
+      .sort();
+    expect(locales).toEqual(Object.values(DDRAGON_LOCALE).sort());
+  });
+
+  it("falls back to the English name for a champion missing from a locale", async () => {
+    const { fetch } = fakeFetch({ Ahri: entry("Ahri"), Lux: entry("Lux") }, undefined, {
+      ko_KR: { Ahri: { id: "Ahri", name: "아리" } },
+    });
+    const { champions } = await fetchDdragonDataset({ fetch });
+    expect(champions.find((c) => c.id === "Ahri")?.name.ko).toBe("아리");
+    expect(champions.find((c) => c.id === "Lux")?.name.ko).toBe("Lux");
+    for (const champion of champions) {
+      expect(Object.keys(champion.name).sort()).toEqual([...LOCALES].sort());
+    }
   });
 
   it.each(["", "None"])('normalizes the resource %j to "Manaless"', async (partype) => {
