@@ -15,7 +15,9 @@
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run --passWithNoTests",
-    "fetch:ddragon": "npm run build -w @leaguetactoe/shared -w @leaguetactoe/data && node dist/cli/fetch-ddragon.js"
+    "fetch:ddragon": "npm run build -w @leaguetactoe/shared -w @leaguetactoe/data && node dist/cli/fetch-ddragon.js",
+    "refresh:data": "npm run fetch:ddragon && npm run fetch:skins",
+    "fetch:skins": "npm run build -w @leaguetactoe/shared -w @leaguetactoe/data && node dist/cli/fetch-skins.js"
   },
   "dependencies": {
     "@leaguetactoe/shared": "*",

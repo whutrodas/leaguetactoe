@@ -1,3 +1,4 @@
+import { getJson } from "../http.js";
 import { DDRAGON_LOCALE, LOCALES, type Locale, type LocalizedName } from "../schema/index.js";
 import {
   DdragonChampionFileSchema,
@@ -14,21 +15,6 @@ export interface FetchDdragonOptions {
   version?: string;
   /** Injectable for tests. Defaults to the global fetch. */
   fetch?: typeof fetch;
-}
-
-async function getJson(fetchFn: typeof fetch, url: string): Promise<unknown> {
-  let response: Response;
-  try {
-    response = await fetchFn(url);
-  } catch (error) {
-    // Node's fetch only says "fetch failed"; the real reason is in error.cause.
-    const reason = error instanceof Error ? (error.cause ?? error.message) : error;
-    throw new Error(`GET ${url} failed: ${String(reason)}`, { cause: error });
-  }
-  if (!response.ok) {
-    throw new Error(`GET ${url} failed: ${response.status} ${response.statusText}`);
-  }
-  return response.json();
 }
 
 /**
