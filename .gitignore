@@ -39,3 +39,6 @@ Desktop.ini
 !.vscode/settings.json
 !.vscode/extensions.json
 *.swp
+
+# Cached API answers
+.cache/

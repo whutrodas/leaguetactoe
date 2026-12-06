@@ -1,0 +1,2 @@
+# Generated data is written with LF; keep it LF on every OS so a refresh never shows line-ending churn.
+packages/data/data/** text eol=lf

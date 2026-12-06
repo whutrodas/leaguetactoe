@@ -1,0 +1,111 @@
+# Pro players and their signature champions. Each becomes a "Played by <player>"
+# category. Lists start from the player's most played champions in pro games on
+# Leaguepedia (CC BY-SA 3.0) and are then edited by hand, so they are curated,
+# not fetched. Champion names are as players write them ("Kai'Sa") or Data
+# Dragon ids; every name is checked against Data Dragon.
+
+# Top
+- slug: bin
+  name: Bin
+  champions: [Renekton, Gnar, Jax, Gwen, K'Sante, Rumble, Aatrox, Camille]
+- slug: impact
+  name: Impact
+  champions: [Renekton, Gnar, Shen, K'Sante, Rumble, Ornn, Jax, Sion]
+- slug: kiin
+  name: Kiin
+  champions: [Renekton, K'Sante, Gnar, Jayce, Gwen, Aatrox, Gangplank, Camille]
+- slug: theshy
+  name: TheShy
+  champions: [Gnar, Jayce, Rumble, Kennen, Aatrox, K'Sante, Renekton, Vayne]
+- slug: zeus
+  name: Zeus
+  champions: [Gnar, Jayce, K'Sante, Aatrox, Rumble, Gwen, Jax, Ambessa]
+
+# Jungle
+- slug: canyon
+  name: Canyon
+  champions: [Lee Sin, Xin Zhao, Sejuani, Nidalee, Vi, Wukong, Jarvan IV, Skarner, Qiyana]
+- slug: clearlove
+  name: Clearlove
+  champions: [Rek'Sai, Gragas, Lee Sin, Jarvan IV, Evelynn, Nunu & Willump, Kha'Zix, Graves]
+- slug: jankos
+  name: Jankos
+  champions: [Lee Sin, Elise, Jarvan IV, Gragas, Rek'Sai, Sejuani, Nidalee, Wukong]
+- slug: oner
+  name: Oner
+  champions: [Xin Zhao, Lee Sin, Vi, Sejuani, Viego, Wukong, Nocturne, Jarvan IV, Dr. Mundo]
+- slug: peanut
+  name: Peanut
+  champions: [Sejuani, Lee Sin, Nidalee, Vi, Maokai, Elise, Wukong, Diana, Nocturne]
+
+# Mid
+- slug: bjergsen
+  name: Bjergsen
+  champions: [Syndra, Azir, Orianna, Zilean, LeBlanc, Twisted Fate, Corki, Ryze, Zed]
+- slug: caps
+  name: Caps
+  champions: [LeBlanc, Orianna, Syndra, Azir, Ryze, Taliyah, Akali, Sylas, Anivia]
+- slug: chovy
+  name: Chovy
+  champions: [Azir, Galio, Corki, Sylas, Ahri, Ryze, Orianna, Zoe]
+- slug: faker
+  name: Faker
+  champions:
+    [Azir, Orianna, Ryze, Galio, Corki, Ahri, Viktor, Taliyah, Zed, Anivia, Syndra, Akali, Sylas, Yone, Garen]
+- slug: knight
+  name: Knight
+  champions: [Orianna, Ahri, Syndra, Taliyah, Ryze, Sylas, LeBlanc, Corki, Twisted Fate]
+- slug: perkz
+  name: PerkZ
+  champions: [Ryze, Orianna, Azir, LeBlanc, Syndra, Cassiopeia, Xayah, Kai'Sa, Yasuo, Jayce]
+- slug: scout
+  name: Scout
+  champions: [Azir, Ryze, Taliyah, Syndra, Orianna, LeBlanc, Sylas, Zoe]
+- slug: showmaker
+  name: ShowMaker
+  champions: [LeBlanc, Syndra, Ryze, Azir, Zoe, Ahri, Taliyah, Twisted Fate]
+
+# Bot
+- slug: deft
+  name: Deft
+  champions: [Ezreal, Varus, Kalista, Sivir, Lucian, Ashe, Kai'Sa, Jinx, Caitlyn]
+- slug: doublelift
+  name: Doublelift
+  champions: [Lucian, Caitlyn, Tristana, Ezreal, Ashe, Sivir, Vayne, Xayah]
+- slug: gumayusi
+  name: Gumayusi
+  champions: [Xayah, Jhin, Varus, Lucian, Aphelios, Caitlyn, Kalista, Jinx]
+- slug: jackeylove
+  name: JackeyLove
+  champions: [Ezreal, Varus, Kai'Sa, Lucian, Xayah, Aphelios, Kalista, Draven]
+- slug: rekkles
+  name: Rekkles
+  champions: [Ezreal, Sivir, Lucian, Tristana, Jhin, Xayah, Senna, Vayne]
+- slug: ruler
+  name: Ruler
+  champions: [Ezreal, Varus, Xayah, Ashe, Jhin, Kai'Sa, Kalista, Aphelios, Corki]
+- slug: uzi
+  name: Uzi
+  champions: [Ezreal, Lucian, Sivir, Caitlyn, Kai'Sa, Vayne, Xayah, Varus]
+- slug: viper
+  name: Viper
+  champions:
+    [Ezreal, Kai'Sa, Varus, Xayah, Aphelios, Zeri, Lucian, Kalista, Cassiopeia, Ziggs, Taliyah]
+
+# Support
+- slug: delight
+  name: Delight
+  champions: [Rakan, Alistar, Rell, Leona, Nautilus, Lulu, Karma, Braum]
+- slug: keria
+  name: Keria
+  champions:
+    [Rakan, Nautilus, Alistar, Leona, Braum, Renata Glasc, Tahm Kench, Thresh, Bard, Pyke, Neeko, Seraphine]
+- slug: mata
+  name: Mata
+  champions: [Thresh, Braum, Alistar, Tahm Kench, Karma, Janna, Rakan, Zyra]
+- slug: mikyx
+  name: Mikyx
+  champions: [Braum, Nautilus, Rakan, Rell, Thresh, Leona, Alistar, Poppy, Gragas]
+- slug: on
+  name: ON
+  champions: [Rakan, Nautilus, Alistar, Rell, Renata Glasc, Leona, Lulu, Bard, Seraphine, Neeko]

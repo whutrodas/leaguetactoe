@@ -7,5 +7,6 @@ export * from "./curated/index.js";
 export * from "./kit/index.js";
 export * from "./lore/index.js";
 export * from "./cosmetics/index.js";
+export * from "./pro-play/index.js";
 
 export const name = GAME_NAME;
