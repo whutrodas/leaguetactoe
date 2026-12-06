@@ -44,7 +44,7 @@ export const ChampionSchema = z.object({
   id: z.string().min(1),
   name: LocalizedNameSchema,
   roles: z.array(ChampionRoleSchema).min(1),
-  /** Resource type (Data Dragon `partype`), e.g. "Mana", "Energy", "None". */
+  /** Resource type (Data Dragon `partype`), e.g. "Mana", "Energy", "Manaless". */
   resource: z.string().min(1),
   /** Basic attack range; <= 200 is treated as melee by the range categories. */
   attackRange: z.number().int().positive(),

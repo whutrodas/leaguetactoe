@@ -14,10 +14,14 @@
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "vitest run --passWithNoTests"
+    "test": "vitest run --passWithNoTests",
+    "fetch:ddragon": "npm run build -w @leaguetactoe/shared -w @leaguetactoe/data && node dist/cli/fetch-ddragon.js"
   },
   "dependencies": {
     "@leaguetactoe/shared": "*",
     "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0"
   }
 }
