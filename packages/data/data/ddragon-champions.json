@@ -1,0 +1,2384 @@
+{
+  "version": "16.23.1",
+  "champions": [
+    {
+      "id": "Aatrox",
+      "key": "266",
+      "name": {
+        "en": "Aatrox"
+      },
+      "roles": [
+        "Fighter"
+      ],
+      "resource": "Blood Well",
+      "attackRange": 175,
+      "icon": "Aatrox.png"
+    },
+    {
+      "id": "Ahri",
+      "key": "103",
+      "name": {
+        "en": "Ahri"
+      },
+      "roles": [
+        "Mage",
+        "Assassin"
+      ],
+      "resource": "Mana",
+      "attackRange": 550,
+      "icon": "Ahri.png"
+    },
+    {
+      "id": "Akali",
+      "key": "84",
+      "name": {
+        "en": "Akali"
+      },
+      "roles": [
+        "Assassin"
+      ],
+      "resource": "Energy",
+      "attackRange": 125,
+      "icon": "Akali.png"
+    },
+    {
+      "id": "Akshan",
+      "key": "166",
+      "name": {
+        "en": "Akshan"
+      },
+      "roles": [
+        "Marksman",
+        "Assassin"
+      ],
+      "resource": "Mana",
+      "attackRange": 500,
+      "icon": "Akshan.png"
+    },
+    {
+      "id": "Alistar",
+      "key": "12",
+      "name": {
+        "en": "Alistar"
+      },
+      "roles": [
+        "Tank",
+        "Support"
+      ],
+      "resource": "Mana",
+      "attackRange": 125,
+      "icon": "Alistar.png"
+    },
+    {
+      "id": "Ambessa",
+      "key": "799",
+      "name": {
+        "en": "Ambessa"
+      },
+      "roles": [
+        "Fighter",
+        "Assassin"
+      ],
+      "resource": "Energy",
+      "attackRange": 125,
+      "icon": "Ambessa.png"
+    },
+    {
+      "id": "Amumu",
+      "key": "32",
+      "name": {
+        "en": "Amumu"
+      },
+      "roles": [
+        "Tank",
+        "Support"
+      ],
+      "resource": "Mana",
+      "attackRange": 125,
+      "icon": "Amumu.png"
+    },
+    {
+      "id": "Anivia",
+      "key": "34",
+      "name": {
+        "en": "Anivia"
+      },
+      "roles": [
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 600,
+      "icon": "Anivia.png"
+    },
+    {
+      "id": "Annie",
+      "key": "1",
+      "name": {
+        "en": "Annie"
+      },
+      "roles": [
+        "Mage",
+        "Support"
+      ],
+      "resource": "Mana",
+      "attackRange": 625,
+      "icon": "Annie.png"
+    },
+    {
+      "id": "Aphelios",
+      "key": "523",
+      "name": {
+        "en": "Aphelios"
+      },
+      "roles": [
+        "Marksman"
+      ],
+      "resource": "Mana",
+      "attackRange": 550,
+      "icon": "Aphelios.png"
+    },
+    {
+      "id": "Ashe",
+      "key": "22",
+      "name": {
+        "en": "Ashe"
+      },
+      "roles": [
+        "Marksman",
+        "Support"
+      ],
+      "resource": "Mana",
+      "attackRange": 600,
+      "icon": "Ashe.png"
+    },
+    {
+      "id": "AurelionSol",
+      "key": "136",
+      "name": {
+        "en": "Aurelion Sol"
+      },
+      "roles": [
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 550,
+      "icon": "AurelionSol.png"
+    },
+    {
+      "id": "Aurora",
+      "key": "893",
+      "name": {
+        "en": "Aurora"
+      },
+      "roles": [
+        "Mage",
+        "Assassin"
+      ],
+      "resource": "Mana",
+      "attackRange": 550,
+      "icon": "Aurora.png"
+    },
+    {
+      "id": "Azir",
+      "key": "268",
+      "name": {
+        "en": "Azir"
+      },
+      "roles": [
+        "Mage",
+        "Marksman"
+      ],
+      "resource": "Mana",
+      "attackRange": 550,
+      "icon": "Azir.png"
+    },
+    {
+      "id": "Bard",
+      "key": "432",
+      "name": {
+        "en": "Bard"
+      },
+      "roles": [
+        "Support",
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 500,
+      "icon": "Bard.png"
+    },
+    {
+      "id": "Belveth",
+      "key": "200",
+      "name": {
+        "en": "Bel'Veth"
+      },
+      "roles": [
+        "Fighter"
+      ],
+      "resource": "Manaless",
+      "attackRange": 150,
+      "icon": "Belveth.png"
+    },
+    {
+      "id": "Blitzcrank",
+      "key": "53",
+      "name": {
+        "en": "Blitzcrank"
+      },
+      "roles": [
+        "Tank",
+        "Support"
+      ],
+      "resource": "Mana",
+      "attackRange": 125,
+      "icon": "Blitzcrank.png"
+    },
+    {
+      "id": "Brand",
+      "key": "63",
+      "name": {
+        "en": "Brand"
+      },
+      "roles": [
+        "Mage",
+        "Support"
+      ],
+      "resource": "Mana",
+      "attackRange": 550,
+      "icon": "Brand.png"
+    },
+    {
+      "id": "Braum",
+      "key": "201",
+      "name": {
+        "en": "Braum"
+      },
+      "roles": [
+        "Tank",
+        "Support"
+      ],
+      "resource": "Mana",
+      "attackRange": 125,
+      "icon": "Braum.png"
+    },
+    {
+      "id": "Briar",
+      "key": "233",
+      "name": {
+        "en": "Briar"
+      },
+      "roles": [
+        "Fighter",
+        "Assassin"
+      ],
+      "resource": "Fury",
+      "attackRange": 125,
+      "icon": "Briar.png"
+    },
+    {
+      "id": "Caitlyn",
+      "key": "51",
+      "name": {
+        "en": "Caitlyn"
+      },
+      "roles": [
+        "Marksman"
+      ],
+      "resource": "Mana",
+      "attackRange": 650,
+      "icon": "Caitlyn.png"
+    },
+    {
+      "id": "Camille",
+      "key": "164",
+      "name": {
+        "en": "Camille"
+      },
+      "roles": [
+        "Fighter",
+        "Assassin"
+      ],
+      "resource": "Mana",
+      "attackRange": 125,
+      "icon": "Camille.png"
+    },
+    {
+      "id": "Cassiopeia",
+      "key": "69",
+      "name": {
+        "en": "Cassiopeia"
+      },
+      "roles": [
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 550,
+      "icon": "Cassiopeia.png"
+    },
+    {
+      "id": "Chogath",
+      "key": "31",
+      "name": {
+        "en": "Cho'Gath"
+      },
+      "roles": [
+        "Tank",
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 125,
+      "icon": "Chogath.png"
+    },
+    {
+      "id": "Corki",
+      "key": "42",
+      "name": {
+        "en": "Corki"
+      },
+      "roles": [
+        "Marksman",
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 550,
+      "icon": "Corki.png"
+    },
+    {
+      "id": "Darius",
+      "key": "122",
+      "name": {
+        "en": "Darius"
+      },
+      "roles": [
+        "Fighter",
+        "Tank"
+      ],
+      "resource": "Mana",
+      "attackRange": 175,
+      "icon": "Darius.png"
+    },
+    {
+      "id": "Diana",
+      "key": "131",
+      "name": {
+        "en": "Diana"
+      },
+      "roles": [
+        "Fighter",
+        "Assassin"
+      ],
+      "resource": "Mana",
+      "attackRange": 150,
+      "icon": "Diana.png"
+    },
+    {
+      "id": "DrMundo",
+      "key": "36",
+      "name": {
+        "en": "Dr. Mundo"
+      },
+      "roles": [
+        "Tank",
+        "Fighter"
+      ],
+      "resource": "Manaless",
+      "attackRange": 125,
+      "icon": "DrMundo.png"
+    },
+    {
+      "id": "Draven",
+      "key": "119",
+      "name": {
+        "en": "Draven"
+      },
+      "roles": [
+        "Marksman"
+      ],
+      "resource": "Mana",
+      "attackRange": 550,
+      "icon": "Draven.png"
+    },
+    {
+      "id": "Ekko",
+      "key": "245",
+      "name": {
+        "en": "Ekko"
+      },
+      "roles": [
+        "Assassin",
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 125,
+      "icon": "Ekko.png"
+    },
+    {
+      "id": "Elise",
+      "key": "60",
+      "name": {
+        "en": "Elise"
+      },
+      "roles": [
+        "Assassin",
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 550,
+      "icon": "Elise.png"
+    },
+    {
+      "id": "Evelynn",
+      "key": "28",
+      "name": {
+        "en": "Evelynn"
+      },
+      "roles": [
+        "Assassin",
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 125,
+      "icon": "Evelynn.png"
+    },
+    {
+      "id": "Ezreal",
+      "key": "81",
+      "name": {
+        "en": "Ezreal"
+      },
+      "roles": [
+        "Marksman",
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 550,
+      "icon": "Ezreal.png"
+    },
+    {
+      "id": "Fiddlesticks",
+      "key": "9",
+      "name": {
+        "en": "Fiddlesticks"
+      },
+      "roles": [
+        "Mage",
+        "Support"
+      ],
+      "resource": "Mana",
+      "attackRange": 480,
+      "icon": "Fiddlesticks.png"
+    },
+    {
+      "id": "Fiora",
+      "key": "114",
+      "name": {
+        "en": "Fiora"
+      },
+      "roles": [
+        "Fighter",
+        "Assassin"
+      ],
+      "resource": "Mana",
+      "attackRange": 150,
+      "icon": "Fiora.png"
+    },
+    {
+      "id": "Fizz",
+      "key": "105",
+      "name": {
+        "en": "Fizz"
+      },
+      "roles": [
+        "Assassin",
+        "Fighter"
+      ],
+      "resource": "Mana",
+      "attackRange": 175,
+      "icon": "Fizz.png"
+    },
+    {
+      "id": "Galio",
+      "key": "3",
+      "name": {
+        "en": "Galio"
+      },
+      "roles": [
+        "Tank",
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 150,
+      "icon": "Galio.png"
+    },
+    {
+      "id": "Gangplank",
+      "key": "41",
+      "name": {
+        "en": "Gangplank"
+      },
+      "roles": [
+        "Fighter"
+      ],
+      "resource": "Mana",
+      "attackRange": 125,
+      "icon": "Gangplank.png"
+    },
+    {
+      "id": "Garen",
+      "key": "86",
+      "name": {
+        "en": "Garen"
+      },
+      "roles": [
+        "Fighter",
+        "Tank"
+      ],
+      "resource": "Manaless",
+      "attackRange": 175,
+      "icon": "Garen.png"
+    },
+    {
+      "id": "Gnar",
+      "key": "150",
+      "name": {
+        "en": "Gnar"
+      },
+      "roles": [
+        "Fighter",
+        "Tank"
+      ],
+      "resource": "Rage",
+      "attackRange": 175,
+      "icon": "Gnar.png"
+    },
+    {
+      "id": "Gragas",
+      "key": "79",
+      "name": {
+        "en": "Gragas"
+      },
+      "roles": [
+        "Fighter",
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 125,
+      "icon": "Gragas.png"
+    },
+    {
+      "id": "Graves",
+      "key": "104",
+      "name": {
+        "en": "Graves"
+      },
+      "roles": [
+        "Marksman"
+      ],
+      "resource": "Mana",
+      "attackRange": 425,
+      "icon": "Graves.png"
+    },
+    {
+      "id": "Gwen",
+      "key": "887",
+      "name": {
+        "en": "Gwen"
+      },
+      "roles": [
+        "Fighter"
+      ],
+      "resource": "Mana",
+      "attackRange": 150,
+      "icon": "Gwen.png"
+    },
+    {
+      "id": "Hecarim",
+      "key": "120",
+      "name": {
+        "en": "Hecarim"
+      },
+      "roles": [
+        "Fighter",
+        "Tank"
+      ],
+      "resource": "Mana",
+      "attackRange": 175,
+      "icon": "Hecarim.png"
+    },
+    {
+      "id": "Heimerdinger",
+      "key": "74",
+      "name": {
+        "en": "Heimerdinger"
+      },
+      "roles": [
+        "Mage",
+        "Support"
+      ],
+      "resource": "Mana",
+      "attackRange": 550,
+      "icon": "Heimerdinger.png"
+    },
+    {
+      "id": "Hwei",
+      "key": "910",
+      "name": {
+        "en": "Hwei"
+      },
+      "roles": [
+        "Mage",
+        "Support"
+      ],
+      "resource": "Mana",
+      "attackRange": 550,
+      "icon": "Hwei.png"
+    },
+    {
+      "id": "Illaoi",
+      "key": "420",
+      "name": {
+        "en": "Illaoi"
+      },
+      "roles": [
+        "Fighter",
+        "Tank"
+      ],
+      "resource": "Mana",
+      "attackRange": 125,
+      "icon": "Illaoi.png"
+    },
+    {
+      "id": "Irelia",
+      "key": "39",
+      "name": {
+        "en": "Irelia"
+      },
+      "roles": [
+        "Fighter",
+        "Assassin"
+      ],
+      "resource": "Mana",
+      "attackRange": 200,
+      "icon": "Irelia.png"
+    },
+    {
+      "id": "Ivern",
+      "key": "427",
+      "name": {
+        "en": "Ivern"
+      },
+      "roles": [
+        "Support",
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 475,
+      "icon": "Ivern.png"
+    },
+    {
+      "id": "Janna",
+      "key": "40",
+      "name": {
+        "en": "Janna"
+      },
+      "roles": [
+        "Support",
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 550,
+      "icon": "Janna.png"
+    },
+    {
+      "id": "JarvanIV",
+      "key": "59",
+      "name": {
+        "en": "Jarvan IV"
+      },
+      "roles": [
+        "Fighter",
+        "Tank"
+      ],
+      "resource": "Mana",
+      "attackRange": 175,
+      "icon": "JarvanIV.png"
+    },
+    {
+      "id": "Jax",
+      "key": "24",
+      "name": {
+        "en": "Jax"
+      },
+      "roles": [
+        "Fighter"
+      ],
+      "resource": "Mana",
+      "attackRange": 125,
+      "icon": "Jax.png"
+    },
+    {
+      "id": "Jayce",
+      "key": "126",
+      "name": {
+        "en": "Jayce"
+      },
+      "roles": [
+        "Fighter",
+        "Marksman"
+      ],
+      "resource": "Mana",
+      "attackRange": 125,
+      "icon": "Jayce.png"
+    },
+    {
+      "id": "Jhin",
+      "key": "202",
+      "name": {
+        "en": "Jhin"
+      },
+      "roles": [
+        "Marksman",
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 550,
+      "icon": "Jhin.png"
+    },
+    {
+      "id": "Jinx",
+      "key": "222",
+      "name": {
+        "en": "Jinx"
+      },
+      "roles": [
+        "Marksman"
+      ],
+      "resource": "Mana",
+      "attackRange": 525,
+      "icon": "Jinx.png"
+    },
+    {
+      "id": "KSante",
+      "key": "897",
+      "name": {
+        "en": "K'Sante"
+      },
+      "roles": [
+        "Tank",
+        "Fighter"
+      ],
+      "resource": "Mana",
+      "attackRange": 150,
+      "icon": "KSante.png"
+    },
+    {
+      "id": "Kaisa",
+      "key": "145",
+      "name": {
+        "en": "Kai'Sa"
+      },
+      "roles": [
+        "Marksman",
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 525,
+      "icon": "Kaisa.png"
+    },
+    {
+      "id": "Kalista",
+      "key": "429",
+      "name": {
+        "en": "Kalista"
+      },
+      "roles": [
+        "Marksman"
+      ],
+      "resource": "Mana",
+      "attackRange": 525,
+      "icon": "Kalista.png"
+    },
+    {
+      "id": "Karma",
+      "key": "43",
+      "name": {
+        "en": "Karma"
+      },
+      "roles": [
+        "Mage",
+        "Support"
+      ],
+      "resource": "Mana",
+      "attackRange": 525,
+      "icon": "Karma.png"
+    },
+    {
+      "id": "Karthus",
+      "key": "30",
+      "name": {
+        "en": "Karthus"
+      },
+      "roles": [
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 450,
+      "icon": "Karthus.png"
+    },
+    {
+      "id": "Kassadin",
+      "key": "38",
+      "name": {
+        "en": "Kassadin"
+      },
+      "roles": [
+        "Assassin",
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 150,
+      "icon": "Kassadin.png"
+    },
+    {
+      "id": "Katarina",
+      "key": "55",
+      "name": {
+        "en": "Katarina"
+      },
+      "roles": [
+        "Assassin",
+        "Mage"
+      ],
+      "resource": "Manaless",
+      "attackRange": 125,
+      "icon": "Katarina.png"
+    },
+    {
+      "id": "Kayle",
+      "key": "10",
+      "name": {
+        "en": "Kayle"
+      },
+      "roles": [
+        "Marksman",
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 175,
+      "icon": "Kayle.png"
+    },
+    {
+      "id": "Kayn",
+      "key": "141",
+      "name": {
+        "en": "Kayn"
+      },
+      "roles": [
+        "Fighter",
+        "Assassin"
+      ],
+      "resource": "Mana",
+      "attackRange": 175,
+      "icon": "Kayn.png"
+    },
+    {
+      "id": "Kennen",
+      "key": "85",
+      "name": {
+        "en": "Kennen"
+      },
+      "roles": [
+        "Mage"
+      ],
+      "resource": "Energy",
+      "attackRange": 550,
+      "icon": "Kennen.png"
+    },
+    {
+      "id": "Khazix",
+      "key": "121",
+      "name": {
+        "en": "Kha'Zix"
+      },
+      "roles": [
+        "Assassin"
+      ],
+      "resource": "Mana",
+      "attackRange": 125,
+      "icon": "Khazix.png"
+    },
+    {
+      "id": "Kindred",
+      "key": "203",
+      "name": {
+        "en": "Kindred"
+      },
+      "roles": [
+        "Marksman"
+      ],
+      "resource": "Mana",
+      "attackRange": 500,
+      "icon": "Kindred.png"
+    },
+    {
+      "id": "Kled",
+      "key": "240",
+      "name": {
+        "en": "Kled"
+      },
+      "roles": [
+        "Fighter"
+      ],
+      "resource": "Courage",
+      "attackRange": 125,
+      "icon": "Kled.png"
+    },
+    {
+      "id": "KogMaw",
+      "key": "96",
+      "name": {
+        "en": "Kog'Maw"
+      },
+      "roles": [
+        "Marksman",
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 500,
+      "icon": "KogMaw.png"
+    },
+    {
+      "id": "Leblanc",
+      "key": "7",
+      "name": {
+        "en": "LeBlanc"
+      },
+      "roles": [
+        "Assassin",
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 525,
+      "icon": "Leblanc.png"
+    },
+    {
+      "id": "LeeSin",
+      "key": "64",
+      "name": {
+        "en": "Lee Sin"
+      },
+      "roles": [
+        "Fighter",
+        "Assassin"
+      ],
+      "resource": "Energy",
+      "attackRange": 125,
+      "icon": "LeeSin.png"
+    },
+    {
+      "id": "Leona",
+      "key": "89",
+      "name": {
+        "en": "Leona"
+      },
+      "roles": [
+        "Tank",
+        "Support"
+      ],
+      "resource": "Mana",
+      "attackRange": 125,
+      "icon": "Leona.png"
+    },
+    {
+      "id": "Lillia",
+      "key": "876",
+      "name": {
+        "en": "Lillia"
+      },
+      "roles": [
+        "Fighter",
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 325,
+      "icon": "Lillia.png"
+    },
+    {
+      "id": "Lissandra",
+      "key": "127",
+      "name": {
+        "en": "Lissandra"
+      },
+      "roles": [
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 550,
+      "icon": "Lissandra.png"
+    },
+    {
+      "id": "Locke",
+      "key": "805",
+      "name": {
+        "en": "Locke"
+      },
+      "roles": [
+        "Assassin",
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 125,
+      "icon": "Locke.png"
+    },
+    {
+      "id": "Lucian",
+      "key": "236",
+      "name": {
+        "en": "Lucian"
+      },
+      "roles": [
+        "Marksman",
+        "Assassin"
+      ],
+      "resource": "Mana",
+      "attackRange": 500,
+      "icon": "Lucian.png"
+    },
+    {
+      "id": "Lulu",
+      "key": "117",
+      "name": {
+        "en": "Lulu"
+      },
+      "roles": [
+        "Support",
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 550,
+      "icon": "Lulu.png"
+    },
+    {
+      "id": "Lux",
+      "key": "99",
+      "name": {
+        "en": "Lux"
+      },
+      "roles": [
+        "Mage",
+        "Support"
+      ],
+      "resource": "Mana",
+      "attackRange": 550,
+      "icon": "Lux.png"
+    },
+    {
+      "id": "Malphite",
+      "key": "54",
+      "name": {
+        "en": "Malphite"
+      },
+      "roles": [
+        "Tank",
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 125,
+      "icon": "Malphite.png"
+    },
+    {
+      "id": "Malzahar",
+      "key": "90",
+      "name": {
+        "en": "Malzahar"
+      },
+      "roles": [
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 500,
+      "icon": "Malzahar.png"
+    },
+    {
+      "id": "Maokai",
+      "key": "57",
+      "name": {
+        "en": "Maokai"
+      },
+      "roles": [
+        "Tank",
+        "Support"
+      ],
+      "resource": "Mana",
+      "attackRange": 125,
+      "icon": "Maokai.png"
+    },
+    {
+      "id": "MasterYi",
+      "key": "11",
+      "name": {
+        "en": "Master Yi"
+      },
+      "roles": [
+        "Fighter",
+        "Assassin"
+      ],
+      "resource": "Mana",
+      "attackRange": 175,
+      "icon": "MasterYi.png"
+    },
+    {
+      "id": "Mel",
+      "key": "800",
+      "name": {
+        "en": "Mel"
+      },
+      "roles": [
+        "Mage",
+        "Support"
+      ],
+      "resource": "Mana",
+      "attackRange": 550,
+      "icon": "Mel.png"
+    },
+    {
+      "id": "Milio",
+      "key": "902",
+      "name": {
+        "en": "Milio"
+      },
+      "roles": [
+        "Support",
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 525,
+      "icon": "Milio.png"
+    },
+    {
+      "id": "MissFortune",
+      "key": "21",
+      "name": {
+        "en": "Miss Fortune"
+      },
+      "roles": [
+        "Marksman",
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 550,
+      "icon": "MissFortune.png"
+    },
+    {
+      "id": "MonkeyKing",
+      "key": "62",
+      "name": {
+        "en": "Wukong"
+      },
+      "roles": [
+        "Fighter",
+        "Tank"
+      ],
+      "resource": "Mana",
+      "attackRange": 175,
+      "icon": "MonkeyKing.png"
+    },
+    {
+      "id": "Mordekaiser",
+      "key": "82",
+      "name": {
+        "en": "Mordekaiser"
+      },
+      "roles": [
+        "Fighter",
+        "Mage"
+      ],
+      "resource": "Shield",
+      "attackRange": 175,
+      "icon": "Mordekaiser.png"
+    },
+    {
+      "id": "Morgana",
+      "key": "25",
+      "name": {
+        "en": "Morgana"
+      },
+      "roles": [
+        "Support",
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 450,
+      "icon": "Morgana.png"
+    },
+    {
+      "id": "Naafiri",
+      "key": "950",
+      "name": {
+        "en": "Naafiri"
+      },
+      "roles": [
+        "Assassin",
+        "Fighter"
+      ],
+      "resource": "Mana",
+      "attackRange": 125,
+      "icon": "Naafiri.png"
+    },
+    {
+      "id": "Nami",
+      "key": "267",
+      "name": {
+        "en": "Nami"
+      },
+      "roles": [
+        "Support",
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 550,
+      "icon": "Nami.png"
+    },
+    {
+      "id": "Nasus",
+      "key": "75",
+      "name": {
+        "en": "Nasus"
+      },
+      "roles": [
+        "Fighter",
+        "Tank"
+      ],
+      "resource": "Mana",
+      "attackRange": 125,
+      "icon": "Nasus.png"
+    },
+    {
+      "id": "Nautilus",
+      "key": "111",
+      "name": {
+        "en": "Nautilus"
+      },
+      "roles": [
+        "Tank",
+        "Support"
+      ],
+      "resource": "Mana",
+      "attackRange": 175,
+      "icon": "Nautilus.png"
+    },
+    {
+      "id": "Neeko",
+      "key": "518",
+      "name": {
+        "en": "Neeko"
+      },
+      "roles": [
+        "Mage",
+        "Support"
+      ],
+      "resource": "Mana",
+      "attackRange": 550,
+      "icon": "Neeko.png"
+    },
+    {
+      "id": "Nidalee",
+      "key": "76",
+      "name": {
+        "en": "Nidalee"
+      },
+      "roles": [
+        "Assassin",
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 525,
+      "icon": "Nidalee.png"
+    },
+    {
+      "id": "Nilah",
+      "key": "895",
+      "name": {
+        "en": "Nilah"
+      },
+      "roles": [
+        "Fighter",
+        "Assassin"
+      ],
+      "resource": "Mana",
+      "attackRange": 225,
+      "icon": "Nilah.png"
+    },
+    {
+      "id": "Nocturne",
+      "key": "56",
+      "name": {
+        "en": "Nocturne"
+      },
+      "roles": [
+        "Fighter",
+        "Assassin"
+      ],
+      "resource": "Mana",
+      "attackRange": 125,
+      "icon": "Nocturne.png"
+    },
+    {
+      "id": "Nunu",
+      "key": "20",
+      "name": {
+        "en": "Nunu & Willump"
+      },
+      "roles": [
+        "Tank",
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 125,
+      "icon": "Nunu.png"
+    },
+    {
+      "id": "Olaf",
+      "key": "2",
+      "name": {
+        "en": "Olaf"
+      },
+      "roles": [
+        "Fighter",
+        "Tank"
+      ],
+      "resource": "Mana",
+      "attackRange": 125,
+      "icon": "Olaf.png"
+    },
+    {
+      "id": "Orianna",
+      "key": "61",
+      "name": {
+        "en": "Orianna"
+      },
+      "roles": [
+        "Mage",
+        "Support"
+      ],
+      "resource": "Mana",
+      "attackRange": 525,
+      "icon": "Orianna.png"
+    },
+    {
+      "id": "Ornn",
+      "key": "516",
+      "name": {
+        "en": "Ornn"
+      },
+      "roles": [
+        "Tank"
+      ],
+      "resource": "Mana",
+      "attackRange": 175,
+      "icon": "Ornn.png"
+    },
+    {
+      "id": "Pantheon",
+      "key": "80",
+      "name": {
+        "en": "Pantheon"
+      },
+      "roles": [
+        "Fighter",
+        "Assassin"
+      ],
+      "resource": "Mana",
+      "attackRange": 175,
+      "icon": "Pantheon.png"
+    },
+    {
+      "id": "Poppy",
+      "key": "78",
+      "name": {
+        "en": "Poppy"
+      },
+      "roles": [
+        "Tank",
+        "Fighter"
+      ],
+      "resource": "Mana",
+      "attackRange": 125,
+      "icon": "Poppy.png"
+    },
+    {
+      "id": "Pyke",
+      "key": "555",
+      "name": {
+        "en": "Pyke"
+      },
+      "roles": [
+        "Support",
+        "Assassin"
+      ],
+      "resource": "Mana",
+      "attackRange": 150,
+      "icon": "Pyke.png"
+    },
+    {
+      "id": "Qiyana",
+      "key": "246",
+      "name": {
+        "en": "Qiyana"
+      },
+      "roles": [
+        "Assassin"
+      ],
+      "resource": "Mana",
+      "attackRange": 150,
+      "icon": "Qiyana.png"
+    },
+    {
+      "id": "Quinn",
+      "key": "133",
+      "name": {
+        "en": "Quinn"
+      },
+      "roles": [
+        "Marksman",
+        "Assassin"
+      ],
+      "resource": "Mana",
+      "attackRange": 525,
+      "icon": "Quinn.png"
+    },
+    {
+      "id": "Rakan",
+      "key": "497",
+      "name": {
+        "en": "Rakan"
+      },
+      "roles": [
+        "Support"
+      ],
+      "resource": "Mana",
+      "attackRange": 300,
+      "icon": "Rakan.png"
+    },
+    {
+      "id": "Rammus",
+      "key": "33",
+      "name": {
+        "en": "Rammus"
+      },
+      "roles": [
+        "Tank"
+      ],
+      "resource": "Mana",
+      "attackRange": 125,
+      "icon": "Rammus.png"
+    },
+    {
+      "id": "RekSai",
+      "key": "421",
+      "name": {
+        "en": "Rek'Sai"
+      },
+      "roles": [
+        "Fighter",
+        "Tank"
+      ],
+      "resource": "Rage",
+      "attackRange": 175,
+      "icon": "RekSai.png"
+    },
+    {
+      "id": "Rell",
+      "key": "526",
+      "name": {
+        "en": "Rell"
+      },
+      "roles": [
+        "Tank",
+        "Support"
+      ],
+      "resource": "Mana",
+      "attackRange": 175,
+      "icon": "Rell.png"
+    },
+    {
+      "id": "Renata",
+      "key": "888",
+      "name": {
+        "en": "Renata Glasc"
+      },
+      "roles": [
+        "Support",
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 550,
+      "icon": "Renata.png"
+    },
+    {
+      "id": "Renekton",
+      "key": "58",
+      "name": {
+        "en": "Renekton"
+      },
+      "roles": [
+        "Fighter",
+        "Tank"
+      ],
+      "resource": "Fury",
+      "attackRange": 125,
+      "icon": "Renekton.png"
+    },
+    {
+      "id": "Rengar",
+      "key": "107",
+      "name": {
+        "en": "Rengar"
+      },
+      "roles": [
+        "Assassin",
+        "Fighter"
+      ],
+      "resource": "Ferocity",
+      "attackRange": 125,
+      "icon": "Rengar.png"
+    },
+    {
+      "id": "Riven",
+      "key": "92",
+      "name": {
+        "en": "Riven"
+      },
+      "roles": [
+        "Fighter",
+        "Assassin"
+      ],
+      "resource": "Manaless",
+      "attackRange": 125,
+      "icon": "Riven.png"
+    },
+    {
+      "id": "Rumble",
+      "key": "68",
+      "name": {
+        "en": "Rumble"
+      },
+      "roles": [
+        "Fighter",
+        "Mage"
+      ],
+      "resource": "Heat",
+      "attackRange": 125,
+      "icon": "Rumble.png"
+    },
+    {
+      "id": "Ryze",
+      "key": "13",
+      "name": {
+        "en": "Ryze"
+      },
+      "roles": [
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 550,
+      "icon": "Ryze.png"
+    },
+    {
+      "id": "Samira",
+      "key": "360",
+      "name": {
+        "en": "Samira"
+      },
+      "roles": [
+        "Marksman",
+        "Assassin"
+      ],
+      "resource": "Mana",
+      "attackRange": 500,
+      "icon": "Samira.png"
+    },
+    {
+      "id": "Sejuani",
+      "key": "113",
+      "name": {
+        "en": "Sejuani"
+      },
+      "roles": [
+        "Tank"
+      ],
+      "resource": "Mana",
+      "attackRange": 150,
+      "icon": "Sejuani.png"
+    },
+    {
+      "id": "Senna",
+      "key": "235",
+      "name": {
+        "en": "Senna"
+      },
+      "roles": [
+        "Support",
+        "Marksman"
+      ],
+      "resource": "Mana",
+      "attackRange": 600,
+      "icon": "Senna.png"
+    },
+    {
+      "id": "Seraphine",
+      "key": "147",
+      "name": {
+        "en": "Seraphine"
+      },
+      "roles": [
+        "Support",
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 525,
+      "icon": "Seraphine.png"
+    },
+    {
+      "id": "Sett",
+      "key": "875",
+      "name": {
+        "en": "Sett"
+      },
+      "roles": [
+        "Fighter",
+        "Tank"
+      ],
+      "resource": "Grit",
+      "attackRange": 125,
+      "icon": "Sett.png"
+    },
+    {
+      "id": "Shaco",
+      "key": "35",
+      "name": {
+        "en": "Shaco"
+      },
+      "roles": [
+        "Assassin"
+      ],
+      "resource": "Mana",
+      "attackRange": 125,
+      "icon": "Shaco.png"
+    },
+    {
+      "id": "Shen",
+      "key": "98",
+      "name": {
+        "en": "Shen"
+      },
+      "roles": [
+        "Tank"
+      ],
+      "resource": "Energy",
+      "attackRange": 125,
+      "icon": "Shen.png"
+    },
+    {
+      "id": "Shyvana",
+      "key": "102",
+      "name": {
+        "en": "Shyvana"
+      },
+      "roles": [
+        "Fighter",
+        "Tank"
+      ],
+      "resource": "Fury",
+      "attackRange": 150,
+      "icon": "Shyvana.png"
+    },
+    {
+      "id": "Singed",
+      "key": "27",
+      "name": {
+        "en": "Singed"
+      },
+      "roles": [
+        "Tank",
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 125,
+      "icon": "Singed.png"
+    },
+    {
+      "id": "Sion",
+      "key": "14",
+      "name": {
+        "en": "Sion"
+      },
+      "roles": [
+        "Tank",
+        "Fighter"
+      ],
+      "resource": "Mana",
+      "attackRange": 175,
+      "icon": "Sion.png"
+    },
+    {
+      "id": "Sivir",
+      "key": "15",
+      "name": {
+        "en": "Sivir"
+      },
+      "roles": [
+        "Marksman"
+      ],
+      "resource": "Mana",
+      "attackRange": 500,
+      "icon": "Sivir.png"
+    },
+    {
+      "id": "Skarner",
+      "key": "72",
+      "name": {
+        "en": "Skarner"
+      },
+      "roles": [
+        "Tank",
+        "Fighter"
+      ],
+      "resource": "Mana",
+      "attackRange": 150,
+      "icon": "Skarner.png"
+    },
+    {
+      "id": "Smolder",
+      "key": "901",
+      "name": {
+        "en": "Smolder"
+      },
+      "roles": [
+        "Marksman",
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 550,
+      "icon": "Smolder.png"
+    },
+    {
+      "id": "Sona",
+      "key": "37",
+      "name": {
+        "en": "Sona"
+      },
+      "roles": [
+        "Support",
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 550,
+      "icon": "Sona.png"
+    },
+    {
+      "id": "Soraka",
+      "key": "16",
+      "name": {
+        "en": "Soraka"
+      },
+      "roles": [
+        "Support",
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 550,
+      "icon": "Soraka.png"
+    },
+    {
+      "id": "Swain",
+      "key": "50",
+      "name": {
+        "en": "Swain"
+      },
+      "roles": [
+        "Mage",
+        "Support"
+      ],
+      "resource": "Mana",
+      "attackRange": 525,
+      "icon": "Swain.png"
+    },
+    {
+      "id": "Sylas",
+      "key": "517",
+      "name": {
+        "en": "Sylas"
+      },
+      "roles": [
+        "Mage",
+        "Assassin"
+      ],
+      "resource": "Mana",
+      "attackRange": 175,
+      "icon": "Sylas.png"
+    },
+    {
+      "id": "Syndra",
+      "key": "134",
+      "name": {
+        "en": "Syndra"
+      },
+      "roles": [
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 550,
+      "icon": "Syndra.png"
+    },
+    {
+      "id": "TahmKench",
+      "key": "223",
+      "name": {
+        "en": "Tahm Kench"
+      },
+      "roles": [
+        "Tank",
+        "Support"
+      ],
+      "resource": "Mana",
+      "attackRange": 175,
+      "icon": "TahmKench.png"
+    },
+    {
+      "id": "Taliyah",
+      "key": "163",
+      "name": {
+        "en": "Taliyah"
+      },
+      "roles": [
+        "Mage",
+        "Support"
+      ],
+      "resource": "Mana",
+      "attackRange": 525,
+      "icon": "Taliyah.png"
+    },
+    {
+      "id": "Talon",
+      "key": "91",
+      "name": {
+        "en": "Talon"
+      },
+      "roles": [
+        "Assassin"
+      ],
+      "resource": "Mana",
+      "attackRange": 125,
+      "icon": "Talon.png"
+    },
+    {
+      "id": "Taric",
+      "key": "44",
+      "name": {
+        "en": "Taric"
+      },
+      "roles": [
+        "Support",
+        "Tank"
+      ],
+      "resource": "Mana",
+      "attackRange": 150,
+      "icon": "Taric.png"
+    },
+    {
+      "id": "Teemo",
+      "key": "17",
+      "name": {
+        "en": "Teemo"
+      },
+      "roles": [
+        "Marksman",
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 500,
+      "icon": "Teemo.png"
+    },
+    {
+      "id": "Thresh",
+      "key": "412",
+      "name": {
+        "en": "Thresh"
+      },
+      "roles": [
+        "Support",
+        "Tank"
+      ],
+      "resource": "Mana",
+      "attackRange": 450,
+      "icon": "Thresh.png"
+    },
+    {
+      "id": "Tristana",
+      "key": "18",
+      "name": {
+        "en": "Tristana"
+      },
+      "roles": [
+        "Marksman",
+        "Assassin"
+      ],
+      "resource": "Mana",
+      "attackRange": 550,
+      "icon": "Tristana.png"
+    },
+    {
+      "id": "Trundle",
+      "key": "48",
+      "name": {
+        "en": "Trundle"
+      },
+      "roles": [
+        "Fighter",
+        "Tank"
+      ],
+      "resource": "Mana",
+      "attackRange": 175,
+      "icon": "Trundle.png"
+    },
+    {
+      "id": "Tryndamere",
+      "key": "23",
+      "name": {
+        "en": "Tryndamere"
+      },
+      "roles": [
+        "Fighter",
+        "Assassin"
+      ],
+      "resource": "Fury",
+      "attackRange": 175,
+      "icon": "Tryndamere.png"
+    },
+    {
+      "id": "TwistedFate",
+      "key": "4",
+      "name": {
+        "en": "Twisted Fate"
+      },
+      "roles": [
+        "Mage",
+        "Marksman"
+      ],
+      "resource": "Mana",
+      "attackRange": 525,
+      "icon": "TwistedFate.png"
+    },
+    {
+      "id": "Twitch",
+      "key": "29",
+      "name": {
+        "en": "Twitch"
+      },
+      "roles": [
+        "Marksman",
+        "Assassin"
+      ],
+      "resource": "Mana",
+      "attackRange": 550,
+      "icon": "Twitch.png"
+    },
+    {
+      "id": "Udyr",
+      "key": "77",
+      "name": {
+        "en": "Udyr"
+      },
+      "roles": [
+        "Fighter",
+        "Tank"
+      ],
+      "resource": "Mana",
+      "attackRange": 125,
+      "icon": "Udyr.png"
+    },
+    {
+      "id": "Urgot",
+      "key": "6",
+      "name": {
+        "en": "Urgot"
+      },
+      "roles": [
+        "Fighter",
+        "Tank"
+      ],
+      "resource": "Mana",
+      "attackRange": 350,
+      "icon": "Urgot.png"
+    },
+    {
+      "id": "Varus",
+      "key": "110",
+      "name": {
+        "en": "Varus"
+      },
+      "roles": [
+        "Marksman",
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 575,
+      "icon": "Varus.png"
+    },
+    {
+      "id": "Vayne",
+      "key": "67",
+      "name": {
+        "en": "Vayne"
+      },
+      "roles": [
+        "Marksman",
+        "Assassin"
+      ],
+      "resource": "Mana",
+      "attackRange": 550,
+      "icon": "Vayne.png"
+    },
+    {
+      "id": "Veigar",
+      "key": "45",
+      "name": {
+        "en": "Veigar"
+      },
+      "roles": [
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 550,
+      "icon": "Veigar.png"
+    },
+    {
+      "id": "Velkoz",
+      "key": "161",
+      "name": {
+        "en": "Vel'Koz"
+      },
+      "roles": [
+        "Mage",
+        "Support"
+      ],
+      "resource": "Mana",
+      "attackRange": 525,
+      "icon": "Velkoz.png"
+    },
+    {
+      "id": "Vex",
+      "key": "711",
+      "name": {
+        "en": "Vex"
+      },
+      "roles": [
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 550,
+      "icon": "Vex.png"
+    },
+    {
+      "id": "Vi",
+      "key": "254",
+      "name": {
+        "en": "Vi"
+      },
+      "roles": [
+        "Fighter",
+        "Assassin"
+      ],
+      "resource": "Mana",
+      "attackRange": 125,
+      "icon": "Vi.png"
+    },
+    {
+      "id": "Viego",
+      "key": "234",
+      "name": {
+        "en": "Viego"
+      },
+      "roles": [
+        "Fighter",
+        "Assassin"
+      ],
+      "resource": "Manaless",
+      "attackRange": 200,
+      "icon": "Viego.png"
+    },
+    {
+      "id": "Viktor",
+      "key": "112",
+      "name": {
+        "en": "Viktor"
+      },
+      "roles": [
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 525,
+      "icon": "Viktor.png"
+    },
+    {
+      "id": "Vladimir",
+      "key": "8",
+      "name": {
+        "en": "Vladimir"
+      },
+      "roles": [
+        "Mage",
+        "Fighter"
+      ],
+      "resource": "Crimson Rush",
+      "attackRange": 450,
+      "icon": "Vladimir.png"
+    },
+    {
+      "id": "Volibear",
+      "key": "106",
+      "name": {
+        "en": "Volibear"
+      },
+      "roles": [
+        "Fighter",
+        "Tank"
+      ],
+      "resource": "Mana",
+      "attackRange": 150,
+      "icon": "Volibear.png"
+    },
+    {
+      "id": "Warwick",
+      "key": "19",
+      "name": {
+        "en": "Warwick"
+      },
+      "roles": [
+        "Fighter",
+        "Tank"
+      ],
+      "resource": "Mana",
+      "attackRange": 125,
+      "icon": "Warwick.png"
+    },
+    {
+      "id": "Xayah",
+      "key": "498",
+      "name": {
+        "en": "Xayah"
+      },
+      "roles": [
+        "Marksman"
+      ],
+      "resource": "Mana",
+      "attackRange": 525,
+      "icon": "Xayah.png"
+    },
+    {
+      "id": "Xerath",
+      "key": "101",
+      "name": {
+        "en": "Xerath"
+      },
+      "roles": [
+        "Mage",
+        "Support"
+      ],
+      "resource": "Mana",
+      "attackRange": 525,
+      "icon": "Xerath.png"
+    },
+    {
+      "id": "XinZhao",
+      "key": "5",
+      "name": {
+        "en": "Xin Zhao"
+      },
+      "roles": [
+        "Fighter",
+        "Tank"
+      ],
+      "resource": "Mana",
+      "attackRange": 175,
+      "icon": "XinZhao.png"
+    },
+    {
+      "id": "Yasuo",
+      "key": "157",
+      "name": {
+        "en": "Yasuo"
+      },
+      "roles": [
+        "Fighter",
+        "Assassin"
+      ],
+      "resource": "Flow",
+      "attackRange": 175,
+      "icon": "Yasuo.png"
+    },
+    {
+      "id": "Yone",
+      "key": "777",
+      "name": {
+        "en": "Yone"
+      },
+      "roles": [
+        "Fighter",
+        "Assassin"
+      ],
+      "resource": "Flow",
+      "attackRange": 175,
+      "icon": "Yone.png"
+    },
+    {
+      "id": "Yorick",
+      "key": "83",
+      "name": {
+        "en": "Yorick"
+      },
+      "roles": [
+        "Fighter",
+        "Tank"
+      ],
+      "resource": "Mana",
+      "attackRange": 175,
+      "icon": "Yorick.png"
+    },
+    {
+      "id": "Yunara",
+      "key": "804",
+      "name": {
+        "en": "Yunara"
+      },
+      "roles": [
+        "Marksman"
+      ],
+      "resource": "Mana",
+      "attackRange": 575,
+      "icon": "Yunara.png"
+    },
+    {
+      "id": "Yuumi",
+      "key": "350",
+      "name": {
+        "en": "Yuumi"
+      },
+      "roles": [
+        "Support",
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 425,
+      "icon": "Yuumi.png"
+    },
+    {
+      "id": "Zaahen",
+      "key": "904",
+      "name": {
+        "en": "Zaahen"
+      },
+      "roles": [
+        "Fighter"
+      ],
+      "resource": "Mana",
+      "attackRange": 175,
+      "icon": "Zaahen.png"
+    },
+    {
+      "id": "Zac",
+      "key": "154",
+      "name": {
+        "en": "Zac"
+      },
+      "roles": [
+        "Tank",
+        "Fighter"
+      ],
+      "resource": "Manaless",
+      "attackRange": 175,
+      "icon": "Zac.png"
+    },
+    {
+      "id": "Zed",
+      "key": "238",
+      "name": {
+        "en": "Zed"
+      },
+      "roles": [
+        "Assassin"
+      ],
+      "resource": "Energy",
+      "attackRange": 125,
+      "icon": "Zed.png"
+    },
+    {
+      "id": "Zeri",
+      "key": "221",
+      "name": {
+        "en": "Zeri"
+      },
+      "roles": [
+        "Marksman"
+      ],
+      "resource": "Mana",
+      "attackRange": 550,
+      "icon": "Zeri.png"
+    },
+    {
+      "id": "Ziggs",
+      "key": "115",
+      "name": {
+        "en": "Ziggs"
+      },
+      "roles": [
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 550,
+      "icon": "Ziggs.png"
+    },
+    {
+      "id": "Zilean",
+      "key": "26",
+      "name": {
+        "en": "Zilean"
+      },
+      "roles": [
+        "Support",
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 550,
+      "icon": "Zilean.png"
+    },
+    {
+      "id": "Zoe",
+      "key": "142",
+      "name": {
+        "en": "Zoe"
+      },
+      "roles": [
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 550,
+      "icon": "Zoe.png"
+    },
+    {
+      "id": "Zyra",
+      "key": "143",
+      "name": {
+        "en": "Zyra"
+      },
+      "roles": [
+        "Mage",
+        "Support"
+      ],
+      "resource": "Mana",
+      "attackRange": 575,
+      "icon": "Zyra.png"
+    }
+  ]
+}
