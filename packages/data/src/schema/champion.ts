@@ -34,7 +34,7 @@ export type LocalizedName = z.infer<typeof LocalizedNameSchema>;
 
 /**
  * Namespaced tags used by category predicates. Curated and fetched data both
- * end up here, e.g. "region:demacia", "position:top", "kit:dash", "lore:yordle",
+ * end up here, e.g. "region:demacia", "position:top", "kit:dash-leap", "lore:yordle",
  * "skin:kda", "pro:player:faker".
  */
 export const ChampionTagSchema = NamespacedIdSchema;

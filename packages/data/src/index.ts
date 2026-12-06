@@ -4,5 +4,6 @@ export * from "./schema/index.js";
 export * from "./ddragon/index.js";
 export * from "./categories/index.js";
 export * from "./curated/index.js";
+export * from "./kit/index.js";
 
 export const name = GAME_NAME;
