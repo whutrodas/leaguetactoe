@@ -2,7 +2,7 @@ import { z } from "zod";
 import type { Champion } from "./champion.js";
 import { NamespacedIdSchema } from "./ids.js";
 
-export const CATEGORY_FAMILIES = ["attributes", "pro-play", "lore-cosmetics", "kit"] as const;
+export const CATEGORY_FAMILIES = ["attributes", "lore", "cosmetics", "pro-play", "kit"] as const;
 export const CategoryFamilySchema = z.enum(CATEGORY_FAMILIES);
 export type CategoryFamily = z.infer<typeof CategoryFamilySchema>;
 
