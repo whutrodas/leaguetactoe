@@ -1,5 +1,5 @@
-import { parse } from "yaml";
-import { KitFileSchema } from "./schema.js";
+import { parseTagFile } from "../curated/tag-file.js";
+import { KitTagSchema } from "./schema.js";
 
 /**
  * Parses kit-tags.yaml and returns the tags per champion id, e.g.
@@ -14,15 +14,9 @@ export function parseKitTags(
   yamlText: string,
   championIds: Iterable<string>,
 ): Record<string, string[]> {
-  const file = KitFileSchema.parse(parse(yamlText) ?? {});
-  const known = new Set(championIds);
-
-  const unknown = Object.keys(file).filter((id) => !known.has(id));
-  if (unknown.length > 0) {
-    throw new Error(`Kit tags name unknown champion ids: ${unknown.join(", ")}`);
-  }
-
-  return Object.fromEntries(
-    Object.entries(file).map(([id, tags]) => [id, tags.map((tag) => `kit:${tag}`)]),
-  );
+  return parseTagFile(yamlText, championIds, {
+    tagSchema: KitTagSchema,
+    prefix: "kit",
+    label: "Kit tags",
+  });
 }

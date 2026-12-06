@@ -17,12 +17,3 @@ export const KIT_TAGS = [
 ] as const;
 export const KitTagSchema = z.enum(KIT_TAGS);
 export type KitTag = z.infer<typeof KitTagSchema>;
-
-/** The whole file: champion id to its kit tags (no duplicates, at least one). */
-export const KitFileSchema = z.record(
-  z.string().min(1),
-  z
-    .array(KitTagSchema)
-    .min(1)
-    .refine((tags) => new Set(tags).size === tags.length, "No duplicate tags"),
-);
