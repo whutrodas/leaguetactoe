@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { GAME_NAME } from "./index";
+import { GAME_NAME } from "./index.js";
 
 describe("shared", () => {
   it("exports the game name", () => {

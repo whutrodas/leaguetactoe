@@ -12,11 +12,12 @@
     }
   },
   "scripts": {
-    "build": "tsc -p tsconfig.json",
+    "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run --passWithNoTests"
   },
   "dependencies": {
-    "@leaguetactoe/shared": "*"
+    "@leaguetactoe/shared": "*",
+    "zod": "^4.6.7"
   }
 }
