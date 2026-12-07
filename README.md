@@ -1,0 +1,71 @@
+# League Tac Toe
+
+A League of Legends trivia take on tic-tac-toe, for two players, with shareable lobbies.
+
+> Work in progress. The data pipeline and grid generator are done; the game engine, server and web app are still being built.
+
+## How to play
+
+Each round shows a 3×3 grid. Every row and every column has a category, such as "Demacia", "Has a shield" or "Has a Worlds winner skin". To claim a cell, name a champion that fits both its row category and its column category.
+
+- Players take turns, starting with a random player. The starting player alternates between rounds.
+- A correct answer claims the cell. A wrong answer loses your turn.
+- A champion can be used only once per round.
+- Each turn has a timer (30 seconds by default). If it runs out you lose the turn.
+- Three claimed cells in a row, column or diagonal win the round. A full board with no line is a draw.
+- Optional **steals**: claim a cell your opponent already holds, using a different unused champion. Each player gets 3 steals per round. A failed steal loses your turn and uses up the steal. Stolen cells can be stolen back.
+- A draw can be offered once 3 or fewer cells are empty, or after 8 turns.
+- Series come in several formats (for example best of 1 or best of 5). Draws don't count toward the score, and every round has a new grid.
+
+Categories come from several families: attributes (class, lane, range, resource), lore (regions, species), cosmetics (skin lines), pro play (Worlds finals, player champion pools) and kit (abilities such as dashes, shields and global ultimates).
+
+## Repository layout
+
+npm workspaces monorepo, TypeScript with ES modules.
+
+| Path              | What it is                                                          |
+| ----------------- | ------------------------------------------------------------------- |
+| `packages/shared` | Types and helpers shared by the server and the web app              |
+| `packages/data`   | Champion and category data, dataset fetchers and the grid generator |
+| `apps/server`     | Game server                                                         |
+| `apps/web`        | Web client                                                          |
+
+## Local setup
+
+You need Node.js 20.19 or newer (CI uses 22).
+
+```sh
+npm ci
+npm run build
+npm test
+```
+
+Other useful scripts, all run from the repository root:
+
+| Script                 | What it does                                 |
+| ---------------------- | -------------------------------------------- |
+| `npm run typecheck`    | Type-check every workspace                   |
+| `npm run lint`         | Run ESLint                                   |
+| `npm run format:check` | Check formatting with Prettier               |
+| `npm run check:esm`    | Check that built output imports as valid ESM |
+
+### Refreshing the datasets
+
+The datasets in `packages/data/data` are generated. A scheduled workflow refreshes them every Wednesday and opens a pull request when something changed. To run it yourself:
+
+```sh
+npm run refresh:data -w @leaguetactoe/data
+```
+
+A normal run only asks Leaguepedia for data once a new Worlds has finished, so it is quick. Leaguepedia rate-limits hard, so fetching all of its data again with `npm run fetch:pro-play -w @leaguetactoe/data -- --refresh` takes a few minutes. The refresh doesn't touch the hand-curated files (`curated-tags.yaml`, `kit-tags.yaml`, `lore-tags.yaml`, `pro-players.yaml`); edit those by hand.
+
+## Credits
+
+- Champion data and icons come from Riot's [Data Dragon](https://developer.riotgames.com/docs/lol#data-dragon).
+- Skin and skin line data comes from [CommunityDragon](https://www.communitydragon.org/).
+- Pro play data comes from [Leaguepedia](https://lol.fandom.com/), which is available under the [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) licence: Worlds finals are fetched from it, and player champion pools start from it and are then edited by hand.
+- Champion release dates and positions will come from the [League of Legends Wiki](https://wiki.leagueoflegends.com/), which is available under the [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) licence, once that data is added.
+
+## Legal
+
+League Tac Toe isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.
