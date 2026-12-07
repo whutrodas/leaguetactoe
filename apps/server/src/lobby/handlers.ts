@@ -37,6 +37,8 @@ export interface LobbyModuleOptions {
   addressOf?: (socket: GameSocket) => string;
   /** Called when a lobby closes for any reason, so its game can be dropped. */
   onClosed?: (code: string) => void;
+  /** Called after a player took their seat back, so they get the game state. */
+  onResumed?: (socket: GameSocket) => void;
 }
 
 /**
@@ -121,6 +123,27 @@ export function createLobbyModule(
       return { ok: true };
     },
 
+    "session:resume": (socket, { code, token }) => {
+      if (socket.data.code) return fail("illegal-action", "Leave your current lobby first");
+      const resumed = store.resume(code, token);
+      if (!resumed.ok) return resumed;
+      const { lobby, player } = resumed;
+      // A refresh can reach the server before it noticed the old connection
+      // dropped. The new connection takes over; the old one is detached first
+      // so its disconnect doesn't mark the player as away again.
+      for (const other of io.sockets.sockets.values()) {
+        if (other.id !== socket.id && other.data.code === code && other.data.seat === player.seat) {
+          other.data.code = undefined;
+          other.data.seat = undefined;
+          other.disconnect(true);
+        }
+      }
+      enter(socket, lobby, player.seat);
+      broadcastState(lobby);
+      options.onResumed?.(socket);
+      return { ok: true, data: { code, seat: player.seat, token: player.token } };
+    },
+
     "lobby:settings": (socket, { settings }) => {
       const { code, seat } = socket.data;
       if (code === undefined || seat === undefined) {
@@ -149,14 +172,8 @@ export function createLobbyModule(
       eventLimiter.forget(socket.id);
       const { code, seat } = socket.data;
       if (code === undefined || seat === undefined) return;
-      const waiting = store.get(code)?.status === "waiting";
-      if (seat === 1 && waiting) {
-        // Reconnecting isn't built yet, so a guest who drops before the game
-        // starts would hold the seat for good. Free it, like `lobby:leave`.
-        const left = store.leave(code, seat);
-        if (left.ok) broadcastState(left.lobby);
-        return;
-      }
+      // The seat is kept for a grace period so a refresh or a network blip
+      // doesn't cost the player their place. `sweep` ends the wait.
       const lobby = store.setConnected(code, seat, false);
       if (lobby) broadcastState(lobby);
     },
@@ -164,6 +181,18 @@ export function createLobbyModule(
     /** Removes idle lobbies and tells their players. Run on a timer. */
     sweep: () => {
       for (const lobby of store.expireIdle()) closeRoom(lobby.code, "idle");
+      for (const { lobby, player } of store.expiredGrace()) {
+        // Once a game has started, what a missing player costs is decided by
+        // the forfeit rules, not here.
+        if (lobby.status !== "waiting") continue;
+        if (player.seat === 0) {
+          store.leave(lobby.code, 0);
+          closeRoom(lobby.code, "host-left");
+        } else {
+          const left = store.leave(lobby.code, 1);
+          if (left.ok) broadcastState(left.lobby);
+        }
+      }
       eventLimiter.prune(now());
       createLimiter.prune(now());
     },

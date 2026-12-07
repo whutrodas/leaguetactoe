@@ -99,6 +99,7 @@ export function createApp(config: ServerConfig, options: AppOptions = {}): App {
   const lobby = createLobbyModule(io, store, {
     now: options.now,
     onClosed: game.close,
+    onResumed: game.sendState,
     addressOf: config.trustProxy ? forwardedAddress : undefined,
   });
   const handlers: Handlers = { ...lobby.handlers, ...game.handlers, ...options.handlers };

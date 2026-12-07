@@ -1,4 +1,4 @@
-import { randomBytes } from "node:crypto";
+import { randomBytes, timingSafeEqual } from "node:crypto";
 import {
   DEFAULT_LOBBY_SETTINGS,
   LobbySettingsSchema,
@@ -11,6 +11,9 @@ import {
 /** A lobby with no activity for this long is removed. */
 export const LOBBY_IDLE_MS = 2 * 60 * 1000;
 
+/** A player who dropped has this long to come back before they count as gone. */
+export const RECONNECT_GRACE_MS = 30 * 1000;
+
 /** Letters and digits without look-alikes (no 0/O, 1/I), to make codes easy to read out. */
 const CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 const CODE_LENGTH = 6;
@@ -22,6 +25,8 @@ export interface LobbyPlayer {
   /** Secret that proves who a player is when they come back. Never broadcast. */
   token: string;
   connected: boolean;
+  /** When the player's connection dropped. Unset while connected. */
+  disconnectedAt?: number;
 }
 
 export interface Lobby {
@@ -45,6 +50,7 @@ export interface StoreOptions {
   /** Returns a number in [0, 1). Replace in tests for predictable codes. */
   random?: () => number;
   idleMs?: number;
+  graceMs?: number;
 }
 
 /** In-memory lobbies. Knows the rules; has nothing to do with sockets. */
@@ -53,11 +59,13 @@ export class LobbyStore {
   private readonly now: () => number;
   private readonly random: () => number;
   private readonly idleMs: number;
+  private readonly graceMs: number;
 
   constructor(options: StoreOptions = {}) {
     this.now = options.now ?? Date.now;
     this.random = options.random ?? Math.random;
     this.idleMs = options.idleMs ?? LOBBY_IDLE_MS;
+    this.graceMs = options.graceMs ?? RECONNECT_GRACE_MS;
   }
 
   get size(): number {
@@ -166,7 +174,48 @@ export class LobbyStore {
     const player = lobby?.players[seat];
     if (!lobby || !player) return undefined;
     player.connected = connected;
+    player.disconnectedAt = connected ? undefined : this.now();
     return lobby;
+  }
+
+  /**
+   * Gives a player their seat back when the token matches the one they got on
+   * joining. A wrong code and a wrong token look the same, so a guess reveals
+   * nothing about which lobbies exist.
+   */
+  resume(code: string, token: string): StoreResult<{ lobby: Lobby; player: LobbyPlayer }> {
+    const lobby = this.lobbies.get(code);
+    const given = Buffer.from(token);
+    const player = lobby?.players.find((p) => {
+      const known = Buffer.from(p.token);
+      return known.length === given.length && timingSafeEqual(known, given);
+    });
+    if (!lobby || !player) return fail("lobby-not-found", "That session is no longer available");
+    player.connected = true;
+    player.disconnectedAt = undefined;
+    lobby.lastActivity = this.now();
+    return { ok: true, lobby, player };
+  }
+
+  /**
+   * Players whose connection has been gone longer than the grace period.
+   * Lobbies in a game are listed too; what that means is up to the caller.
+   */
+  expiredGrace(): { lobby: Lobby; player: LobbyPlayer }[] {
+    const now = this.now();
+    const result: { lobby: Lobby; player: LobbyPlayer }[] = [];
+    for (const lobby of this.lobbies.values()) {
+      for (const player of lobby.players) {
+        if (
+          !player.connected &&
+          player.disconnectedAt !== undefined &&
+          now - player.disconnectedAt >= this.graceMs
+        ) {
+          result.push({ lobby, player });
+        }
+      }
+    }
+    return result;
   }
 
   /** Marks the lobby as active, which restarts its idle timer. */
