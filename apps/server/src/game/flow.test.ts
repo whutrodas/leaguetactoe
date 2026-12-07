@@ -12,6 +12,7 @@ import { io as connect, type Socket } from "socket.io-client";
 import { afterEach, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { createApp, type App } from "../app.js";
 import { indexGameData, type IndexedData } from "./dataset.js";
+import { LOBBY_IDLE_MS, RECONNECT_GRACE_MS } from "../lobby/store.js";
 import type { Scheduler } from "./handlers.js";
 
 type Client = Socket<ServerToClientEvents, ClientToServerEvents>;
@@ -415,7 +416,8 @@ describe("turn timers", () => {
     await start(t);
     expect(liveTimers()).toHaveLength(1);
     const closed = next(t.guest, "lobby:closed");
-    await send(t.host, "lobby:leave", {});
+    time += LOBBY_IDLE_MS;
+    app.sweep();
     await closed;
     expect(liveTimers()).toHaveLength(0);
     expect(app.gameFor(t.code)).toBeUndefined();
@@ -507,5 +509,178 @@ describe("reconnecting during a game", () => {
     });
     await waitForStates(seen, 2);
     expect(seen.at(-1)?.round?.turn).not.toBe(turn);
+  });
+});
+
+/** Fires the oldest timer that is still live. */
+const fireTimer = () => liveTimers()[0]?.fn();
+
+/** Plays one round to a win for whoever starts, with the other missing. */
+async function winRound(t: Table) {
+  const game = app.gameFor(t.code);
+  if (!game) throw new Error("no game");
+  const winner = game.round.turn;
+  const used: string[] = [];
+  for (const cell of [0, 1, 2]) {
+    const championId = game.answersForCell(cell).find((id) => !used.includes(id)) as string;
+    used.push(championId);
+    await send(t.bySeat(winner), "game:answer", { cell, championId });
+    if (cell < 2) {
+      await send(t.bySeat(game.round.turn), "game:answer", {
+        cell: 8,
+        championId: wrongChampion(game.answersForCell(8)),
+      });
+    }
+  }
+  return winner;
+}
+
+describe("round end, forfeit and rematch", () => {
+  it("reveals unclaimed cells once, then starts the next round of a Bo3", async () => {
+    const t = await table(settingsOf({ format: "bo3" }));
+    const reveals = record<{ cells: { cell: number; championId: string }[] }>(
+      t.guest,
+      "game:reveal",
+    );
+    await start(t);
+    await winRound(t);
+    await waitForStates(t.states.guest, 6);
+    expect(reveals).toHaveLength(1);
+    expect(reveals[0]?.cells.length).toBeGreaterThan(0);
+    expect(t.states.guest.at(-1)?.nextRoundAt).toBe(time + 8000);
+
+    const before = t.states.guest.length;
+    time += 8000;
+    fireTimer();
+    await waitForStates(t.states.guest, before + 1);
+    expect(t.states.guest.at(-1)?.round?.status).toBe("playing");
+    expect(t.states.guest.at(-1)?.series.roundsPlayed).toBe(1);
+    expect(reveals).toHaveLength(1);
+  });
+
+  it("sends a returning player the same reveal the room got", async () => {
+    const t = await table(settingsOf({ format: "bo3" }));
+    const token = app.store.get(t.code)?.players[1]?.token ?? "";
+    const reveals = record<{ cells: { cell: number; championId: string }[] }>(
+      t.host,
+      "game:reveal",
+    );
+    await start(t);
+    await winRound(t);
+    await waitForStates(t.states.host, 6);
+    expect(reveals).toHaveLength(1);
+
+    const away = next(t.host, "lobby:state");
+    t.guest.disconnect();
+    await away;
+    const back = await client();
+    const again = record<{ cells: { cell: number; championId: string }[] }>(back, "game:reveal");
+    expect(await send(back, "session:resume", { code: t.code, token })).toMatchObject({
+      ok: true,
+    });
+    await new Promise((r) => setTimeout(r, 50));
+    expect(again).toEqual(reveals);
+  });
+
+  it("needs both players to confirm a rematch", async () => {
+    const t = await table();
+    await start(t);
+    await winRound(t);
+    expect(await send(t.host, "game:rematch", {})).toEqual({ ok: true });
+    expect(app.store.get(t.code)?.status).toBe("finished");
+    expect(await send(t.guest, "game:rematch", {})).toEqual({ ok: true });
+    await new Promise((r) => setTimeout(r, 50));
+    const latest = t.states.host.at(-1);
+    expect(latest?.series).toMatchObject({ status: "playing", roundsPlayed: 0 });
+    expect(latest?.round?.status).toBe("playing");
+    expect(app.store.get(t.code)?.status).toBe("playing");
+    expect(liveTimers()).toHaveLength(1);
+  });
+
+  it("refuses a rematch once the opponent has left the lobby", async () => {
+    const t = await table();
+    await start(t);
+    await winRound(t);
+    expect(await send(t.guest, "game:rematch", {})).toEqual({ ok: true });
+    expect(await send(t.guest, "lobby:leave", {})).toEqual({ ok: true });
+    expect(await send(t.host, "game:rematch", {})).toMatchObject({
+      ok: false,
+      error: { code: "illegal-action" },
+    });
+    expect(app.gameFor(t.code)?.series.status).toBe("finished");
+    expect(app.store.get(t.code)?.status).toBe("finished");
+    expect(liveTimers()).toHaveLength(0);
+  });
+
+  it("ends the series when a player forfeits, and stops the timer", async () => {
+    const t = await table({ ...settingsOf({ format: "bo3" }) });
+    await start(t);
+    expect(await send(t.guest, "game:forfeit", {})).toEqual({ ok: true });
+    await waitForStates(t.states.host, 2);
+    expect(t.states.host.at(-1)?.series).toMatchObject({
+      status: "finished",
+      winner: 0,
+      endedBy: "forfeit",
+      forfeitedBy: 1,
+    });
+    expect(liveTimers()).toHaveLength(0);
+    expect(app.store.get(t.code)?.status).toBe("finished");
+    expect(await send(t.host, "game:rematch", {})).toMatchObject({ ok: false });
+  });
+
+  it("counts leaving the lobby as a forfeit once the grace period is over", async () => {
+    const t = await table({ ...settingsOf({ format: "bo3" }) });
+    await start(t);
+    expect(await send(t.guest, "lobby:leave", {})).toEqual({ ok: true });
+    expect(app.store.get(t.code)?.players[1]?.connected).toBe(false);
+    app.sweep();
+    expect(app.gameFor(t.code)?.series.status).toBe("playing");
+
+    time += RECONNECT_GRACE_MS;
+    app.sweep();
+    await waitForStates(t.states.host, 2);
+    expect(t.states.host.at(-1)?.series).toMatchObject({ winner: 0, forfeitedBy: 1 });
+  });
+
+  it("closes a finished lobby once a host who left mid-game is gone for good", async () => {
+    const t = await table();
+    const closed = record<{ reason: string }>(t.guest, "lobby:closed");
+    await start(t);
+    const game = app.gameFor(t.code);
+    if (!game) throw new Error("no game");
+    const miss = () =>
+      send(t.host, "game:answer", { cell: 8, championId: wrongChampion(game.answersForCell(8)) });
+    if (game.round.turn === 0) await miss();
+    const used: string[] = [];
+    for (const cell of [0, 1, 2]) {
+      const championId = game.answersForCell(cell).find((id) => !used.includes(id)) as string;
+      used.push(championId);
+      if (cell === 2) expect(await send(t.host, "lobby:leave", {})).toEqual({ ok: true });
+      await send(t.guest, "game:answer", { cell, championId });
+      if (cell < 2) await miss();
+    }
+    expect(game.series).toMatchObject({ status: "finished", endedBy: "score", winner: 1 });
+    expect(app.store.get(t.code)?.status).toBe("finished");
+
+    app.sweep();
+    expect(app.store.get(t.code)?.players).toHaveLength(2);
+
+    time += RECONNECT_GRACE_MS;
+    app.sweep();
+    await new Promise((r) => setTimeout(r, 20));
+    expect(app.store.get(t.code)).toBeUndefined();
+    expect(closed).toEqual([{ reason: "host-left" }]);
+  });
+
+  it("lets a player who left undo it with session:resume before the grace ends", async () => {
+    const t = await table({ ...settingsOf({ format: "bo3" }) });
+    const token = app.store.get(t.code)?.players[1]?.token ?? "";
+    await start(t);
+    await send(t.guest, "lobby:leave", {});
+    const back = await client();
+    expect(await send(back, "session:resume", { code: t.code, token })).toMatchObject({ ok: true });
+    time += RECONNECT_GRACE_MS * 2;
+    app.sweep();
+    expect(app.gameFor(t.code)?.series.status).toBe("playing");
   });
 });

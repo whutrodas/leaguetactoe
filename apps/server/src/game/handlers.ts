@@ -1,5 +1,5 @@
 import { GridGenerationError } from "@leaguetactoe/data";
-import type { ErrorInfo, Seat } from "@leaguetactoe/shared";
+import type { ErrorInfo, RevealedCell, Seat } from "@leaguetactoe/shared";
 import type { GameServer } from "../app.js";
 import { fail, type GameSocket, type Handlers } from "../handlers.js";
 import { roomOf } from "../lobby/handlers.js";
@@ -29,6 +29,11 @@ export interface GameModuleOptions {
 interface Running {
   game: Game;
   timer?: unknown;
+  /**
+   * The ended round's `game:reveal` cells, kept so the round is revealed once and
+   * a player who comes back sees the same examples. Null while a round is on.
+   */
+  reveal: RevealedCell[] | null;
 }
 
 /**
@@ -87,12 +92,32 @@ export function createGameModule(
     if (outcome.turn) io.to(roomOf(code)).emit("game:turn-result", outcome.turn);
     if (outcome.changed) {
       broadcastState(code);
+      const wasFinished = store.get(code)?.status === "finished";
+      if (running.game.series.status === "playing" && wasFinished) {
+        store.setStatus(code, "playing");
+        options.onLobbyChanged?.(code);
+      }
       if (running.game.series.status === "finished") {
         store.setStatus(code, "finished");
         options.onLobbyChanged?.(code);
       }
     }
+    sendReveal(code);
     reschedule(code);
+  };
+
+  /** Once per ended round, tells everyone an example answer for each open cell. */
+  const sendReveal = (code: string) => {
+    const running = games.get(code);
+    if (!running) return;
+    if (running.game.round.status === "playing") {
+      running.reveal = null;
+    } else if (running.reveal === null) {
+      running.reveal = running.game.reveal(
+        (candidates) => candidates[Math.floor(random() * candidates.length)] as string,
+      );
+      if (running.reveal) io.to(roomOf(code)).emit("game:reveal", { cells: running.reveal });
+    }
   };
 
   const close = (code: string) => {
@@ -159,7 +184,7 @@ export function createGameModule(
         }
         throw error;
       }
-      games.set(code, { game });
+      games.set(code, { game, reveal: null });
       store.setStatus(code, "playing");
       options.onLobbyChanged?.(code);
       broadcastState(code);
@@ -172,6 +197,17 @@ export function createGameModule(
     "game:steal": (socket, { cell, championId }) =>
       act((game, seat) => game.steal(seat, cell, championId, now()))(socket),
     "game:draw-offer": (socket) => act((game, seat) => game.offerDraw(seat, now()))(socket),
+    "game:forfeit": (socket) => act((game, seat) => game.forfeit(seat))(socket),
+    "game:rematch": (socket) => {
+      // Like `lobby:start`: a new series needs both players there. A guest who
+      // left a finished lobby is gone for good, and their earlier vote must not
+      // start a series against an empty seat.
+      const lobby = socket.data.code === undefined ? undefined : store.get(socket.data.code);
+      if (lobby && (lobby.players.length < 2 || lobby.players.some((p) => !p.connected))) {
+        return fail("illegal-action", "Your opponent is not here for a rematch");
+      }
+      return act((game, seat) => game.voteRematch(seat, now(), random))(socket);
+    },
     "game:draw-respond": (socket, { accept }) =>
       act((game, seat) => game.respondToDraw(seat, accept, now()))(socket),
   };
@@ -187,7 +223,14 @@ export function createGameModule(
       const { code, seat } = socket.data;
       if (code === undefined || seat === undefined) return;
       const running = games.get(code);
-      if (running) socket.emit("game:state", running.game.view(seat, now()));
+      if (!running) return;
+      socket.emit("game:state", running.game.view(seat, now()));
+      if (running.reveal) socket.emit("game:reveal", { cells: running.reveal });
+    },
+    /** A player is gone for good (grace period over): they forfeit. */
+    abandon: (code: string, seat: Seat) => {
+      const running = games.get(code);
+      if (running) afterAction(code, running.game.forfeit(seat));
     },
   };
 }

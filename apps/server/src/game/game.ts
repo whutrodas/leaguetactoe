@@ -1,6 +1,11 @@
 import { GridGenerationError, generateGrid, toCategoryMeta, type Grid } from "@leaguetactoe/data";
 import {
+  canRematch,
   expireTurn,
+  forfeit,
+  rematch,
+  revealUnclaimedCells,
+  type RevealedCell,
   nextStartingSeat,
   recordRound,
   roundSeed,
@@ -21,6 +26,9 @@ import {
   type DrawResult,
 } from "@leaguetactoe/shared";
 import { matcherFor, type IndexedData } from "./dataset.js";
+
+/** Pause after a round ends, so players can see the result before the next grid. */
+export const NEXT_ROUND_DELAY_MS = 8000;
 
 /** Tries this many seeds before giving up on building a grid. */
 const GRID_ATTEMPTS = 3;
@@ -54,6 +62,8 @@ const REJECTIONS: Record<string, string> = {
   "own-offer": "You can't answer your own draw offer",
 };
 
+const OVER = "The game is over";
+
 /**
  * One lobby's game: the series, the current round and its grid. The grid's
  * answer lists live here and are never put into any view sent to clients.
@@ -62,6 +72,10 @@ export class Game {
   series: SeriesState;
   round: RoundState;
   private grid: Grid;
+  /** Seats that asked for a rematch. */
+  private rematchVotes = new Set<Seat>();
+  /** When the next round starts, once a round has ended and the series goes on. */
+  private nextRoundAt: number | null = null;
 
   private constructor(
     private readonly settings: LobbySettings,
@@ -110,6 +124,19 @@ export class Game {
     throw last;
   }
 
+  /**
+   * The grid for a round after the first. Keeps the current grid if no new one
+   * can be built, so a running series never ends on a generation error.
+   */
+  private nextGrid(): Grid {
+    try {
+      return this.buildGrid();
+    } catch (error) {
+      if (!(error instanceof GridGenerationError)) throw error;
+      return this.grid;
+    }
+  }
+
   private newRound(now: number): RoundState {
     return startRound(
       {
@@ -125,7 +152,14 @@ export class Game {
 
   /** When the current turn times out, or null if no round is on. */
   get deadline(): number | null {
-    return this.round.deadline;
+    if (this.series.status === "finished") return null;
+    // Between rounds the next wake-up is the start of the next round.
+    return this.round.status === "playing" ? this.round.deadline : this.nextRoundAt;
+  }
+
+  /** One example answer for each cell nobody claimed, or null while the round is on. */
+  reveal(choose?: (candidates: readonly string[]) => string): RevealedCell[] | null {
+    return revealUnclaimedCells(this.round, (cell) => this.answersForCell(cell), choose);
   }
 
   /** Valid champion ids for a cell of the current grid. Server only. */
@@ -134,13 +168,14 @@ export class Game {
   }
 
   /** Applies the result of an engine call: stores the state, records a finished round. */
-  private apply(next: RoundState): boolean {
+  private apply(next: RoundState, now: number): boolean {
     const changed = next !== this.round;
     const wasPlaying = this.round.status === "playing";
     this.round = next;
     if (wasPlaying && next.status !== "playing") {
       const recorded = recordRound(this.series, next);
       if (recorded.ok) this.series = recorded.state;
+      this.nextRoundAt = this.series.status === "playing" ? now + NEXT_ROUND_DELAY_MS : null;
     }
     return changed;
   }
@@ -156,6 +191,9 @@ export class Game {
     now: number,
     steal: boolean,
   ): GameOutcome {
+    if (this.series.status === "finished") {
+      return { ok: false, error: illegal(OVER), changed: false, turn: null };
+    }
     const unknown = this.checkChampion(championId);
     if (unknown) return { ok: false, error: unknown, changed: false, turn: null };
     const submit = steal ? submitSteal : submitAnswer;
@@ -166,7 +204,7 @@ export class Game {
       matcherFor(this.indexed),
     );
     const before = this.round;
-    const changed = this.apply(result.state);
+    const changed = this.apply(result.state, now);
     if (!result.ok) {
       // A timeout may have been applied before the action was refused.
       const timedOut = changed && result.state.turnCount > before.turnCount;
@@ -194,9 +232,9 @@ export class Game {
     return this.play(seat, cell, championId, now, true);
   }
 
-  private draw(result: DrawResult): GameOutcome {
+  private draw(result: DrawResult, now: number): GameOutcome {
     const before = this.round;
-    const changed = this.apply(result.state);
+    const changed = this.apply(result.state, now);
     const timedOut = changed && result.state.turnCount > before.turnCount;
     const turn: TurnEvent | null = timedOut
       ? { seat: before.turn, cell: null, championId: null, outcome: "timeout" }
@@ -213,17 +251,71 @@ export class Game {
   }
 
   offerDraw(seat: Seat, now: number): GameOutcome {
-    return this.draw(offerDraw(this.round, seat, now));
+    if (this.series.status === "finished") return this.refuse(OVER);
+    return this.draw(offerDraw(this.round, seat, now), now);
   }
 
   respondToDraw(seat: Seat, accept: boolean, now: number): GameOutcome {
-    return this.draw(respondToDraw(this.round, seat, accept, now));
+    if (this.series.status === "finished") return this.refuse(OVER);
+    return this.draw(respondToDraw(this.round, seat, accept, now), now);
   }
 
-  /** Ends the turn if its deadline passed. Called by the server's timer. */
+  private refuse(message: string): GameOutcome {
+    return { ok: false, error: illegal(message), changed: false, turn: null };
+  }
+
+  /** A player gives up. The opponent wins the series. */
+  forfeit(seat: Seat): GameOutcome {
+    const result = forfeit(this.series, seat);
+    if (!result.ok) return this.refuse(OVER);
+    this.series = result.state;
+    this.nextRoundAt = null;
+    this.rematchVotes.clear();
+    return { ok: true, changed: true, turn: null };
+  }
+
+  /**
+   * A player asks to play again. Only a series that ended on the score can be
+   * replayed, and both players must ask before a new one starts.
+   */
+  voteRematch(seat: Seat, now: number, random: () => number): GameOutcome {
+    if (!canRematch(this.series)) {
+      return this.refuse(
+        this.series.status === "finished"
+          ? "Nobody is left to play a rematch"
+          : "The series is not over yet",
+      );
+    }
+    this.rematchVotes.add(seat);
+    if (this.rematchVotes.size === 2) {
+      const next = rematch(this.series, Math.floor(random() * 2 ** 32).toString(36));
+      if (!next) return this.refuse(OVER);
+      this.series = next;
+      this.rematchVotes.clear();
+      this.grid = this.nextGrid();
+      this.round = this.newRound(now);
+      this.nextRoundAt = null;
+    }
+    return { ok: true, changed: true, turn: null };
+  }
+
+  /**
+   * Called by the server's timer. Starts the next round when its pause is over,
+   * or ends the turn if its deadline passed.
+   */
   tick(now: number): GameOutcome {
+    if (this.series.status === "finished") return { ok: true, changed: false, turn: null };
+    if (this.round.status !== "playing") {
+      if (this.nextRoundAt === null || now < this.nextRoundAt) {
+        return { ok: true, changed: false, turn: null };
+      }
+      this.grid = this.nextGrid();
+      this.round = this.newRound(now);
+      this.nextRoundAt = null;
+      return { ok: true, changed: true, turn: null };
+    }
     const before = this.round;
-    const changed = this.apply(expireTurn(this.round, now));
+    const changed = this.apply(expireTurn(this.round, now), now);
     return {
       ok: true,
       changed,
@@ -241,7 +333,8 @@ export class Game {
       cols: this.grid.cols.map(toCategoryMeta) as RoundView["cols"],
       cells: r.cells.map(({ owner, championId }) => ({ owner, championId })),
       turn: r.turn,
-      deadline: r.deadline,
+      // After a forfeit the round is stopped where it was: no clock is running.
+      deadline: this.series.status === "finished" ? null : r.deadline,
       stealsLeft: [r.stealsLeft[0], r.stealsLeft[1]],
       drawOffer: r.drawOffer,
       status: r.status,
@@ -262,6 +355,8 @@ export class Game {
         forfeitedBy: s.forfeitedBy,
       },
       round,
+      rematch: [...this.rematchVotes],
+      nextRoundAt: this.nextRoundAt,
       serverTime: now,
     };
   }

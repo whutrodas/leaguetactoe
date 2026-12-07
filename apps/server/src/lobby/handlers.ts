@@ -1,4 +1,4 @@
-import type { LobbyState } from "@leaguetactoe/shared";
+import type { LobbyState, Seat } from "@leaguetactoe/shared";
 import { fail, type GameSocket, type Handlers } from "../handlers.js";
 import type { GameServer } from "../app.js";
 import { RateLimiter } from "./rate-limit.js";
@@ -39,6 +39,8 @@ export interface LobbyModuleOptions {
   onClosed?: (code: string) => void;
   /** Called after a player took their seat back, so they get the game state. */
   onResumed?: (socket: GameSocket) => void;
+  /** Called when a player in a running game stayed away past the grace period. */
+  onAbandoned?: (code: string, seat: Seat) => void;
 }
 
 /**
@@ -109,6 +111,16 @@ export function createLobbyModule(
       const { code, seat } = socket.data;
       if (code === undefined || seat === undefined) {
         return fail("not-in-lobby", "You are not in a lobby");
+      }
+      if (store.get(code)?.status === "playing") {
+        // Leaving a running game counts as a forfeit, but only after the grace
+        // period, so a mis-click or a refresh can be undone with `session:resume`.
+        const lobby = store.setConnected(code, seat, false);
+        void socket.leave(roomOf(code));
+        socket.data.code = undefined;
+        socket.data.seat = undefined;
+        if (lobby) broadcastState(lobby);
+        return { ok: true };
       }
       const left = store.leave(code, seat);
       if (!left.ok) return left;
@@ -182,9 +194,12 @@ export function createLobbyModule(
     sweep: () => {
       for (const lobby of store.expireIdle()) closeRoom(lobby.code, "idle");
       for (const { lobby, player } of store.expiredGrace()) {
-        // Once a game has started, what a missing player costs is decided by
-        // the forfeit rules, not here.
-        if (lobby.status !== "waiting") continue;
+        if (lobby.status === "playing") {
+          options.onAbandoned?.(lobby.code, player.seat);
+          continue;
+        }
+        // Before a game and after it, a player gone for good leaves the lobby,
+        // so a finished lobby doesn't keep a seat for someone who left mid-game.
         if (player.seat === 0) {
           store.leave(lobby.code, 0);
           closeRoom(lobby.code, "host-left");
