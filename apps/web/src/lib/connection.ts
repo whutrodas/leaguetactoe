@@ -1,10 +1,15 @@
 import type {
   Ack,
+  ClientAckData,
+  ClientEventName,
+  ClientPayload,
   ClientToServerEvents,
   JoinedData,
   ServerToClientEvents,
 } from "@leaguetactoe/shared";
 import { io, type Socket } from "socket.io-client";
+import { lobbyStore } from "./lobbyStore.js";
+import { clearSession, loadSession } from "./session.js";
 
 type GameSocket = Socket<ServerToClientEvents, ClientToServerEvents>;
 
@@ -13,40 +18,6 @@ export const SERVER_URL = import.meta.env.VITE_SERVER_URL ?? "http://localhost:3
 /** How long to wait for the server to answer before giving up. */
 const ACK_TIMEOUT_MS = 10_000;
 
-let socket: GameSocket | null = null;
-
-/**
- * The lobby the server has this connection seated in, if any. The server
- * refuses another create or join until the player leaves it, and it lets the
- * seat go by itself when the connection drops or the lobby closes.
- */
-let currentLobby: string | null = null;
-const listeners = new Set<() => void>();
-
-function setCurrentLobby(code: string | null): void {
-  if (code === currentLobby) return;
-  currentLobby = code;
-  for (const listener of listeners) listener();
-}
-
-export const getCurrentLobby = (): string | null => currentLobby;
-
-/** Calls `listener` whenever the current lobby changes. Returns the unsubscribe. */
-export function onCurrentLobbyChange(listener: () => void): () => void {
-  listeners.add(listener);
-  return () => listeners.delete(listener);
-}
-
-/** The one connection the whole app shares. Opened on first use. */
-export function getSocket(): GameSocket {
-  if (!socket) {
-    socket = io(SERVER_URL, { transports: ["websocket", "polling"] });
-    socket.on("disconnect", () => setCurrentLobby(null));
-    socket.on("lobby:closed", () => setCurrentLobby(null));
-  }
-  return socket;
-}
-
 export interface NetworkFailure {
   ok: false;
   error: { code: "network" };
@@ -54,37 +25,93 @@ export interface NetworkFailure {
 
 const NETWORK_FAILURE: NetworkFailure = { ok: false, error: { code: "network" } };
 
-export type JoinRequest =
-  | { event: "lobby:create"; payload: { playerName: string } }
-  | { event: "lobby:join"; payload: { code: string; playerName: string } };
+/** Events whose success seats this connection in a lobby. */
+const SEATING_EVENTS: ReadonlySet<ClientEventName> = new Set([
+  "lobby:create",
+  "lobby:join",
+  "session:resume",
+]);
+
+let socket: GameSocket | null = null;
 
 /**
- * Creates or joins a lobby. Resolves with the server's answer; if the server
- * can't be reached in time the answer is a `network` error instead of a hang.
+ * The one connection the whole app shares. Opened on first use. When it comes
+ * back after a drop, the saved token takes the player's seat back.
  */
-export function enterLobby(request: JoinRequest): Promise<Ack<JoinedData> | NetworkFailure> {
+export function getSocket(): GameSocket {
+  if (socket) return socket;
+  const created: GameSocket = io(SERVER_URL, { transports: ["websocket", "polling"] });
+  lobbyStore.attach(created);
+  let connectedBefore = false;
+  created.on("connect", () => {
+    const session = loadSession();
+    if (connectedBefore && session) void resumeAfterReconnect(session.code, session.token);
+    connectedBefore = true;
+  });
+  socket = created;
+  return created;
+}
+
+async function resumeAfterReconnect(code: string, token: string): Promise<void> {
+  const response = await request("session:resume", { code, token });
+  // The lobby closed or the seat was given up while we were away. A network
+  // failure is left alone: the next reconnect tries again.
+  if (!response.ok && response.error.code !== "network") lobbyStore.close("gone");
+}
+
+/** Sends one event and waits for the server's answer, or gives up after a while. */
+export function request<E extends ClientEventName>(
+  event: E,
+  payload: ClientPayload<E>,
+): Promise<Ack<ClientAckData[E]> | NetworkFailure> {
   return new Promise((resolve) => {
-    const done = (error: Error | null, response?: Ack<JoinedData>) => {
-      if (error || !response) return resolve(NETWORK_FAILURE);
-      if (response.ok) setCurrentLobby(response.data.code);
-      resolve(response);
+    const timed = getSocket().timeout(ACK_TIMEOUT_MS) as unknown as {
+      emit(
+        event: string,
+        payload: unknown,
+        done: (error: Error | null, response?: Ack<ClientAckData[E]>) => void,
+      ): void;
     };
-    const s = getSocket().timeout(ACK_TIMEOUT_MS);
-    if (request.event === "lobby:create") s.emit("lobby:create", request.payload, done);
-    else s.emit("lobby:join", request.payload, done);
+    timed.emit(event, payload, (error, response) => {
+      if (error || !response) return resolve(NETWORK_FAILURE);
+      if (response.ok && SEATING_EVENTS.has(event)) {
+        const { code, seat } = (response as { data: JoinedData }).data;
+        lobbyStore.seat({ code, seat });
+      }
+      resolve(response);
+    });
   });
 }
 
-/** Leaves the lobby this connection is seated in. */
-export function leaveLobby(): Promise<Ack | NetworkFailure> {
-  return new Promise((resolve) => {
-    getSocket()
-      .timeout(ACK_TIMEOUT_MS)
-      .emit("lobby:leave", {}, (error: Error | null, response?: Ack) => {
-        if (error || !response) return resolve(NETWORK_FAILURE);
-        // "not-in-lobby" means the seat is already gone, which is what we wanted.
-        if (response.ok || response.error.code === "not-in-lobby") setCurrentLobby(null);
-        resolve(response);
-      });
-  });
+/**
+ * The lobby the server has this connection seated in, if any. The server
+ * refuses another create or join until the player leaves it, and it lets the
+ * seat go by itself when the connection drops or the lobby closes.
+ */
+export const getCurrentLobby = (): string | null => lobbyStore.getSnapshot().seated?.code ?? null;
+
+/** Calls `listener` whenever the current lobby (or anything else in the store) changes. */
+export const onCurrentLobbyChange = (listener: () => void): (() => void) =>
+  lobbyStore.subscribe(listener);
+
+export type JoinRequest =
+  | { event: "lobby:create"; payload: ClientPayload<"lobby:create"> }
+  | { event: "lobby:join"; payload: ClientPayload<"lobby:join"> };
+
+/** Creates or joins a lobby. A server that doesn't answer in time gives a `network` error. */
+export function enterLobby(request_: JoinRequest): Promise<Ack<JoinedData> | NetworkFailure> {
+  return request_.event === "lobby:create"
+    ? request("lobby:create", request_.payload)
+    : request("lobby:join", request_.payload);
+}
+
+/** Leaves the lobby this connection is seated in and forgets the saved seat. */
+export async function leaveLobby(): Promise<Ack | NetworkFailure> {
+  const response = await request("lobby:leave", {});
+  // "not-in-lobby" means the seat is already gone, which is what we wanted.
+  if (response.ok || response.error.code === "not-in-lobby") {
+    clearSession();
+    lobbyStore.reset();
+  }
+  return response;
 }

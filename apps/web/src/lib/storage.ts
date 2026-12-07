@@ -22,3 +22,11 @@ export function writeItem(key: string, value: string): void {
     // Storage is full or blocked: the app still works, it just forgets.
   }
 }
+
+export function removeItem(key: string): void {
+  try {
+    safe()?.removeItem(key);
+  } catch {
+    // Nothing to do if storage is blocked.
+  }
+}
