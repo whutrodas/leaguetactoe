@@ -50,6 +50,9 @@ function fakeFetch() {
     urls.push(url);
     if (url.endsWith("/v1/skins.json")) return Response.json(skins);
     if (url.endsWith("/v1/skinlines.json")) return Response.json(skinLines);
+    if (url.endsWith("/content-metadata.json")) {
+      return Response.json({ version: "16.24.8500000+branch.releases-16-24.content.release" });
+    }
     return new Response("nope", { status: 404, statusText: "Not Found" });
   });
   return { fetch: impl as unknown as typeof fetch, urls };
@@ -82,14 +85,31 @@ describe("fetchSkinDataset", () => {
     });
   });
 
+  it("records the real patch of the latest snapshot when none is given", async () => {
+    const { fetch, urls } = fakeFetch();
+    const dataset = await fetchSkinDataset({ champions, fetch });
+    expect(dataset.patch).toBe("16.24");
+    expect(
+      urls.filter((url) => url.includes("/v1/")).every((url) => url.includes("/latest/")),
+    ).toBe(true);
+  });
+
+  it("fails on an unreadable CommunityDragon version", async () => {
+    const odd = vi.fn(async (input: string | URL | Request) =>
+      String(input).endsWith("/content-metadata.json")
+        ? Response.json({ version: "weird" })
+        : Response.json({}),
+    );
+    await expect(
+      fetchSkinDataset({ champions, fetch: odd as unknown as typeof fetch }),
+    ).rejects.toThrow(/Unexpected CommunityDragon version/);
+  });
+
   it("requests the given patch, or latest by default", async () => {
     const a = fakeFetch();
     await fetchSkinDataset({ champions, patch: "16.23", fetch: a.fetch });
     expect(a.urls.every((url) => url.includes("raw.communitydragon.org/16.23/"))).toBe(true);
-    const b = fakeFetch();
-    const dataset = await fetchSkinDataset({ champions, fetch: b.fetch });
-    expect(dataset.patch).toBe("latest");
-    expect(b.urls.every((url) => url.includes("/latest/"))).toBe(true);
+    expect(a.urls.some((url) => url.includes("content-metadata"))).toBe(false);
   });
 
   it("fails clearly on an HTTP error", async () => {

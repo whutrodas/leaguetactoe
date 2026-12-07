@@ -4,6 +4,9 @@ on:
   pull_request:
   push:
     branches: [master]
+  # The data refresh starts this on its branch: pull requests opened with the
+  # built-in token don't trigger the pull_request event above.
+  workflow_dispatch:
 
 concurrency:
   group: check-${{ github.ref }}

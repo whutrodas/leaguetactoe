@@ -1,5 +1,8 @@
 import { z } from "zod";
 
+/** CommunityDragon's content-metadata.json: the build a snapshot belongs to, e.g. "16.23.8418428+branch...". */
+export const CdragonMetadataSchema = z.object({ version: z.string().min(1) });
+
 /** The parts we use of CommunityDragon's v1/skins.json. Extra fields are ignored. */
 export const CdragonSkinsFileSchema = z.record(
   z.string(),
