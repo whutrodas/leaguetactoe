@@ -1,3 +1,4 @@
+import { MIN_CATEGORY_FAMILIES } from "@leaguetactoe/shared";
 import type { Category, CategoryFamily, Champion } from "../schema/index.js";
 import { createRng } from "./rng.js";
 
@@ -23,12 +24,8 @@ export const EASY_CELL_ANSWERS = 25;
  */
 export const DEFAULT_MAX_ATTEMPTS = 20000;
 
-/**
- * Fewest category families a lobby can enable. A single family is either too
- * narrow to be fun (skins only) or can't make a grid at all (lore alone, whose
- * regions don't overlap; kit alone with steals on).
- */
-export const MIN_FAMILIES = 2;
+/** Fewest category families a lobby can enable. See `MIN_CATEGORY_FAMILIES` in shared. */
+export const MIN_FAMILIES = MIN_CATEGORY_FAMILIES;
 
 export function minAnswersFor(steals: boolean): number {
   return steals ? MIN_ANSWERS_WITH_STEALS : MIN_ANSWERS;

@@ -1,10 +1,10 @@
+import { CATEGORY_FAMILIES, CategoryFamilySchema, type CategoryFamily } from "@leaguetactoe/shared";
 import { z } from "zod";
 import type { Champion } from "./champion.js";
 import { NamespacedIdSchema } from "./ids.js";
 
-export const CATEGORY_FAMILIES = ["attributes", "lore", "cosmetics", "pro-play", "kit"] as const;
-export const CategoryFamilySchema = z.enum(CATEGORY_FAMILIES);
-export type CategoryFamily = z.infer<typeof CategoryFamilySchema>;
+// The family list lives in shared so the lobby protocol can use it too.
+export { CATEGORY_FAMILIES, CategoryFamilySchema, type CategoryFamily };
 
 /** Serializable part of a category (safe to send to clients). */
 export const CategoryMetaSchema = z.object({
