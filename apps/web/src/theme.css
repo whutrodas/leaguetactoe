@@ -198,3 +198,127 @@ hr {
   margin: 0;
   color: var(--gold-bright);
 }
+
+/* Lobby */
+.lobby {
+  display: grid;
+  gap: 1.5rem;
+  width: min(56rem, 100%);
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  align-items: start;
+}
+
+.lobby .card,
+.share {
+  width: 100%;
+}
+
+.share {
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  background: var(--bg-raised);
+  text-align: center;
+}
+
+.code {
+  margin: 0.5rem 0 1rem;
+  color: var(--gold-bright);
+  font-family: var(--font-display);
+  font-size: 2rem;
+  letter-spacing: 0.3em;
+}
+
+.qr {
+  display: block;
+  margin: 1rem auto 0;
+}
+
+.players {
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.players li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0;
+  color: var(--gold-bright);
+}
+
+.players em {
+  color: var(--text);
+  font-size: 0.85rem;
+}
+
+.players .away {
+  opacity: 0.6;
+}
+
+.players .empty {
+  color: var(--text);
+  font-style: italic;
+}
+
+.dot {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--blue);
+}
+
+.away .dot {
+  background: var(--danger);
+}
+
+.settings {
+  margin: 1rem 0;
+  padding: 1rem;
+  border: 1px solid var(--border);
+}
+
+.settings legend {
+  padding: 0 0.5rem;
+  color: var(--gold);
+  font-family: var(--font-display);
+}
+
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin: 0.6rem 0;
+  color: var(--gold-bright);
+}
+
+.check input {
+  width: auto;
+  margin-top: 0.3rem;
+}
+
+.check small {
+  display: block;
+}
+
+.hint {
+  color: var(--text);
+  font-size: 0.85rem;
+}
+
+.label {
+  display: block;
+  margin-top: 1rem;
+  color: var(--gold);
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+button.link {
+  margin-top: 1rem;
+  border: 0;
+  color: var(--text);
+  text-decoration: underline;
+  text-transform: none;
+}

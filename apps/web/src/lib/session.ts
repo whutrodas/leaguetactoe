@@ -1,5 +1,5 @@
 import { LobbyCodeSchema, type Seat } from "@leaguetactoe/shared";
-import { readItem, writeItem } from "./storage.js";
+import { readItem, removeItem, writeItem } from "./storage.js";
 
 const KEY = "ltt.session";
 
@@ -12,6 +12,10 @@ export interface StoredSession {
 
 export function saveSession(session: StoredSession): void {
   writeItem(KEY, JSON.stringify(session));
+}
+
+export function clearSession(): void {
+  removeItem(KEY);
 }
 
 export function loadSession(): StoredSession | null {
