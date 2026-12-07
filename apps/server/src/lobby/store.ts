@@ -1,0 +1,194 @@
+import { randomBytes } from "node:crypto";
+import {
+  DEFAULT_LOBBY_SETTINGS,
+  LobbySettingsSchema,
+  type ErrorInfo,
+  type LobbySettings,
+  type LobbyState,
+  type Seat,
+} from "@leaguetactoe/shared";
+
+/** A lobby with no activity for this long is removed. */
+export const LOBBY_IDLE_MS = 2 * 60 * 1000;
+
+/** Letters and digits without look-alikes (no 0/O, 1/I), to make codes easy to read out. */
+const CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+const CODE_LENGTH = 6;
+const MAX_CODE_TRIES = 20;
+
+export interface LobbyPlayer {
+  seat: Seat;
+  name: string;
+  /** Secret that proves who a player is when they come back. Never broadcast. */
+  token: string;
+  connected: boolean;
+}
+
+export interface Lobby {
+  code: string;
+  settings: LobbySettings;
+  /** Index is the seat. Seat 0 created the lobby and is the host. */
+  players: LobbyPlayer[];
+  status: LobbyState["status"];
+  lastActivity: number;
+}
+
+export type StoreResult<T> = ({ ok: true } & T) | { ok: false; error: ErrorInfo };
+
+const fail = (code: ErrorInfo["code"], message: string): { ok: false; error: ErrorInfo } => ({
+  ok: false,
+  error: { code, message },
+});
+
+export interface StoreOptions {
+  now?: () => number;
+  /** Returns a number in [0, 1). Replace in tests for predictable codes. */
+  random?: () => number;
+  idleMs?: number;
+}
+
+/** In-memory lobbies. Knows the rules; has nothing to do with sockets. */
+export class LobbyStore {
+  private readonly lobbies = new Map<string, Lobby>();
+  private readonly now: () => number;
+  private readonly random: () => number;
+  private readonly idleMs: number;
+
+  constructor(options: StoreOptions = {}) {
+    this.now = options.now ?? Date.now;
+    this.random = options.random ?? Math.random;
+    this.idleMs = options.idleMs ?? LOBBY_IDLE_MS;
+  }
+
+  get size(): number {
+    return this.lobbies.size;
+  }
+
+  get(code: string): Lobby | undefined {
+    return this.lobbies.get(code);
+  }
+
+  private newCode(): string | null {
+    for (let tries = 0; tries < MAX_CODE_TRIES; tries++) {
+      let code = "";
+      for (let i = 0; i < CODE_LENGTH; i++) {
+        code += CODE_ALPHABET[Math.floor(this.random() * CODE_ALPHABET.length)];
+      }
+      if (!this.lobbies.has(code)) return code;
+    }
+    return null;
+  }
+
+  create(name: string, settings: LobbySettings = DEFAULT_LOBBY_SETTINGS) {
+    const code = this.newCode();
+    if (!code) return fail("rate-limited", "Too many lobbies right now, try again shortly");
+    const player: LobbyPlayer = {
+      seat: 0,
+      name,
+      token: randomBytes(24).toString("base64url"),
+      connected: true,
+    };
+    const lobby: Lobby = {
+      code,
+      settings,
+      players: [player],
+      status: "waiting",
+      lastActivity: this.now(),
+    };
+    this.lobbies.set(code, lobby);
+    return { ok: true, lobby, player } as const;
+  }
+
+  join(code: string, name: string): StoreResult<{ lobby: Lobby; player: LobbyPlayer }> {
+    const lobby = this.lobbies.get(code);
+    if (!lobby) return fail("lobby-not-found", `No lobby with code ${code}`);
+    if (lobby.players.length >= 2 || lobby.status !== "waiting") {
+      return fail("lobby-full", "This lobby is full");
+    }
+    if (lobby.players.some((p) => p.name.toLowerCase() === name.toLowerCase())) {
+      return fail("illegal-action", "The other player already uses that name");
+    }
+    const player: LobbyPlayer = {
+      seat: 1,
+      name,
+      token: randomBytes(24).toString("base64url"),
+      connected: true,
+    };
+    lobby.players.push(player);
+    lobby.lastActivity = this.now();
+    return { ok: true, lobby, player };
+  }
+
+  /**
+   * A player leaves. If the host leaves, the lobby closes. If the guest
+   * leaves, only they go and the seat opens up again.
+   */
+  leave(code: string, seat: Seat): StoreResult<{ closed: boolean; lobby: Lobby }> {
+    const lobby = this.lobbies.get(code);
+    if (!lobby || !lobby.players[seat]) return fail("not-in-lobby", "You are not in a lobby");
+    if (seat === 0) {
+      this.lobbies.delete(code);
+      return { ok: true, closed: true, lobby };
+    }
+    lobby.players.splice(seat, 1);
+    lobby.lastActivity = this.now();
+    return { ok: true, closed: false, lobby };
+  }
+
+  /** Only the host can change settings, and only before the game starts. */
+  setSettings(code: string, seat: Seat, settings: unknown): StoreResult<{ lobby: Lobby }> {
+    const lobby = this.lobbies.get(code);
+    if (!lobby || !lobby.players[seat]) return fail("not-in-lobby", "You are not in a lobby");
+    if (seat !== 0) return fail("not-host", "Only the host can change the settings");
+    if (lobby.status !== "waiting") {
+      return fail("illegal-action", "Settings can't change once the game has started");
+    }
+    const parsed = LobbySettingsSchema.safeParse(settings);
+    if (!parsed.success) {
+      return fail("invalid-payload", parsed.error.issues[0]?.message ?? "Invalid settings");
+    }
+    lobby.settings = parsed.data;
+    lobby.lastActivity = this.now();
+    return { ok: true, lobby };
+  }
+
+  setConnected(code: string, seat: Seat, connected: boolean): Lobby | undefined {
+    const lobby = this.lobbies.get(code);
+    const player = lobby?.players[seat];
+    if (!lobby || !player) return undefined;
+    player.connected = connected;
+    return lobby;
+  }
+
+  /** Marks the lobby as active, which restarts its idle timer. */
+  touch(code: string): void {
+    const lobby = this.lobbies.get(code);
+    if (lobby) lobby.lastActivity = this.now();
+  }
+
+  /** Removes every lobby idle for longer than the limit and returns them. */
+  expireIdle(): Lobby[] {
+    const now = this.now();
+    const expired: Lobby[] = [];
+    for (const lobby of this.lobbies.values()) {
+      if (now - lobby.lastActivity >= this.idleMs) expired.push(lobby);
+    }
+    for (const lobby of expired) this.lobbies.delete(lobby.code);
+    return expired;
+  }
+
+  /** The lobby as clients see it. Tokens are left out. */
+  toState(lobby: Lobby): LobbyState {
+    return {
+      code: lobby.code,
+      status: lobby.status,
+      settings: lobby.settings,
+      players: lobby.players.map((p) => ({
+        seat: p.seat,
+        name: p.name,
+        connected: p.connected,
+        host: p.seat === 0,
+      })),
+    };
+  }
+}
