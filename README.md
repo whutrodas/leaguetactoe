@@ -14,7 +14,7 @@ Each round shows a 3×3 grid. Every row and every column has a category, such as
 - Each turn has a timer (30 seconds by default). If it runs out you lose the turn.
 - Three claimed cells in a row, column or diagonal win the round. A full board with no line is a draw.
 - Optional **steals**: claim a cell your opponent already holds, using a different unused champion. Each player gets 3 steals per round. A failed steal loses your turn and uses up the steal. Stolen cells can be stolen back.
-- A draw can be offered once 3 or fewer cells are empty, or after 8 turns.
+- A draw can be offered on your own turn once 3 or fewer cells are empty, or after 8 turns. The turn timer keeps running while the offer is open.
 - Series come in several formats (for example best of 1 or best of 5). Draws don't count toward the score, and every round has a new grid.
 
 Categories come from several families: attributes (class, lane, range, resource), lore (regions, species), cosmetics (skin lines), pro play (Worlds finals, player champion pools) and kit (abilities such as dashes, shields and global ultimates).
