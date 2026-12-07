@@ -7,6 +7,7 @@ describe("loadConfig", () => {
       port: DEFAULT_PORT,
       host: "0.0.0.0",
       corsOrigins: DEFAULT_CORS_ORIGINS,
+      trustProxy: false,
     });
   });
 
@@ -16,11 +17,13 @@ describe("loadConfig", () => {
         PORT: "8080",
         HOST: "127.0.0.1",
         CORS_ORIGINS: "https://a.example, https://b.example ,",
+        TRUST_PROXY: "true",
       }),
     ).toEqual({
       port: 8080,
       host: "127.0.0.1",
       corsOrigins: ["https://a.example", "https://b.example"],
+      trustProxy: true,
     });
   });
 
@@ -30,6 +33,10 @@ describe("loadConfig", () => {
 
   it.each(["abc", "-1", "70000", "80.5"])("rejects PORT=%s", (port) => {
     expect(() => loadConfig({ PORT: port })).toThrow(/PORT/);
+  });
+
+  it("rejects a TRUST_PROXY that is not true or false", () => {
+    expect(() => loadConfig({ TRUST_PROXY: "yes" })).toThrow(/TRUST_PROXY/);
   });
 
   it("rejects an empty origin list", () => {

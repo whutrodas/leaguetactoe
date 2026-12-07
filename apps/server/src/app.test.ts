@@ -11,7 +11,10 @@ let port: number;
 const clients: Client[] = [];
 
 async function start(handlers: Handlers = {}) {
-  app = createApp({ port: 0, host: "127.0.0.1", corsOrigins: ["*"] }, handlers);
+  app = createApp(
+    { port: 0, host: "127.0.0.1", corsOrigins: ["*"], trustProxy: false },
+    { handlers },
+  );
   port = await app.listen();
 }
 
@@ -59,7 +62,7 @@ describe("socket connections", () => {
 
   it("answers an event with no handler as not implemented", async () => {
     const socket = await client();
-    const response = await send(socket, "lobby:leave", {});
+    const response = await send(socket, "lobby:start", {});
     expect(response).toMatchObject({ ok: false, error: { code: "not-implemented" } });
   });
 });
