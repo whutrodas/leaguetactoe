@@ -1,0 +1,45 @@
+{
+  "app": {
+    "name": "League Tac Toe",
+    "tagline": "Name a champion for every square. Beat your friend to three in a row."
+  },
+  "nav": { "home": "Home", "language": "Language" },
+  "home": {
+    "nickname": "Nickname",
+    "nicknamePlaceholder": "Summoner name",
+    "create": "Create lobby",
+    "creating": "Creating…",
+    "joinTitle": "Have a code?",
+    "code": "Lobby code",
+    "codePlaceholder": "ABC123",
+    "join": "Join",
+    "joining": "Joining…",
+    "nicknameSaved": "Nickname saved.",
+    "inLobby": "You're in lobby {{code}}. Leave it to create or join another one.",
+    "backToLobby": "Back to the lobby",
+    "leave": "Leave lobby",
+    "leaving": "Leaving…"
+  },
+  "lobby": {
+    "title": "Lobby {{code}}",
+    "soon": "The lobby screen is coming soon.",
+    "back": "Back to home"
+  },
+  "notFound": { "title": "Page not found", "back": "Back to home" },
+  "validation": {
+    "nickname": "Enter a nickname (1 to 24 characters).",
+    "code": "Enter the 6-character lobby code."
+  },
+  "errors": {
+    "generic": "Something went wrong. Please try again.",
+    "offline": "Can't reach the server. Please try again.",
+    "lobby-not-found": "No lobby with that code.",
+    "lobby-full": "That lobby is full.",
+    "rate-limited": "Too many requests. Wait a moment and try again.",
+    "illegal-action": "That isn't possible right now.",
+    "invalid-payload": "Check the nickname and code and try again."
+  },
+  "footer": {
+    "disclaimer": "League Tac Toe isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc."
+  }
+}

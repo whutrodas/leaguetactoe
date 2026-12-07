@@ -49,6 +49,17 @@ Other useful scripts, all run from the repository root:
 | `npm run format:check` | Check formatting with Prettier               |
 | `npm run check:esm`    | Check that built output imports as valid ESM |
 
+### Running the game locally
+
+Start the server and the web app in two terminals:
+
+```sh
+npm run dev -w @leaguetactoe/server   # http://localhost:3001
+npm run dev -w @leaguetactoe/web      # http://localhost:5173
+```
+
+The web app talks to `http://localhost:3001` unless `VITE_SERVER_URL` says otherwise. The server only accepts the web origins listed in `CORS_ORIGINS` (default `http://localhost:5173`).
+
 ### Refreshing the datasets
 
 The datasets in `packages/data/data` are generated. A scheduled workflow refreshes them every Wednesday and opens a pull request when something changed. To run it yourself:
