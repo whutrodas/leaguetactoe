@@ -1,0 +1,3595 @@
+{
+  "version": "16.23.1",
+  "champions": [
+    {
+      "id": "Aatrox",
+      "key": "266",
+      "name": {
+        "en": "Aatrox",
+        "ko": "아트록스",
+        "zh": "暗裔剑魔",
+        "ja": "エイトロックス",
+        "fr": "Aatrox",
+        "es": "Aatrox",
+        "pt": "Aatrox",
+        "tr": "Aatrox"
+      },
+      "roles": [
+        "Fighter"
+      ],
+      "resource": "Blood Well",
+      "attackRange": 175,
+      "icon": "Aatrox.png"
+    },
+    {
+      "id": "Ahri",
+      "key": "103",
+      "name": {
+        "en": "Ahri",
+        "ko": "아리",
+        "zh": "九尾妖狐",
+        "ja": "アーリ",
+        "fr": "Ahri",
+        "es": "Ahri",
+        "pt": "Ahri",
+        "tr": "Ahri"
+      },
+      "roles": [
+        "Mage",
+        "Assassin"
+      ],
+      "resource": "Mana",
+      "attackRange": 550,
+      "icon": "Ahri.png"
+    },
+    {
+      "id": "Akali",
+      "key": "84",
+      "name": {
+        "en": "Akali",
+        "ko": "아칼리",
+        "zh": "离群之刺",
+        "ja": "アカリ",
+        "fr": "Akali",
+        "es": "Akali",
+        "pt": "Akali",
+        "tr": "Akali"
+      },
+      "roles": [
+        "Assassin"
+      ],
+      "resource": "Energy",
+      "attackRange": 125,
+      "icon": "Akali.png"
+    },
+    {
+      "id": "Akshan",
+      "key": "166",
+      "name": {
+        "en": "Akshan",
+        "ko": "아크샨",
+        "zh": "影哨",
+        "ja": "アクシャン",
+        "fr": "Akshan",
+        "es": "Akshan",
+        "pt": "Akshan",
+        "tr": "Akshan"
+      },
+      "roles": [
+        "Marksman",
+        "Assassin"
+      ],
+      "resource": "Mana",
+      "attackRange": 500,
+      "icon": "Akshan.png"
+    },
+    {
+      "id": "Alistar",
+      "key": "12",
+      "name": {
+        "en": "Alistar",
+        "ko": "알리스타",
+        "zh": "牛头酋长",
+        "ja": "アリスター",
+        "fr": "Alistar",
+        "es": "Alistar",
+        "pt": "Alistar",
+        "tr": "Alistar"
+      },
+      "roles": [
+        "Tank",
+        "Support"
+      ],
+      "resource": "Mana",
+      "attackRange": 125,
+      "icon": "Alistar.png"
+    },
+    {
+      "id": "Ambessa",
+      "key": "799",
+      "name": {
+        "en": "Ambessa",
+        "ko": "암베사",
+        "zh": "铁血狼母",
+        "ja": "アンベッサ",
+        "fr": "Ambessa",
+        "es": "Ambessa",
+        "pt": "Ambessa",
+        "tr": "Ambessa"
+      },
+      "roles": [
+        "Fighter",
+        "Assassin"
+      ],
+      "resource": "Energy",
+      "attackRange": 125,
+      "icon": "Ambessa.png"
+    },
+    {
+      "id": "Amumu",
+      "key": "32",
+      "name": {
+        "en": "Amumu",
+        "ko": "아무무",
+        "zh": "殇之木乃伊",
+        "ja": "アムム",
+        "fr": "Amumu",
+        "es": "Amumu",
+        "pt": "Amumu",
+        "tr": "Amumu"
+      },
+      "roles": [
+        "Tank",
+        "Support"
+      ],
+      "resource": "Mana",
+      "attackRange": 125,
+      "icon": "Amumu.png"
+    },
+    {
+      "id": "Anivia",
+      "key": "34",
+      "name": {
+        "en": "Anivia",
+        "ko": "애니비아",
+        "zh": "冰晶凤凰",
+        "ja": "アニビア",
+        "fr": "Anivia",
+        "es": "Anivia",
+        "pt": "Anivia",
+        "tr": "Anivia"
+      },
+      "roles": [
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 600,
+      "icon": "Anivia.png"
+    },
+    {
+      "id": "Annie",
+      "key": "1",
+      "name": {
+        "en": "Annie",
+        "ko": "애니",
+        "zh": "黑暗之女",
+        "ja": "アニー",
+        "fr": "Annie",
+        "es": "Annie",
+        "pt": "Annie",
+        "tr": "Annie"
+      },
+      "roles": [
+        "Mage",
+        "Support"
+      ],
+      "resource": "Mana",
+      "attackRange": 625,
+      "icon": "Annie.png"
+    },
+    {
+      "id": "Aphelios",
+      "key": "523",
+      "name": {
+        "en": "Aphelios",
+        "ko": "아펠리오스",
+        "zh": "残月之肃",
+        "ja": "アフェリオス",
+        "fr": "Aphelios",
+        "es": "Aphelios",
+        "pt": "Aphelios",
+        "tr": "Aphelios"
+      },
+      "roles": [
+        "Marksman"
+      ],
+      "resource": "Mana",
+      "attackRange": 550,
+      "icon": "Aphelios.png"
+    },
+    {
+      "id": "Ashe",
+      "key": "22",
+      "name": {
+        "en": "Ashe",
+        "ko": "애쉬",
+        "zh": "寒冰射手",
+        "ja": "アッシュ",
+        "fr": "Ashe",
+        "es": "Ashe",
+        "pt": "Ashe",
+        "tr": "Ashe"
+      },
+      "roles": [
+        "Marksman",
+        "Support"
+      ],
+      "resource": "Mana",
+      "attackRange": 600,
+      "icon": "Ashe.png"
+    },
+    {
+      "id": "AurelionSol",
+      "key": "136",
+      "name": {
+        "en": "Aurelion Sol",
+        "ko": "아우렐리온 솔",
+        "zh": "铸星龙王",
+        "ja": "オレリオン・ソル",
+        "fr": "Aurelion Sol",
+        "es": "Aurelion Sol",
+        "pt": "Aurelion Sol",
+        "tr": "Aurelion Sol"
+      },
+      "roles": [
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 550,
+      "icon": "AurelionSol.png"
+    },
+    {
+      "id": "Aurora",
+      "key": "893",
+      "name": {
+        "en": "Aurora",
+        "ko": "오로라",
+        "zh": "双界灵兔",
+        "ja": "オーロラ",
+        "fr": "Aurora",
+        "es": "Aurora",
+        "pt": "Aurora",
+        "tr": "Aurora"
+      },
+      "roles": [
+        "Mage",
+        "Assassin"
+      ],
+      "resource": "Mana",
+      "attackRange": 550,
+      "icon": "Aurora.png"
+    },
+    {
+      "id": "Azir",
+      "key": "268",
+      "name": {
+        "en": "Azir",
+        "ko": "아지르",
+        "zh": "沙漠皇帝",
+        "ja": "アジール",
+        "fr": "Azir",
+        "es": "Azir",
+        "pt": "Azir",
+        "tr": "Azir"
+      },
+      "roles": [
+        "Mage",
+        "Marksman"
+      ],
+      "resource": "Mana",
+      "attackRange": 550,
+      "icon": "Azir.png"
+    },
+    {
+      "id": "Bard",
+      "key": "432",
+      "name": {
+        "en": "Bard",
+        "ko": "바드",
+        "zh": "星界游神",
+        "ja": "バード",
+        "fr": "Bard",
+        "es": "Bardo",
+        "pt": "Bardo",
+        "tr": "Bard"
+      },
+      "roles": [
+        "Support",
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 500,
+      "icon": "Bard.png"
+    },
+    {
+      "id": "Belveth",
+      "key": "200",
+      "name": {
+        "en": "Bel'Veth",
+        "ko": "벨베스",
+        "zh": "虚空女皇",
+        "ja": "ベル＝ヴェス",
+        "fr": "Bel'Veth",
+        "es": "Bel'Veth",
+        "pt": "Bel'Veth",
+        "tr": "Bel'Veth"
+      },
+      "roles": [
+        "Fighter"
+      ],
+      "resource": "Manaless",
+      "attackRange": 150,
+      "icon": "Belveth.png"
+    },
+    {
+      "id": "Blitzcrank",
+      "key": "53",
+      "name": {
+        "en": "Blitzcrank",
+        "ko": "블리츠크랭크",
+        "zh": "蒸汽机器人",
+        "ja": "ブリッツクランク",
+        "fr": "Blitzcrank",
+        "es": "Blitzcrank",
+        "pt": "Blitzcrank",
+        "tr": "Blitzcrank"
+      },
+      "roles": [
+        "Tank",
+        "Support"
+      ],
+      "resource": "Mana",
+      "attackRange": 125,
+      "icon": "Blitzcrank.png"
+    },
+    {
+      "id": "Brand",
+      "key": "63",
+      "name": {
+        "en": "Brand",
+        "ko": "브랜드",
+        "zh": "复仇焰魂",
+        "ja": "ブランド",
+        "fr": "Brand",
+        "es": "Brand",
+        "pt": "Brand",
+        "tr": "Brand"
+      },
+      "roles": [
+        "Mage",
+        "Support"
+      ],
+      "resource": "Mana",
+      "attackRange": 550,
+      "icon": "Brand.png"
+    },
+    {
+      "id": "Braum",
+      "key": "201",
+      "name": {
+        "en": "Braum",
+        "ko": "브라움",
+        "zh": "弗雷尔卓德之心",
+        "ja": "ブラウム",
+        "fr": "Braum",
+        "es": "Braum",
+        "pt": "Braum",
+        "tr": "Braum"
+      },
+      "roles": [
+        "Tank",
+        "Support"
+      ],
+      "resource": "Mana",
+      "attackRange": 125,
+      "icon": "Braum.png"
+    },
+    {
+      "id": "Briar",
+      "key": "233",
+      "name": {
+        "en": "Briar",
+        "ko": "브라이어",
+        "zh": "狂厄蔷薇",
+        "ja": "ブライアー",
+        "fr": "Briar",
+        "es": "Briar",
+        "pt": "Briar",
+        "tr": "Briar"
+      },
+      "roles": [
+        "Fighter",
+        "Assassin"
+      ],
+      "resource": "Fury",
+      "attackRange": 125,
+      "icon": "Briar.png"
+    },
+    {
+      "id": "Caitlyn",
+      "key": "51",
+      "name": {
+        "en": "Caitlyn",
+        "ko": "케이틀린",
+        "zh": "皮城女警",
+        "ja": "ケイトリン",
+        "fr": "Caitlyn",
+        "es": "Caitlyn",
+        "pt": "Caitlyn",
+        "tr": "Caitlyn"
+      },
+      "roles": [
+        "Marksman"
+      ],
+      "resource": "Mana",
+      "attackRange": 650,
+      "icon": "Caitlyn.png"
+    },
+    {
+      "id": "Camille",
+      "key": "164",
+      "name": {
+        "en": "Camille",
+        "ko": "카밀",
+        "zh": "青钢影",
+        "ja": "カミール",
+        "fr": "Camille",
+        "es": "Camille",
+        "pt": "Camille",
+        "tr": "Camille"
+      },
+      "roles": [
+        "Fighter",
+        "Assassin"
+      ],
+      "resource": "Mana",
+      "attackRange": 125,
+      "icon": "Camille.png"
+    },
+    {
+      "id": "Cassiopeia",
+      "key": "69",
+      "name": {
+        "en": "Cassiopeia",
+        "ko": "카시오페아",
+        "zh": "魔蛇之拥",
+        "ja": "カシオペア",
+        "fr": "Cassiopeia",
+        "es": "Cassiopeia",
+        "pt": "Cassiopeia",
+        "tr": "Cassiopeia"
+      },
+      "roles": [
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 550,
+      "icon": "Cassiopeia.png"
+    },
+    {
+      "id": "Chogath",
+      "key": "31",
+      "name": {
+        "en": "Cho'Gath",
+        "ko": "초가스",
+        "zh": "虚空恐惧",
+        "ja": "チョ＝ガス",
+        "fr": "Cho'Gath",
+        "es": "Cho'Gath",
+        "pt": "Cho'Gath",
+        "tr": "Cho'Gath"
+      },
+      "roles": [
+        "Tank",
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 125,
+      "icon": "Chogath.png"
+    },
+    {
+      "id": "Corki",
+      "key": "42",
+      "name": {
+        "en": "Corki",
+        "ko": "코르키",
+        "zh": "英勇投弹手",
+        "ja": "コーキ",
+        "fr": "Corki",
+        "es": "Corki",
+        "pt": "Corki",
+        "tr": "Corki"
+      },
+      "roles": [
+        "Marksman",
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 550,
+      "icon": "Corki.png"
+    },
+    {
+      "id": "Darius",
+      "key": "122",
+      "name": {
+        "en": "Darius",
+        "ko": "다리우스",
+        "zh": "诺克萨斯之手",
+        "ja": "ダリウス",
+        "fr": "Darius",
+        "es": "Darius",
+        "pt": "Darius",
+        "tr": "Darius"
+      },
+      "roles": [
+        "Fighter",
+        "Tank"
+      ],
+      "resource": "Mana",
+      "attackRange": 175,
+      "icon": "Darius.png"
+    },
+    {
+      "id": "Diana",
+      "key": "131",
+      "name": {
+        "en": "Diana",
+        "ko": "다이애나",
+        "zh": "皎月女神",
+        "ja": "ダイアナ",
+        "fr": "Diana",
+        "es": "Diana",
+        "pt": "Diana",
+        "tr": "Diana"
+      },
+      "roles": [
+        "Fighter",
+        "Assassin"
+      ],
+      "resource": "Mana",
+      "attackRange": 150,
+      "icon": "Diana.png"
+    },
+    {
+      "id": "DrMundo",
+      "key": "36",
+      "name": {
+        "en": "Dr. Mundo",
+        "ko": "문도 박사",
+        "zh": "祖安狂人",
+        "ja": "ドクター・ムンド",
+        "fr": "Dr. Mundo",
+        "es": "Dr. Mundo",
+        "pt": "Dr. Mundo",
+        "tr": "Dr. Mundo"
+      },
+      "roles": [
+        "Tank",
+        "Fighter"
+      ],
+      "resource": "Manaless",
+      "attackRange": 125,
+      "icon": "DrMundo.png"
+    },
+    {
+      "id": "Draven",
+      "key": "119",
+      "name": {
+        "en": "Draven",
+        "ko": "드레이븐",
+        "zh": "荣耀行刑官",
+        "ja": "ドレイヴン",
+        "fr": "Draven",
+        "es": "Draven",
+        "pt": "Draven",
+        "tr": "Draven"
+      },
+      "roles": [
+        "Marksman"
+      ],
+      "resource": "Mana",
+      "attackRange": 550,
+      "icon": "Draven.png"
+    },
+    {
+      "id": "Ekko",
+      "key": "245",
+      "name": {
+        "en": "Ekko",
+        "ko": "에코",
+        "zh": "时间刺客",
+        "ja": "エコー",
+        "fr": "Ekko",
+        "es": "Ekko",
+        "pt": "Ekko",
+        "tr": "Ekko"
+      },
+      "roles": [
+        "Assassin",
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 125,
+      "icon": "Ekko.png"
+    },
+    {
+      "id": "Elise",
+      "key": "60",
+      "name": {
+        "en": "Elise",
+        "ko": "엘리스",
+        "zh": "蜘蛛女皇",
+        "ja": "エリス",
+        "fr": "Elise",
+        "es": "Elise",
+        "pt": "Elise",
+        "tr": "Elise"
+      },
+      "roles": [
+        "Assassin",
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 550,
+      "icon": "Elise.png"
+    },
+    {
+      "id": "Evelynn",
+      "key": "28",
+      "name": {
+        "en": "Evelynn",
+        "ko": "이블린",
+        "zh": "痛苦之拥",
+        "ja": "イブリン",
+        "fr": "Evelynn",
+        "es": "Evelynn",
+        "pt": "Evelynn",
+        "tr": "Evelynn"
+      },
+      "roles": [
+        "Assassin",
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 125,
+      "icon": "Evelynn.png"
+    },
+    {
+      "id": "Ezreal",
+      "key": "81",
+      "name": {
+        "en": "Ezreal",
+        "ko": "이즈리얼",
+        "zh": "探险家",
+        "ja": "エズリアル",
+        "fr": "Ezreal",
+        "es": "Ezreal",
+        "pt": "Ezreal",
+        "tr": "Ezreal"
+      },
+      "roles": [
+        "Marksman",
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 550,
+      "icon": "Ezreal.png"
+    },
+    {
+      "id": "Fiddlesticks",
+      "key": "9",
+      "name": {
+        "en": "Fiddlesticks",
+        "ko": "피들스틱",
+        "zh": "远古恐惧",
+        "ja": "フィドルスティックス",
+        "fr": "Fiddlesticks",
+        "es": "Fiddlesticks",
+        "pt": "Fiddlesticks",
+        "tr": "Fiddlesticks"
+      },
+      "roles": [
+        "Mage",
+        "Support"
+      ],
+      "resource": "Mana",
+      "attackRange": 480,
+      "icon": "Fiddlesticks.png"
+    },
+    {
+      "id": "Fiora",
+      "key": "114",
+      "name": {
+        "en": "Fiora",
+        "ko": "피오라",
+        "zh": "无双剑姬",
+        "ja": "フィオラ",
+        "fr": "Fiora",
+        "es": "Fiora",
+        "pt": "Fiora",
+        "tr": "Fiora"
+      },
+      "roles": [
+        "Fighter",
+        "Assassin"
+      ],
+      "resource": "Mana",
+      "attackRange": 150,
+      "icon": "Fiora.png"
+    },
+    {
+      "id": "Fizz",
+      "key": "105",
+      "name": {
+        "en": "Fizz",
+        "ko": "피즈",
+        "zh": "潮汐海灵",
+        "ja": "フィズ",
+        "fr": "Fizz",
+        "es": "Fizz",
+        "pt": "Fizz",
+        "tr": "Fizz"
+      },
+      "roles": [
+        "Assassin",
+        "Fighter"
+      ],
+      "resource": "Mana",
+      "attackRange": 175,
+      "icon": "Fizz.png"
+    },
+    {
+      "id": "Galio",
+      "key": "3",
+      "name": {
+        "en": "Galio",
+        "ko": "갈리오",
+        "zh": "正义巨像",
+        "ja": "ガリオ",
+        "fr": "Galio",
+        "es": "Galio",
+        "pt": "Galio",
+        "tr": "Galio"
+      },
+      "roles": [
+        "Tank",
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 150,
+      "icon": "Galio.png"
+    },
+    {
+      "id": "Gangplank",
+      "key": "41",
+      "name": {
+        "en": "Gangplank",
+        "ko": "갱플랭크",
+        "zh": "海洋之灾",
+        "ja": "ガングプランク",
+        "fr": "Gangplank",
+        "es": "Gangplank",
+        "pt": "Gangplank",
+        "tr": "Gangplank"
+      },
+      "roles": [
+        "Fighter"
+      ],
+      "resource": "Mana",
+      "attackRange": 125,
+      "icon": "Gangplank.png"
+    },
+    {
+      "id": "Garen",
+      "key": "86",
+      "name": {
+        "en": "Garen",
+        "ko": "가렌",
+        "zh": "德玛西亚之力",
+        "ja": "ガレン",
+        "fr": "Garen",
+        "es": "Garen",
+        "pt": "Garen",
+        "tr": "Garen"
+      },
+      "roles": [
+        "Fighter",
+        "Tank"
+      ],
+      "resource": "Manaless",
+      "attackRange": 175,
+      "icon": "Garen.png"
+    },
+    {
+      "id": "Gnar",
+      "key": "150",
+      "name": {
+        "en": "Gnar",
+        "ko": "나르",
+        "zh": "迷失之牙",
+        "ja": "ナー",
+        "fr": "Gnar",
+        "es": "Gnar",
+        "pt": "Gnar",
+        "tr": "Gnar"
+      },
+      "roles": [
+        "Fighter",
+        "Tank"
+      ],
+      "resource": "Rage",
+      "attackRange": 175,
+      "icon": "Gnar.png"
+    },
+    {
+      "id": "Gragas",
+      "key": "79",
+      "name": {
+        "en": "Gragas",
+        "ko": "그라가스",
+        "zh": "酒桶",
+        "ja": "グラガス",
+        "fr": "Gragas",
+        "es": "Gragas",
+        "pt": "Gragas",
+        "tr": "Gragas"
+      },
+      "roles": [
+        "Fighter",
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 125,
+      "icon": "Gragas.png"
+    },
+    {
+      "id": "Graves",
+      "key": "104",
+      "name": {
+        "en": "Graves",
+        "ko": "그레이브즈",
+        "zh": "法外狂徒",
+        "ja": "グレイブス",
+        "fr": "Graves",
+        "es": "Graves",
+        "pt": "Graves",
+        "tr": "Graves"
+      },
+      "roles": [
+        "Marksman"
+      ],
+      "resource": "Mana",
+      "attackRange": 425,
+      "icon": "Graves.png"
+    },
+    {
+      "id": "Gwen",
+      "key": "887",
+      "name": {
+        "en": "Gwen",
+        "ko": "그웬",
+        "zh": "灵罗娃娃",
+        "ja": "グウェン",
+        "fr": "Gwen",
+        "es": "Gwen",
+        "pt": "Gwen",
+        "tr": "Gwen"
+      },
+      "roles": [
+        "Fighter"
+      ],
+      "resource": "Mana",
+      "attackRange": 150,
+      "icon": "Gwen.png"
+    },
+    {
+      "id": "Hecarim",
+      "key": "120",
+      "name": {
+        "en": "Hecarim",
+        "ko": "헤카림",
+        "zh": "战争之影",
+        "ja": "ヘカリム",
+        "fr": "Hecarim",
+        "es": "Hecarim",
+        "pt": "Hecarim",
+        "tr": "Hecarim"
+      },
+      "roles": [
+        "Fighter",
+        "Tank"
+      ],
+      "resource": "Mana",
+      "attackRange": 175,
+      "icon": "Hecarim.png"
+    },
+    {
+      "id": "Heimerdinger",
+      "key": "74",
+      "name": {
+        "en": "Heimerdinger",
+        "ko": "하이머딩거",
+        "zh": "大发明家",
+        "ja": "ハイマーディンガー",
+        "fr": "Heimerdinger",
+        "es": "Heimerdinger",
+        "pt": "Heimerdinger",
+        "tr": "Heimerdinger"
+      },
+      "roles": [
+        "Mage",
+        "Support"
+      ],
+      "resource": "Mana",
+      "attackRange": 550,
+      "icon": "Heimerdinger.png"
+    },
+    {
+      "id": "Hwei",
+      "key": "910",
+      "name": {
+        "en": "Hwei",
+        "ko": "흐웨이",
+        "zh": "异画师",
+        "ja": "フェイ",
+        "fr": "Hwei",
+        "es": "Hwei",
+        "pt": "Hwei",
+        "tr": "Hwei"
+      },
+      "roles": [
+        "Mage",
+        "Support"
+      ],
+      "resource": "Mana",
+      "attackRange": 550,
+      "icon": "Hwei.png"
+    },
+    {
+      "id": "Illaoi",
+      "key": "420",
+      "name": {
+        "en": "Illaoi",
+        "ko": "일라오이",
+        "zh": "海兽祭司",
+        "ja": "イラオイ",
+        "fr": "Illaoi",
+        "es": "Illaoi",
+        "pt": "Illaoi",
+        "tr": "Illaoi"
+      },
+      "roles": [
+        "Fighter",
+        "Tank"
+      ],
+      "resource": "Mana",
+      "attackRange": 125,
+      "icon": "Illaoi.png"
+    },
+    {
+      "id": "Irelia",
+      "key": "39",
+      "name": {
+        "en": "Irelia",
+        "ko": "이렐리아",
+        "zh": "刀锋舞者",
+        "ja": "イレリア",
+        "fr": "Irelia",
+        "es": "Irelia",
+        "pt": "Irelia",
+        "tr": "Irelia"
+      },
+      "roles": [
+        "Fighter",
+        "Assassin"
+      ],
+      "resource": "Mana",
+      "attackRange": 200,
+      "icon": "Irelia.png"
+    },
+    {
+      "id": "Ivern",
+      "key": "427",
+      "name": {
+        "en": "Ivern",
+        "ko": "아이번",
+        "zh": "翠神",
+        "ja": "アイバーン",
+        "fr": "Ivern",
+        "es": "Ivern",
+        "pt": "Ivern",
+        "tr": "Ivern"
+      },
+      "roles": [
+        "Support",
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 475,
+      "icon": "Ivern.png"
+    },
+    {
+      "id": "Janna",
+      "key": "40",
+      "name": {
+        "en": "Janna",
+        "ko": "잔나",
+        "zh": "风暴之怒",
+        "ja": "ジャンナ",
+        "fr": "Janna",
+        "es": "Janna",
+        "pt": "Janna",
+        "tr": "Janna"
+      },
+      "roles": [
+        "Support",
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 550,
+      "icon": "Janna.png"
+    },
+    {
+      "id": "JarvanIV",
+      "key": "59",
+      "name": {
+        "en": "Jarvan IV",
+        "ko": "자르반 4세",
+        "zh": "德玛西亚皇子",
+        "ja": "ジャーヴァンⅣ",
+        "fr": "Jarvan IV",
+        "es": "Jarvan IV",
+        "pt": "Jarvan IV",
+        "tr": "Jarvan IV"
+      },
+      "roles": [
+        "Fighter",
+        "Tank"
+      ],
+      "resource": "Mana",
+      "attackRange": 175,
+      "icon": "JarvanIV.png"
+    },
+    {
+      "id": "Jax",
+      "key": "24",
+      "name": {
+        "en": "Jax",
+        "ko": "잭스",
+        "zh": "武器大师",
+        "ja": "ジャックス",
+        "fr": "Jax",
+        "es": "Jax",
+        "pt": "Jax",
+        "tr": "Jax"
+      },
+      "roles": [
+        "Fighter"
+      ],
+      "resource": "Mana",
+      "attackRange": 125,
+      "icon": "Jax.png"
+    },
+    {
+      "id": "Jayce",
+      "key": "126",
+      "name": {
+        "en": "Jayce",
+        "ko": "제이스",
+        "zh": "未来守护者",
+        "ja": "ジェイス",
+        "fr": "Jayce",
+        "es": "Jayce",
+        "pt": "Jayce",
+        "tr": "Jayce"
+      },
+      "roles": [
+        "Fighter",
+        "Marksman"
+      ],
+      "resource": "Mana",
+      "attackRange": 125,
+      "icon": "Jayce.png"
+    },
+    {
+      "id": "Jhin",
+      "key": "202",
+      "name": {
+        "en": "Jhin",
+        "ko": "진",
+        "zh": "戏命师",
+        "ja": "ジン",
+        "fr": "Jhin",
+        "es": "Jhin",
+        "pt": "Jhin",
+        "tr": "Jhin"
+      },
+      "roles": [
+        "Marksman",
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 550,
+      "icon": "Jhin.png"
+    },
+    {
+      "id": "Jinx",
+      "key": "222",
+      "name": {
+        "en": "Jinx",
+        "ko": "징크스",
+        "zh": "暴走萝莉",
+        "ja": "ジンクス",
+        "fr": "Jinx",
+        "es": "Jinx",
+        "pt": "Jinx",
+        "tr": "Jinx"
+      },
+      "roles": [
+        "Marksman"
+      ],
+      "resource": "Mana",
+      "attackRange": 525,
+      "icon": "Jinx.png"
+    },
+    {
+      "id": "KSante",
+      "key": "897",
+      "name": {
+        "en": "K'Sante",
+        "ko": "크산테",
+        "zh": "纳祖芒荣耀",
+        "ja": "カ・サンテ",
+        "fr": "K'Santé",
+        "es": "K'Sante",
+        "pt": "K'Sante",
+        "tr": "K'Sante"
+      },
+      "roles": [
+        "Tank",
+        "Fighter"
+      ],
+      "resource": "Mana",
+      "attackRange": 150,
+      "icon": "KSante.png"
+    },
+    {
+      "id": "Kaisa",
+      "key": "145",
+      "name": {
+        "en": "Kai'Sa",
+        "ko": "카이사",
+        "zh": "虚空之女",
+        "ja": "カイ＝サ",
+        "fr": "Kai'Sa",
+        "es": "Kai'Sa",
+        "pt": "Kai'Sa",
+        "tr": "Kai'Sa"
+      },
+      "roles": [
+        "Marksman",
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 525,
+      "icon": "Kaisa.png"
+    },
+    {
+      "id": "Kalista",
+      "key": "429",
+      "name": {
+        "en": "Kalista",
+        "ko": "칼리스타",
+        "zh": "复仇之矛",
+        "ja": "カリスタ",
+        "fr": "Kalista",
+        "es": "Kalista",
+        "pt": "Kalista",
+        "tr": "Kalista"
+      },
+      "roles": [
+        "Marksman"
+      ],
+      "resource": "Mana",
+      "attackRange": 525,
+      "icon": "Kalista.png"
+    },
+    {
+      "id": "Karma",
+      "key": "43",
+      "name": {
+        "en": "Karma",
+        "ko": "카르마",
+        "zh": "天启者",
+        "ja": "カルマ",
+        "fr": "Karma",
+        "es": "Karma",
+        "pt": "Karma",
+        "tr": "Karma"
+      },
+      "roles": [
+        "Mage",
+        "Support"
+      ],
+      "resource": "Mana",
+      "attackRange": 525,
+      "icon": "Karma.png"
+    },
+    {
+      "id": "Karthus",
+      "key": "30",
+      "name": {
+        "en": "Karthus",
+        "ko": "카서스",
+        "zh": "死亡颂唱者",
+        "ja": "カーサス",
+        "fr": "Karthus",
+        "es": "Karthus",
+        "pt": "Karthus",
+        "tr": "Karthus"
+      },
+      "roles": [
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 450,
+      "icon": "Karthus.png"
+    },
+    {
+      "id": "Kassadin",
+      "key": "38",
+      "name": {
+        "en": "Kassadin",
+        "ko": "카사딘",
+        "zh": "虚空行者",
+        "ja": "カサディン",
+        "fr": "Kassadin",
+        "es": "Kassadin",
+        "pt": "Kassadin",
+        "tr": "Kassadin"
+      },
+      "roles": [
+        "Assassin",
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 150,
+      "icon": "Kassadin.png"
+    },
+    {
+      "id": "Katarina",
+      "key": "55",
+      "name": {
+        "en": "Katarina",
+        "ko": "카타리나",
+        "zh": "不祥之刃",
+        "ja": "カタリナ",
+        "fr": "Katarina",
+        "es": "Katarina",
+        "pt": "Katarina",
+        "tr": "Katarina"
+      },
+      "roles": [
+        "Assassin",
+        "Mage"
+      ],
+      "resource": "Manaless",
+      "attackRange": 125,
+      "icon": "Katarina.png"
+    },
+    {
+      "id": "Kayle",
+      "key": "10",
+      "name": {
+        "en": "Kayle",
+        "ko": "케일",
+        "zh": "正义天使",
+        "ja": "ケイル",
+        "fr": "Kayle",
+        "es": "Kayle",
+        "pt": "Kayle",
+        "tr": "Kayle"
+      },
+      "roles": [
+        "Marksman",
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 175,
+      "icon": "Kayle.png"
+    },
+    {
+      "id": "Kayn",
+      "key": "141",
+      "name": {
+        "en": "Kayn",
+        "ko": "케인",
+        "zh": "影流之镰",
+        "ja": "ケイン",
+        "fr": "Kayn",
+        "es": "Kayn",
+        "pt": "Kayn",
+        "tr": "Kayn"
+      },
+      "roles": [
+        "Fighter",
+        "Assassin"
+      ],
+      "resource": "Mana",
+      "attackRange": 175,
+      "icon": "Kayn.png"
+    },
+    {
+      "id": "Kennen",
+      "key": "85",
+      "name": {
+        "en": "Kennen",
+        "ko": "케넨",
+        "zh": "狂暴之心",
+        "ja": "ケネン",
+        "fr": "Kennen",
+        "es": "Kennen",
+        "pt": "Kennen",
+        "tr": "Kennen"
+      },
+      "roles": [
+        "Mage"
+      ],
+      "resource": "Energy",
+      "attackRange": 550,
+      "icon": "Kennen.png"
+    },
+    {
+      "id": "Khazix",
+      "key": "121",
+      "name": {
+        "en": "Kha'Zix",
+        "ko": "카직스",
+        "zh": "虚空掠夺者",
+        "ja": "カ＝ジックス",
+        "fr": "Kha'Zix",
+        "es": "Kha'Zix",
+        "pt": "Kha'Zix",
+        "tr": "Kha'Zix"
+      },
+      "roles": [
+        "Assassin"
+      ],
+      "resource": "Mana",
+      "attackRange": 125,
+      "icon": "Khazix.png"
+    },
+    {
+      "id": "Kindred",
+      "key": "203",
+      "name": {
+        "en": "Kindred",
+        "ko": "킨드레드",
+        "zh": "永猎双子",
+        "ja": "キンドレッド",
+        "fr": "Kindred",
+        "es": "Kindred",
+        "pt": "Kindred",
+        "tr": "Kindred"
+      },
+      "roles": [
+        "Marksman"
+      ],
+      "resource": "Mana",
+      "attackRange": 500,
+      "icon": "Kindred.png"
+    },
+    {
+      "id": "Kled",
+      "key": "240",
+      "name": {
+        "en": "Kled",
+        "ko": "클레드",
+        "zh": "暴怒骑士",
+        "ja": "クレッド",
+        "fr": "Kled",
+        "es": "Kled",
+        "pt": "Kled",
+        "tr": "Kled"
+      },
+      "roles": [
+        "Fighter"
+      ],
+      "resource": "Courage",
+      "attackRange": 125,
+      "icon": "Kled.png"
+    },
+    {
+      "id": "KogMaw",
+      "key": "96",
+      "name": {
+        "en": "Kog'Maw",
+        "ko": "코그모",
+        "zh": "深渊巨口",
+        "ja": "コグ＝マウ",
+        "fr": "Kog'Maw",
+        "es": "Kog'Maw",
+        "pt": "Kog'Maw",
+        "tr": "Kog'Maw"
+      },
+      "roles": [
+        "Marksman",
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 500,
+      "icon": "KogMaw.png"
+    },
+    {
+      "id": "Leblanc",
+      "key": "7",
+      "name": {
+        "en": "LeBlanc",
+        "ko": "르블랑",
+        "zh": "诡术妖姬",
+        "ja": "ルブラン",
+        "fr": "LeBlanc",
+        "es": "LeBlanc",
+        "pt": "LeBlanc",
+        "tr": "LeBlanc"
+      },
+      "roles": [
+        "Assassin",
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 525,
+      "icon": "Leblanc.png"
+    },
+    {
+      "id": "LeeSin",
+      "key": "64",
+      "name": {
+        "en": "Lee Sin",
+        "ko": "리 신",
+        "zh": "盲僧",
+        "ja": "リー・シン",
+        "fr": "Lee Sin",
+        "es": "Lee Sin",
+        "pt": "Lee Sin",
+        "tr": "Lee Sin"
+      },
+      "roles": [
+        "Fighter",
+        "Assassin"
+      ],
+      "resource": "Energy",
+      "attackRange": 125,
+      "icon": "LeeSin.png"
+    },
+    {
+      "id": "Leona",
+      "key": "89",
+      "name": {
+        "en": "Leona",
+        "ko": "레오나",
+        "zh": "曙光女神",
+        "ja": "レオナ",
+        "fr": "Leona",
+        "es": "Leona",
+        "pt": "Leona",
+        "tr": "Leona"
+      },
+      "roles": [
+        "Tank",
+        "Support"
+      ],
+      "resource": "Mana",
+      "attackRange": 125,
+      "icon": "Leona.png"
+    },
+    {
+      "id": "Lillia",
+      "key": "876",
+      "name": {
+        "en": "Lillia",
+        "ko": "릴리아",
+        "zh": "含羞蓓蕾",
+        "ja": "リリア",
+        "fr": "Lillia",
+        "es": "Lillia",
+        "pt": "Lillia",
+        "tr": "Lillia"
+      },
+      "roles": [
+        "Fighter",
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 325,
+      "icon": "Lillia.png"
+    },
+    {
+      "id": "Lissandra",
+      "key": "127",
+      "name": {
+        "en": "Lissandra",
+        "ko": "리산드라",
+        "zh": "冰霜女巫",
+        "ja": "リサンドラ",
+        "fr": "Lissandra",
+        "es": "Lissandra",
+        "pt": "Lissandra",
+        "tr": "Lissandra"
+      },
+      "roles": [
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 550,
+      "icon": "Lissandra.png"
+    },
+    {
+      "id": "Locke",
+      "key": "805",
+      "name": {
+        "en": "Locke",
+        "ko": "로크",
+        "zh": "灰烬驱魔人",
+        "ja": "ロック",
+        "fr": "Locke",
+        "es": "Locke",
+        "pt": "Locke",
+        "tr": "Locke"
+      },
+      "roles": [
+        "Assassin",
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 125,
+      "icon": "Locke.png"
+    },
+    {
+      "id": "Lucian",
+      "key": "236",
+      "name": {
+        "en": "Lucian",
+        "ko": "루시안",
+        "zh": "圣枪游侠",
+        "ja": "ルシアン",
+        "fr": "Lucian",
+        "es": "Lucian",
+        "pt": "Lucian",
+        "tr": "Lucian"
+      },
+      "roles": [
+        "Marksman",
+        "Assassin"
+      ],
+      "resource": "Mana",
+      "attackRange": 500,
+      "icon": "Lucian.png"
+    },
+    {
+      "id": "Lulu",
+      "key": "117",
+      "name": {
+        "en": "Lulu",
+        "ko": "룰루",
+        "zh": "仙灵女巫",
+        "ja": "ルル",
+        "fr": "Lulu",
+        "es": "Lulu",
+        "pt": "Lulu",
+        "tr": "Lulu"
+      },
+      "roles": [
+        "Support",
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 550,
+      "icon": "Lulu.png"
+    },
+    {
+      "id": "Lux",
+      "key": "99",
+      "name": {
+        "en": "Lux",
+        "ko": "럭스",
+        "zh": "光辉女郎",
+        "ja": "ラックス",
+        "fr": "Lux",
+        "es": "Lux",
+        "pt": "Lux",
+        "tr": "Lux"
+      },
+      "roles": [
+        "Mage",
+        "Support"
+      ],
+      "resource": "Mana",
+      "attackRange": 550,
+      "icon": "Lux.png"
+    },
+    {
+      "id": "Malphite",
+      "key": "54",
+      "name": {
+        "en": "Malphite",
+        "ko": "말파이트",
+        "zh": "熔岩巨兽",
+        "ja": "マルファイト",
+        "fr": "Malphite",
+        "es": "Malphite",
+        "pt": "Malphite",
+        "tr": "Malphite"
+      },
+      "roles": [
+        "Tank",
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 125,
+      "icon": "Malphite.png"
+    },
+    {
+      "id": "Malzahar",
+      "key": "90",
+      "name": {
+        "en": "Malzahar",
+        "ko": "말자하",
+        "zh": "虚空先知",
+        "ja": "マルザハール",
+        "fr": "Malzahar",
+        "es": "Malzahar",
+        "pt": "Malzahar",
+        "tr": "Malzahar"
+      },
+      "roles": [
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 500,
+      "icon": "Malzahar.png"
+    },
+    {
+      "id": "Maokai",
+      "key": "57",
+      "name": {
+        "en": "Maokai",
+        "ko": "마오카이",
+        "zh": "扭曲树精",
+        "ja": "マオカイ",
+        "fr": "Maokai",
+        "es": "Maokai",
+        "pt": "Maokai",
+        "tr": "Maokai"
+      },
+      "roles": [
+        "Tank",
+        "Support"
+      ],
+      "resource": "Mana",
+      "attackRange": 125,
+      "icon": "Maokai.png"
+    },
+    {
+      "id": "MasterYi",
+      "key": "11",
+      "name": {
+        "en": "Master Yi",
+        "ko": "마스터 이",
+        "zh": "无极剑圣",
+        "ja": "マスター・イー",
+        "fr": "Maître Yi",
+        "es": "Maestro Yi",
+        "pt": "Master Yi",
+        "tr": "Master Yi"
+      },
+      "roles": [
+        "Fighter",
+        "Assassin"
+      ],
+      "resource": "Mana",
+      "attackRange": 175,
+      "icon": "MasterYi.png"
+    },
+    {
+      "id": "Mel",
+      "key": "800",
+      "name": {
+        "en": "Mel",
+        "ko": "멜",
+        "zh": "流光镜影",
+        "ja": "メル",
+        "fr": "Mel",
+        "es": "Mel",
+        "pt": "Mel",
+        "tr": "Mel"
+      },
+      "roles": [
+        "Mage",
+        "Support"
+      ],
+      "resource": "Mana",
+      "attackRange": 550,
+      "icon": "Mel.png"
+    },
+    {
+      "id": "Milio",
+      "key": "902",
+      "name": {
+        "en": "Milio",
+        "ko": "밀리오",
+        "zh": "明烛",
+        "ja": "ミリオ",
+        "fr": "Milio",
+        "es": "Milio",
+        "pt": "Milio",
+        "tr": "Milio"
+      },
+      "roles": [
+        "Support",
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 525,
+      "icon": "Milio.png"
+    },
+    {
+      "id": "MissFortune",
+      "key": "21",
+      "name": {
+        "en": "Miss Fortune",
+        "ko": "미스 포츈",
+        "zh": "赏金猎人",
+        "ja": "ミス・フォーチュン",
+        "fr": "Miss Fortune",
+        "es": "Miss Fortune",
+        "pt": "Miss Fortune",
+        "tr": "Miss Fortune"
+      },
+      "roles": [
+        "Marksman",
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 550,
+      "icon": "MissFortune.png"
+    },
+    {
+      "id": "MonkeyKing",
+      "key": "62",
+      "name": {
+        "en": "Wukong",
+        "ko": "오공",
+        "zh": "齐天大圣",
+        "ja": "ウーコン",
+        "fr": "Wukong",
+        "es": "Wukong",
+        "pt": "Wukong",
+        "tr": "Wukong"
+      },
+      "roles": [
+        "Fighter",
+        "Tank"
+      ],
+      "resource": "Mana",
+      "attackRange": 175,
+      "icon": "MonkeyKing.png"
+    },
+    {
+      "id": "Mordekaiser",
+      "key": "82",
+      "name": {
+        "en": "Mordekaiser",
+        "ko": "모데카이저",
+        "zh": "铁铠冥魂",
+        "ja": "モルデカイザー",
+        "fr": "Mordekaiser",
+        "es": "Mordekaiser",
+        "pt": "Mordekaiser",
+        "tr": "Mordekaiser"
+      },
+      "roles": [
+        "Fighter",
+        "Mage"
+      ],
+      "resource": "Shield",
+      "attackRange": 175,
+      "icon": "Mordekaiser.png"
+    },
+    {
+      "id": "Morgana",
+      "key": "25",
+      "name": {
+        "en": "Morgana",
+        "ko": "모르가나",
+        "zh": "堕落天使",
+        "ja": "モルガナ",
+        "fr": "Morgana",
+        "es": "Morgana",
+        "pt": "Morgana",
+        "tr": "Morgana"
+      },
+      "roles": [
+        "Support",
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 450,
+      "icon": "Morgana.png"
+    },
+    {
+      "id": "Naafiri",
+      "key": "950",
+      "name": {
+        "en": "Naafiri",
+        "ko": "나피리",
+        "zh": "百裂冥犬",
+        "ja": "ナフィーリ",
+        "fr": "Naafiri",
+        "es": "Naafiri",
+        "pt": "Naafiri",
+        "tr": "Naafiri"
+      },
+      "roles": [
+        "Assassin",
+        "Fighter"
+      ],
+      "resource": "Mana",
+      "attackRange": 125,
+      "icon": "Naafiri.png"
+    },
+    {
+      "id": "Nami",
+      "key": "267",
+      "name": {
+        "en": "Nami",
+        "ko": "나미",
+        "zh": "唤潮鲛姬",
+        "ja": "ナミ",
+        "fr": "Nami",
+        "es": "Nami",
+        "pt": "Nami",
+        "tr": "Nami"
+      },
+      "roles": [
+        "Support",
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 550,
+      "icon": "Nami.png"
+    },
+    {
+      "id": "Nasus",
+      "key": "75",
+      "name": {
+        "en": "Nasus",
+        "ko": "나서스",
+        "zh": "沙漠死神",
+        "ja": "ナサス",
+        "fr": "Nasus",
+        "es": "Nasus",
+        "pt": "Nasus",
+        "tr": "Nasus"
+      },
+      "roles": [
+        "Fighter",
+        "Tank"
+      ],
+      "resource": "Mana",
+      "attackRange": 125,
+      "icon": "Nasus.png"
+    },
+    {
+      "id": "Nautilus",
+      "key": "111",
+      "name": {
+        "en": "Nautilus",
+        "ko": "노틸러스",
+        "zh": "深海泰坦",
+        "ja": "ノーチラス",
+        "fr": "Nautilus",
+        "es": "Nautilus",
+        "pt": "Nautilus",
+        "tr": "Nautilus"
+      },
+      "roles": [
+        "Tank",
+        "Support"
+      ],
+      "resource": "Mana",
+      "attackRange": 175,
+      "icon": "Nautilus.png"
+    },
+    {
+      "id": "Neeko",
+      "key": "518",
+      "name": {
+        "en": "Neeko",
+        "ko": "니코",
+        "zh": "万花通灵",
+        "ja": "ニーコ",
+        "fr": "Neeko",
+        "es": "Neeko",
+        "pt": "Neeko",
+        "tr": "Neeko"
+      },
+      "roles": [
+        "Mage",
+        "Support"
+      ],
+      "resource": "Mana",
+      "attackRange": 550,
+      "icon": "Neeko.png"
+    },
+    {
+      "id": "Nidalee",
+      "key": "76",
+      "name": {
+        "en": "Nidalee",
+        "ko": "니달리",
+        "zh": "狂野女猎手",
+        "ja": "ニダリー",
+        "fr": "Nidalee",
+        "es": "Nidalee",
+        "pt": "Nidalee",
+        "tr": "Nidalee"
+      },
+      "roles": [
+        "Assassin",
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 525,
+      "icon": "Nidalee.png"
+    },
+    {
+      "id": "Nilah",
+      "key": "895",
+      "name": {
+        "en": "Nilah",
+        "ko": "닐라",
+        "zh": "不羁之悦",
+        "ja": "ニーラ",
+        "fr": "Nilah",
+        "es": "Nilah",
+        "pt": "Nilah",
+        "tr": "Nilah"
+      },
+      "roles": [
+        "Fighter",
+        "Assassin"
+      ],
+      "resource": "Mana",
+      "attackRange": 225,
+      "icon": "Nilah.png"
+    },
+    {
+      "id": "Nocturne",
+      "key": "56",
+      "name": {
+        "en": "Nocturne",
+        "ko": "녹턴",
+        "zh": "永恒梦魇",
+        "ja": "ノクターン",
+        "fr": "Nocturne",
+        "es": "Nocturne",
+        "pt": "Nocturne",
+        "tr": "Nocturne"
+      },
+      "roles": [
+        "Fighter",
+        "Assassin"
+      ],
+      "resource": "Mana",
+      "attackRange": 125,
+      "icon": "Nocturne.png"
+    },
+    {
+      "id": "Nunu",
+      "key": "20",
+      "name": {
+        "en": "Nunu & Willump",
+        "ko": "누누와 윌럼프",
+        "zh": "雪原双子",
+        "ja": "ヌヌ＆ウィルンプ",
+        "fr": "Nunu et Willump",
+        "es": "Nunu y Willump",
+        "pt": "Nunu e Willump",
+        "tr": "Nunu ve Willump"
+      },
+      "roles": [
+        "Tank",
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 125,
+      "icon": "Nunu.png"
+    },
+    {
+      "id": "Olaf",
+      "key": "2",
+      "name": {
+        "en": "Olaf",
+        "ko": "올라프",
+        "zh": "狂战士",
+        "ja": "オラフ",
+        "fr": "Olaf",
+        "es": "Olaf",
+        "pt": "Olaf",
+        "tr": "Olaf"
+      },
+      "roles": [
+        "Fighter",
+        "Tank"
+      ],
+      "resource": "Mana",
+      "attackRange": 125,
+      "icon": "Olaf.png"
+    },
+    {
+      "id": "Orianna",
+      "key": "61",
+      "name": {
+        "en": "Orianna",
+        "ko": "오리아나",
+        "zh": "发条魔灵",
+        "ja": "オリアナ",
+        "fr": "Orianna",
+        "es": "Orianna",
+        "pt": "Orianna",
+        "tr": "Orianna"
+      },
+      "roles": [
+        "Mage",
+        "Support"
+      ],
+      "resource": "Mana",
+      "attackRange": 525,
+      "icon": "Orianna.png"
+    },
+    {
+      "id": "Ornn",
+      "key": "516",
+      "name": {
+        "en": "Ornn",
+        "ko": "오른",
+        "zh": "山隐之焰",
+        "ja": "オーン",
+        "fr": "Ornn",
+        "es": "Ornn",
+        "pt": "Ornn",
+        "tr": "Ornn"
+      },
+      "roles": [
+        "Tank"
+      ],
+      "resource": "Mana",
+      "attackRange": 175,
+      "icon": "Ornn.png"
+    },
+    {
+      "id": "Pantheon",
+      "key": "80",
+      "name": {
+        "en": "Pantheon",
+        "ko": "판테온",
+        "zh": "不屈之枪",
+        "ja": "パンテオン",
+        "fr": "Pantheon",
+        "es": "Pantheon",
+        "pt": "Pantheon",
+        "tr": "Pantheon"
+      },
+      "roles": [
+        "Fighter",
+        "Assassin"
+      ],
+      "resource": "Mana",
+      "attackRange": 175,
+      "icon": "Pantheon.png"
+    },
+    {
+      "id": "Poppy",
+      "key": "78",
+      "name": {
+        "en": "Poppy",
+        "ko": "뽀삐",
+        "zh": "圣锤之毅",
+        "ja": "ポッピー",
+        "fr": "Poppy",
+        "es": "Poppy",
+        "pt": "Poppy",
+        "tr": "Poppy"
+      },
+      "roles": [
+        "Tank",
+        "Fighter"
+      ],
+      "resource": "Mana",
+      "attackRange": 125,
+      "icon": "Poppy.png"
+    },
+    {
+      "id": "Pyke",
+      "key": "555",
+      "name": {
+        "en": "Pyke",
+        "ko": "파이크",
+        "zh": "血港鬼影",
+        "ja": "パイク",
+        "fr": "Pyke",
+        "es": "Pyke",
+        "pt": "Pyke",
+        "tr": "Pyke"
+      },
+      "roles": [
+        "Support",
+        "Assassin"
+      ],
+      "resource": "Mana",
+      "attackRange": 150,
+      "icon": "Pyke.png"
+    },
+    {
+      "id": "Qiyana",
+      "key": "246",
+      "name": {
+        "en": "Qiyana",
+        "ko": "키아나",
+        "zh": "元素女皇",
+        "ja": "キヤナ",
+        "fr": "Qiyana",
+        "es": "Qiyana",
+        "pt": "Qiyana",
+        "tr": "Qiyana"
+      },
+      "roles": [
+        "Assassin"
+      ],
+      "resource": "Mana",
+      "attackRange": 150,
+      "icon": "Qiyana.png"
+    },
+    {
+      "id": "Quinn",
+      "key": "133",
+      "name": {
+        "en": "Quinn",
+        "ko": "퀸",
+        "zh": "德玛西亚之翼",
+        "ja": "クイン",
+        "fr": "Quinn",
+        "es": "Quinn",
+        "pt": "Quinn",
+        "tr": "Quinn"
+      },
+      "roles": [
+        "Marksman",
+        "Assassin"
+      ],
+      "resource": "Mana",
+      "attackRange": 525,
+      "icon": "Quinn.png"
+    },
+    {
+      "id": "Rakan",
+      "key": "497",
+      "name": {
+        "en": "Rakan",
+        "ko": "라칸",
+        "zh": "幻翎",
+        "ja": "ラカン",
+        "fr": "Rakan",
+        "es": "Rakan",
+        "pt": "Rakan",
+        "tr": "Rakan"
+      },
+      "roles": [
+        "Support"
+      ],
+      "resource": "Mana",
+      "attackRange": 300,
+      "icon": "Rakan.png"
+    },
+    {
+      "id": "Rammus",
+      "key": "33",
+      "name": {
+        "en": "Rammus",
+        "ko": "람머스",
+        "zh": "披甲龙龟",
+        "ja": "ラムス",
+        "fr": "Rammus",
+        "es": "Rammus",
+        "pt": "Rammus",
+        "tr": "Rammus"
+      },
+      "roles": [
+        "Tank"
+      ],
+      "resource": "Mana",
+      "attackRange": 125,
+      "icon": "Rammus.png"
+    },
+    {
+      "id": "RekSai",
+      "key": "421",
+      "name": {
+        "en": "Rek'Sai",
+        "ko": "렉사이",
+        "zh": "虚空遁地兽",
+        "ja": "レク＝サイ",
+        "fr": "Rek'Sai",
+        "es": "Rek'Sai",
+        "pt": "Rek'Sai",
+        "tr": "Rek'Sai"
+      },
+      "roles": [
+        "Fighter",
+        "Tank"
+      ],
+      "resource": "Rage",
+      "attackRange": 175,
+      "icon": "RekSai.png"
+    },
+    {
+      "id": "Rell",
+      "key": "526",
+      "name": {
+        "en": "Rell",
+        "ko": "렐",
+        "zh": "镕铁少女",
+        "ja": "レル",
+        "fr": "Rell",
+        "es": "Rell",
+        "pt": "Rell",
+        "tr": "Rell"
+      },
+      "roles": [
+        "Tank",
+        "Support"
+      ],
+      "resource": "Mana",
+      "attackRange": 175,
+      "icon": "Rell.png"
+    },
+    {
+      "id": "Renata",
+      "key": "888",
+      "name": {
+        "en": "Renata Glasc",
+        "ko": "레나타 글라스크",
+        "zh": "炼金男爵",
+        "ja": "レナータ・グラスク",
+        "fr": "Renata Glasc",
+        "es": "Renata Glasc",
+        "pt": "Renata Glasc",
+        "tr": "Renata Glasc"
+      },
+      "roles": [
+        "Support",
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 550,
+      "icon": "Renata.png"
+    },
+    {
+      "id": "Renekton",
+      "key": "58",
+      "name": {
+        "en": "Renekton",
+        "ko": "레넥톤",
+        "zh": "荒漠屠夫",
+        "ja": "レネクトン",
+        "fr": "Renekton",
+        "es": "Renekton",
+        "pt": "Renekton",
+        "tr": "Renekton"
+      },
+      "roles": [
+        "Fighter",
+        "Tank"
+      ],
+      "resource": "Fury",
+      "attackRange": 125,
+      "icon": "Renekton.png"
+    },
+    {
+      "id": "Rengar",
+      "key": "107",
+      "name": {
+        "en": "Rengar",
+        "ko": "렝가",
+        "zh": "傲之追猎者",
+        "ja": "レンガー",
+        "fr": "Rengar",
+        "es": "Rengar",
+        "pt": "Rengar",
+        "tr": "Rengar"
+      },
+      "roles": [
+        "Assassin",
+        "Fighter"
+      ],
+      "resource": "Ferocity",
+      "attackRange": 125,
+      "icon": "Rengar.png"
+    },
+    {
+      "id": "Riven",
+      "key": "92",
+      "name": {
+        "en": "Riven",
+        "ko": "리븐",
+        "zh": "放逐之刃",
+        "ja": "リヴェン",
+        "fr": "Riven",
+        "es": "Riven",
+        "pt": "Riven",
+        "tr": "Riven"
+      },
+      "roles": [
+        "Fighter",
+        "Assassin"
+      ],
+      "resource": "Manaless",
+      "attackRange": 125,
+      "icon": "Riven.png"
+    },
+    {
+      "id": "Rumble",
+      "key": "68",
+      "name": {
+        "en": "Rumble",
+        "ko": "럼블",
+        "zh": "机械公敌",
+        "ja": "ランブル",
+        "fr": "Rumble",
+        "es": "Rumble",
+        "pt": "Rumble",
+        "tr": "Rumble"
+      },
+      "roles": [
+        "Fighter",
+        "Mage"
+      ],
+      "resource": "Heat",
+      "attackRange": 125,
+      "icon": "Rumble.png"
+    },
+    {
+      "id": "Ryze",
+      "key": "13",
+      "name": {
+        "en": "Ryze",
+        "ko": "라이즈",
+        "zh": "符文法师",
+        "ja": "ライズ",
+        "fr": "Ryze",
+        "es": "Ryze",
+        "pt": "Ryze",
+        "tr": "Ryze"
+      },
+      "roles": [
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 550,
+      "icon": "Ryze.png"
+    },
+    {
+      "id": "Samira",
+      "key": "360",
+      "name": {
+        "en": "Samira",
+        "ko": "사미라",
+        "zh": "沙漠玫瑰",
+        "ja": "サミーラ",
+        "fr": "Samira",
+        "es": "Samira",
+        "pt": "Samira",
+        "tr": "Samira"
+      },
+      "roles": [
+        "Marksman",
+        "Assassin"
+      ],
+      "resource": "Mana",
+      "attackRange": 500,
+      "icon": "Samira.png"
+    },
+    {
+      "id": "Sejuani",
+      "key": "113",
+      "name": {
+        "en": "Sejuani",
+        "ko": "세주아니",
+        "zh": "北地之怒",
+        "ja": "セジュアニ",
+        "fr": "Sejuani",
+        "es": "Sejuani",
+        "pt": "Sejuani",
+        "tr": "Sejuani"
+      },
+      "roles": [
+        "Tank"
+      ],
+      "resource": "Mana",
+      "attackRange": 150,
+      "icon": "Sejuani.png"
+    },
+    {
+      "id": "Senna",
+      "key": "235",
+      "name": {
+        "en": "Senna",
+        "ko": "세나",
+        "zh": "涤魂圣枪",
+        "ja": "セナ",
+        "fr": "Senna",
+        "es": "Senna",
+        "pt": "Senna",
+        "tr": "Senna"
+      },
+      "roles": [
+        "Support",
+        "Marksman"
+      ],
+      "resource": "Mana",
+      "attackRange": 600,
+      "icon": "Senna.png"
+    },
+    {
+      "id": "Seraphine",
+      "key": "147",
+      "name": {
+        "en": "Seraphine",
+        "ko": "세라핀",
+        "zh": "星籁歌姬",
+        "ja": "セラフィーン",
+        "fr": "Séraphine",
+        "es": "Seraphine",
+        "pt": "Seraphine",
+        "tr": "Seraphine"
+      },
+      "roles": [
+        "Support",
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 525,
+      "icon": "Seraphine.png"
+    },
+    {
+      "id": "Sett",
+      "key": "875",
+      "name": {
+        "en": "Sett",
+        "ko": "세트",
+        "zh": "腕豪",
+        "ja": "セト",
+        "fr": "Sett",
+        "es": "Sett",
+        "pt": "Sett",
+        "tr": "Sett"
+      },
+      "roles": [
+        "Fighter",
+        "Tank"
+      ],
+      "resource": "Grit",
+      "attackRange": 125,
+      "icon": "Sett.png"
+    },
+    {
+      "id": "Shaco",
+      "key": "35",
+      "name": {
+        "en": "Shaco",
+        "ko": "샤코",
+        "zh": "恶魔小丑",
+        "ja": "シャコ",
+        "fr": "Shaco",
+        "es": "Shaco",
+        "pt": "Shaco",
+        "tr": "Shaco"
+      },
+      "roles": [
+        "Assassin"
+      ],
+      "resource": "Mana",
+      "attackRange": 125,
+      "icon": "Shaco.png"
+    },
+    {
+      "id": "Shen",
+      "key": "98",
+      "name": {
+        "en": "Shen",
+        "ko": "쉔",
+        "zh": "暮光之眼",
+        "ja": "シェン",
+        "fr": "Shen",
+        "es": "Shen",
+        "pt": "Shen",
+        "tr": "Shen"
+      },
+      "roles": [
+        "Tank"
+      ],
+      "resource": "Energy",
+      "attackRange": 125,
+      "icon": "Shen.png"
+    },
+    {
+      "id": "Shyvana",
+      "key": "102",
+      "name": {
+        "en": "Shyvana",
+        "ko": "쉬바나",
+        "zh": "龙血武姬",
+        "ja": "シヴァーナ",
+        "fr": "Shyvana",
+        "es": "Shyvana",
+        "pt": "Shyvana",
+        "tr": "Shyvana"
+      },
+      "roles": [
+        "Fighter",
+        "Tank"
+      ],
+      "resource": "Fury",
+      "attackRange": 150,
+      "icon": "Shyvana.png"
+    },
+    {
+      "id": "Singed",
+      "key": "27",
+      "name": {
+        "en": "Singed",
+        "ko": "신지드",
+        "zh": "炼金术士",
+        "ja": "シンジド",
+        "fr": "Singed",
+        "es": "Singed",
+        "pt": "Singed",
+        "tr": "Singed"
+      },
+      "roles": [
+        "Tank",
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 125,
+      "icon": "Singed.png"
+    },
+    {
+      "id": "Sion",
+      "key": "14",
+      "name": {
+        "en": "Sion",
+        "ko": "사이온",
+        "zh": "亡灵战神",
+        "ja": "サイオン",
+        "fr": "Sion",
+        "es": "Sion",
+        "pt": "Sion",
+        "tr": "Sion"
+      },
+      "roles": [
+        "Tank",
+        "Fighter"
+      ],
+      "resource": "Mana",
+      "attackRange": 175,
+      "icon": "Sion.png"
+    },
+    {
+      "id": "Sivir",
+      "key": "15",
+      "name": {
+        "en": "Sivir",
+        "ko": "시비르",
+        "zh": "战争女神",
+        "ja": "シヴィア",
+        "fr": "Sivir",
+        "es": "Sivir",
+        "pt": "Sivir",
+        "tr": "Sivir"
+      },
+      "roles": [
+        "Marksman"
+      ],
+      "resource": "Mana",
+      "attackRange": 500,
+      "icon": "Sivir.png"
+    },
+    {
+      "id": "Skarner",
+      "key": "72",
+      "name": {
+        "en": "Skarner",
+        "ko": "스카너",
+        "zh": "上古领主",
+        "ja": "スカーナー",
+        "fr": "Skarner",
+        "es": "Skarner",
+        "pt": "Skarner",
+        "tr": "Skarner"
+      },
+      "roles": [
+        "Tank",
+        "Fighter"
+      ],
+      "resource": "Mana",
+      "attackRange": 150,
+      "icon": "Skarner.png"
+    },
+    {
+      "id": "Smolder",
+      "key": "901",
+      "name": {
+        "en": "Smolder",
+        "ko": "스몰더",
+        "zh": "炽炎雏龙",
+        "ja": "スモルダー",
+        "fr": "Smolder",
+        "es": "Smolder",
+        "pt": "Smolder",
+        "tr": "Smolder"
+      },
+      "roles": [
+        "Marksman",
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 550,
+      "icon": "Smolder.png"
+    },
+    {
+      "id": "Sona",
+      "key": "37",
+      "name": {
+        "en": "Sona",
+        "ko": "소나",
+        "zh": "琴瑟仙女",
+        "ja": "ソナ",
+        "fr": "Sona",
+        "es": "Sona",
+        "pt": "Sona",
+        "tr": "Sona"
+      },
+      "roles": [
+        "Support",
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 550,
+      "icon": "Sona.png"
+    },
+    {
+      "id": "Soraka",
+      "key": "16",
+      "name": {
+        "en": "Soraka",
+        "ko": "소라카",
+        "zh": "众星之子",
+        "ja": "ソラカ",
+        "fr": "Soraka",
+        "es": "Soraka",
+        "pt": "Soraka",
+        "tr": "Soraka"
+      },
+      "roles": [
+        "Support",
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 550,
+      "icon": "Soraka.png"
+    },
+    {
+      "id": "Swain",
+      "key": "50",
+      "name": {
+        "en": "Swain",
+        "ko": "스웨인",
+        "zh": "诺克萨斯统领",
+        "ja": "スウェイン",
+        "fr": "Swain",
+        "es": "Swain",
+        "pt": "Swain",
+        "tr": "Swain"
+      },
+      "roles": [
+        "Mage",
+        "Support"
+      ],
+      "resource": "Mana",
+      "attackRange": 525,
+      "icon": "Swain.png"
+    },
+    {
+      "id": "Sylas",
+      "key": "517",
+      "name": {
+        "en": "Sylas",
+        "ko": "사일러스",
+        "zh": "解脱者",
+        "ja": "サイラス",
+        "fr": "Sylas",
+        "es": "Sylas",
+        "pt": "Sylas",
+        "tr": "Sylas"
+      },
+      "roles": [
+        "Mage",
+        "Assassin"
+      ],
+      "resource": "Mana",
+      "attackRange": 175,
+      "icon": "Sylas.png"
+    },
+    {
+      "id": "Syndra",
+      "key": "134",
+      "name": {
+        "en": "Syndra",
+        "ko": "신드라",
+        "zh": "暗黑元首",
+        "ja": "シンドラ",
+        "fr": "Syndra",
+        "es": "Syndra",
+        "pt": "Syndra",
+        "tr": "Syndra"
+      },
+      "roles": [
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 550,
+      "icon": "Syndra.png"
+    },
+    {
+      "id": "TahmKench",
+      "key": "223",
+      "name": {
+        "en": "Tahm Kench",
+        "ko": "탐 켄치",
+        "zh": "河流之王",
+        "ja": "タム・ケンチ",
+        "fr": "Tahm Kench",
+        "es": "Tahm Kench",
+        "pt": "Tahm Kench",
+        "tr": "Tahm Kench"
+      },
+      "roles": [
+        "Tank",
+        "Support"
+      ],
+      "resource": "Mana",
+      "attackRange": 175,
+      "icon": "TahmKench.png"
+    },
+    {
+      "id": "Taliyah",
+      "key": "163",
+      "name": {
+        "en": "Taliyah",
+        "ko": "탈리야",
+        "zh": "岩雀",
+        "ja": "タリヤ",
+        "fr": "Taliyah",
+        "es": "Taliyah",
+        "pt": "Taliyah",
+        "tr": "Taliyah"
+      },
+      "roles": [
+        "Mage",
+        "Support"
+      ],
+      "resource": "Mana",
+      "attackRange": 525,
+      "icon": "Taliyah.png"
+    },
+    {
+      "id": "Talon",
+      "key": "91",
+      "name": {
+        "en": "Talon",
+        "ko": "탈론",
+        "zh": "刀锋之影",
+        "ja": "タロン",
+        "fr": "Talon",
+        "es": "Talon",
+        "pt": "Talon",
+        "tr": "Talon"
+      },
+      "roles": [
+        "Assassin"
+      ],
+      "resource": "Mana",
+      "attackRange": 125,
+      "icon": "Talon.png"
+    },
+    {
+      "id": "Taric",
+      "key": "44",
+      "name": {
+        "en": "Taric",
+        "ko": "타릭",
+        "zh": "瓦洛兰之盾",
+        "ja": "タリック",
+        "fr": "Taric",
+        "es": "Taric",
+        "pt": "Taric",
+        "tr": "Taric"
+      },
+      "roles": [
+        "Support",
+        "Tank"
+      ],
+      "resource": "Mana",
+      "attackRange": 150,
+      "icon": "Taric.png"
+    },
+    {
+      "id": "Teemo",
+      "key": "17",
+      "name": {
+        "en": "Teemo",
+        "ko": "티모",
+        "zh": "迅捷斥候",
+        "ja": "ティーモ",
+        "fr": "Teemo",
+        "es": "Teemo",
+        "pt": "Teemo",
+        "tr": "Teemo"
+      },
+      "roles": [
+        "Marksman",
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 500,
+      "icon": "Teemo.png"
+    },
+    {
+      "id": "Thresh",
+      "key": "412",
+      "name": {
+        "en": "Thresh",
+        "ko": "쓰레쉬",
+        "zh": "魂锁典狱长",
+        "ja": "スレッシュ",
+        "fr": "Thresh",
+        "es": "Thresh",
+        "pt": "Thresh",
+        "tr": "Thresh"
+      },
+      "roles": [
+        "Support",
+        "Tank"
+      ],
+      "resource": "Mana",
+      "attackRange": 450,
+      "icon": "Thresh.png"
+    },
+    {
+      "id": "Tristana",
+      "key": "18",
+      "name": {
+        "en": "Tristana",
+        "ko": "트리스타나",
+        "zh": "麦林炮手",
+        "ja": "トリスターナ",
+        "fr": "Tristana",
+        "es": "Tristana",
+        "pt": "Tristana",
+        "tr": "Tristana"
+      },
+      "roles": [
+        "Marksman",
+        "Assassin"
+      ],
+      "resource": "Mana",
+      "attackRange": 550,
+      "icon": "Tristana.png"
+    },
+    {
+      "id": "Trundle",
+      "key": "48",
+      "name": {
+        "en": "Trundle",
+        "ko": "트런들",
+        "zh": "巨魔之王",
+        "ja": "トランドル",
+        "fr": "Trundle",
+        "es": "Trundle",
+        "pt": "Trundle",
+        "tr": "Trundle"
+      },
+      "roles": [
+        "Fighter",
+        "Tank"
+      ],
+      "resource": "Mana",
+      "attackRange": 175,
+      "icon": "Trundle.png"
+    },
+    {
+      "id": "Tryndamere",
+      "key": "23",
+      "name": {
+        "en": "Tryndamere",
+        "ko": "트린다미어",
+        "zh": "蛮族之王",
+        "ja": "トリンダメア",
+        "fr": "Tryndamere",
+        "es": "Tryndamere",
+        "pt": "Tryndamere",
+        "tr": "Tryndamere"
+      },
+      "roles": [
+        "Fighter",
+        "Assassin"
+      ],
+      "resource": "Fury",
+      "attackRange": 175,
+      "icon": "Tryndamere.png"
+    },
+    {
+      "id": "TwistedFate",
+      "key": "4",
+      "name": {
+        "en": "Twisted Fate",
+        "ko": "트위스티드 페이트",
+        "zh": "卡牌大师",
+        "ja": "ツイステッド・フェイト",
+        "fr": "Twisted Fate",
+        "es": "Twisted Fate",
+        "pt": "Twisted Fate",
+        "tr": "Twisted Fate"
+      },
+      "roles": [
+        "Mage",
+        "Marksman"
+      ],
+      "resource": "Mana",
+      "attackRange": 525,
+      "icon": "TwistedFate.png"
+    },
+    {
+      "id": "Twitch",
+      "key": "29",
+      "name": {
+        "en": "Twitch",
+        "ko": "트위치",
+        "zh": "瘟疫之源",
+        "ja": "トゥイッチ",
+        "fr": "Twitch",
+        "es": "Twitch",
+        "pt": "Twitch",
+        "tr": "Twitch"
+      },
+      "roles": [
+        "Marksman",
+        "Assassin"
+      ],
+      "resource": "Mana",
+      "attackRange": 550,
+      "icon": "Twitch.png"
+    },
+    {
+      "id": "Udyr",
+      "key": "77",
+      "name": {
+        "en": "Udyr",
+        "ko": "우디르",
+        "zh": "兽灵行者",
+        "ja": "ウディア",
+        "fr": "Udyr",
+        "es": "Udyr",
+        "pt": "Udyr",
+        "tr": "Udyr"
+      },
+      "roles": [
+        "Fighter",
+        "Tank"
+      ],
+      "resource": "Mana",
+      "attackRange": 125,
+      "icon": "Udyr.png"
+    },
+    {
+      "id": "Urgot",
+      "key": "6",
+      "name": {
+        "en": "Urgot",
+        "ko": "우르곳",
+        "zh": "无畏战车",
+        "ja": "アーゴット",
+        "fr": "Urgot",
+        "es": "Urgot",
+        "pt": "Urgot",
+        "tr": "Urgot"
+      },
+      "roles": [
+        "Fighter",
+        "Tank"
+      ],
+      "resource": "Mana",
+      "attackRange": 350,
+      "icon": "Urgot.png"
+    },
+    {
+      "id": "Varus",
+      "key": "110",
+      "name": {
+        "en": "Varus",
+        "ko": "바루스",
+        "zh": "惩戒之箭",
+        "ja": "ヴァルス",
+        "fr": "Varus",
+        "es": "Varus",
+        "pt": "Varus",
+        "tr": "Varus"
+      },
+      "roles": [
+        "Marksman",
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 575,
+      "icon": "Varus.png"
+    },
+    {
+      "id": "Vayne",
+      "key": "67",
+      "name": {
+        "en": "Vayne",
+        "ko": "베인",
+        "zh": "暗夜猎手",
+        "ja": "ヴェイン",
+        "fr": "Vayne",
+        "es": "Vayne",
+        "pt": "Vayne",
+        "tr": "Vayne"
+      },
+      "roles": [
+        "Marksman",
+        "Assassin"
+      ],
+      "resource": "Mana",
+      "attackRange": 550,
+      "icon": "Vayne.png"
+    },
+    {
+      "id": "Veigar",
+      "key": "45",
+      "name": {
+        "en": "Veigar",
+        "ko": "베이가",
+        "zh": "邪恶小法师",
+        "ja": "ベイガー",
+        "fr": "Veigar",
+        "es": "Veigar",
+        "pt": "Veigar",
+        "tr": "Veigar"
+      },
+      "roles": [
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 550,
+      "icon": "Veigar.png"
+    },
+    {
+      "id": "Velkoz",
+      "key": "161",
+      "name": {
+        "en": "Vel'Koz",
+        "ko": "벨코즈",
+        "zh": "虚空之眼",
+        "ja": "ヴェル＝コズ",
+        "fr": "Vel'Koz",
+        "es": "Vel'Koz",
+        "pt": "Vel'Koz",
+        "tr": "Vel'Koz"
+      },
+      "roles": [
+        "Mage",
+        "Support"
+      ],
+      "resource": "Mana",
+      "attackRange": 525,
+      "icon": "Velkoz.png"
+    },
+    {
+      "id": "Vex",
+      "key": "711",
+      "name": {
+        "en": "Vex",
+        "ko": "벡스",
+        "zh": "愁云使者",
+        "ja": "ヴェックス",
+        "fr": "Vex",
+        "es": "Vex",
+        "pt": "Vex",
+        "tr": "Vex"
+      },
+      "roles": [
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 550,
+      "icon": "Vex.png"
+    },
+    {
+      "id": "Vi",
+      "key": "254",
+      "name": {
+        "en": "Vi",
+        "ko": "바이",
+        "zh": "皮城执法官",
+        "ja": "ヴァイ",
+        "fr": "Vi",
+        "es": "Vi",
+        "pt": "Vi",
+        "tr": "Vi"
+      },
+      "roles": [
+        "Fighter",
+        "Assassin"
+      ],
+      "resource": "Mana",
+      "attackRange": 125,
+      "icon": "Vi.png"
+    },
+    {
+      "id": "Viego",
+      "key": "234",
+      "name": {
+        "en": "Viego",
+        "ko": "비에고",
+        "zh": "破败之王",
+        "ja": "ヴィエゴ",
+        "fr": "Viego",
+        "es": "Viego",
+        "pt": "Viego",
+        "tr": "Viego"
+      },
+      "roles": [
+        "Fighter",
+        "Assassin"
+      ],
+      "resource": "Manaless",
+      "attackRange": 200,
+      "icon": "Viego.png"
+    },
+    {
+      "id": "Viktor",
+      "key": "112",
+      "name": {
+        "en": "Viktor",
+        "ko": "빅토르",
+        "zh": "奥术先驱",
+        "ja": "ビクター",
+        "fr": "Viktor",
+        "es": "Viktor",
+        "pt": "Viktor",
+        "tr": "Viktor"
+      },
+      "roles": [
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 525,
+      "icon": "Viktor.png"
+    },
+    {
+      "id": "Vladimir",
+      "key": "8",
+      "name": {
+        "en": "Vladimir",
+        "ko": "블라디미르",
+        "zh": "猩红收割者",
+        "ja": "ブラッドミア",
+        "fr": "Vladimir",
+        "es": "Vladimir",
+        "pt": "Vladimir",
+        "tr": "Vladimir"
+      },
+      "roles": [
+        "Mage",
+        "Fighter"
+      ],
+      "resource": "Crimson Rush",
+      "attackRange": 450,
+      "icon": "Vladimir.png"
+    },
+    {
+      "id": "Volibear",
+      "key": "106",
+      "name": {
+        "en": "Volibear",
+        "ko": "볼리베어",
+        "zh": "不灭狂雷",
+        "ja": "ボリベア",
+        "fr": "Volibear",
+        "es": "Volibear",
+        "pt": "Volibear",
+        "tr": "Volibear"
+      },
+      "roles": [
+        "Fighter",
+        "Tank"
+      ],
+      "resource": "Mana",
+      "attackRange": 150,
+      "icon": "Volibear.png"
+    },
+    {
+      "id": "Warwick",
+      "key": "19",
+      "name": {
+        "en": "Warwick",
+        "ko": "워윅",
+        "zh": "祖安怒兽",
+        "ja": "ワーウィック",
+        "fr": "Warwick",
+        "es": "Warwick",
+        "pt": "Warwick",
+        "tr": "Warwick"
+      },
+      "roles": [
+        "Fighter",
+        "Tank"
+      ],
+      "resource": "Mana",
+      "attackRange": 125,
+      "icon": "Warwick.png"
+    },
+    {
+      "id": "Xayah",
+      "key": "498",
+      "name": {
+        "en": "Xayah",
+        "ko": "자야",
+        "zh": "逆羽",
+        "ja": "ザヤ",
+        "fr": "Xayah",
+        "es": "Xayah",
+        "pt": "Xayah",
+        "tr": "Xayah"
+      },
+      "roles": [
+        "Marksman"
+      ],
+      "resource": "Mana",
+      "attackRange": 525,
+      "icon": "Xayah.png"
+    },
+    {
+      "id": "Xerath",
+      "key": "101",
+      "name": {
+        "en": "Xerath",
+        "ko": "제라스",
+        "zh": "远古巫灵",
+        "ja": "ゼラス",
+        "fr": "Xerath",
+        "es": "Xerath",
+        "pt": "Xerath",
+        "tr": "Xerath"
+      },
+      "roles": [
+        "Mage",
+        "Support"
+      ],
+      "resource": "Mana",
+      "attackRange": 525,
+      "icon": "Xerath.png"
+    },
+    {
+      "id": "XinZhao",
+      "key": "5",
+      "name": {
+        "en": "Xin Zhao",
+        "ko": "신 짜오",
+        "zh": "德邦总管",
+        "ja": "シン・ジャオ",
+        "fr": "Xin Zhao",
+        "es": "Xin Zhao",
+        "pt": "Xin Zhao",
+        "tr": "Xin Zhao"
+      },
+      "roles": [
+        "Fighter",
+        "Tank"
+      ],
+      "resource": "Mana",
+      "attackRange": 175,
+      "icon": "XinZhao.png"
+    },
+    {
+      "id": "Yasuo",
+      "key": "157",
+      "name": {
+        "en": "Yasuo",
+        "ko": "야스오",
+        "zh": "疾风剑豪",
+        "ja": "ヤスオ",
+        "fr": "Yasuo",
+        "es": "Yasuo",
+        "pt": "Yasuo",
+        "tr": "Yasuo"
+      },
+      "roles": [
+        "Fighter",
+        "Assassin"
+      ],
+      "resource": "Flow",
+      "attackRange": 175,
+      "icon": "Yasuo.png"
+    },
+    {
+      "id": "Yone",
+      "key": "777",
+      "name": {
+        "en": "Yone",
+        "ko": "요네",
+        "zh": "封魔剑魂",
+        "ja": "ヨネ",
+        "fr": "Yone",
+        "es": "Yone",
+        "pt": "Yone",
+        "tr": "Yone"
+      },
+      "roles": [
+        "Fighter",
+        "Assassin"
+      ],
+      "resource": "Flow",
+      "attackRange": 175,
+      "icon": "Yone.png"
+    },
+    {
+      "id": "Yorick",
+      "key": "83",
+      "name": {
+        "en": "Yorick",
+        "ko": "요릭",
+        "zh": "牧魂人",
+        "ja": "ヨリック",
+        "fr": "Yorick",
+        "es": "Yorick",
+        "pt": "Yorick",
+        "tr": "Yorick"
+      },
+      "roles": [
+        "Fighter",
+        "Tank"
+      ],
+      "resource": "Mana",
+      "attackRange": 175,
+      "icon": "Yorick.png"
+    },
+    {
+      "id": "Yunara",
+      "key": "804",
+      "name": {
+        "en": "Yunara",
+        "ko": "유나라",
+        "zh": "不破之誓",
+        "ja": "ユナラ",
+        "fr": "Yunara",
+        "es": "Yunara",
+        "pt": "Yunara",
+        "tr": "Yunara"
+      },
+      "roles": [
+        "Marksman"
+      ],
+      "resource": "Mana",
+      "attackRange": 575,
+      "icon": "Yunara.png"
+    },
+    {
+      "id": "Yuumi",
+      "key": "350",
+      "name": {
+        "en": "Yuumi",
+        "ko": "유미",
+        "zh": "魔法猫咪",
+        "ja": "ユーミ",
+        "fr": "Yuumi",
+        "es": "Yuumi",
+        "pt": "Yuumi",
+        "tr": "Yuumi"
+      },
+      "roles": [
+        "Support",
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 425,
+      "icon": "Yuumi.png"
+    },
+    {
+      "id": "Zaahen",
+      "key": "904",
+      "name": {
+        "en": "Zaahen",
+        "ko": "자헨",
+        "zh": "不落魔锋",
+        "ja": "ザーヘン",
+        "fr": "Zaahen",
+        "es": "Zaahen",
+        "pt": "Zaahen",
+        "tr": "Zaahen"
+      },
+      "roles": [
+        "Fighter"
+      ],
+      "resource": "Mana",
+      "attackRange": 175,
+      "icon": "Zaahen.png"
+    },
+    {
+      "id": "Zac",
+      "key": "154",
+      "name": {
+        "en": "Zac",
+        "ko": "자크",
+        "zh": "生化魔人",
+        "ja": "ザック",
+        "fr": "Zac",
+        "es": "Zac",
+        "pt": "Zac",
+        "tr": "Zac"
+      },
+      "roles": [
+        "Tank",
+        "Fighter"
+      ],
+      "resource": "Manaless",
+      "attackRange": 175,
+      "icon": "Zac.png"
+    },
+    {
+      "id": "Zed",
+      "key": "238",
+      "name": {
+        "en": "Zed",
+        "ko": "제드",
+        "zh": "影流之主",
+        "ja": "ゼド",
+        "fr": "Zed",
+        "es": "Zed",
+        "pt": "Zed",
+        "tr": "Zed"
+      },
+      "roles": [
+        "Assassin"
+      ],
+      "resource": "Energy",
+      "attackRange": 125,
+      "icon": "Zed.png"
+    },
+    {
+      "id": "Zeri",
+      "key": "221",
+      "name": {
+        "en": "Zeri",
+        "ko": "제리",
+        "zh": "祖安花火",
+        "ja": "ゼリ",
+        "fr": "Zeri",
+        "es": "Zeri",
+        "pt": "Zeri",
+        "tr": "Zeri"
+      },
+      "roles": [
+        "Marksman"
+      ],
+      "resource": "Mana",
+      "attackRange": 550,
+      "icon": "Zeri.png"
+    },
+    {
+      "id": "Ziggs",
+      "key": "115",
+      "name": {
+        "en": "Ziggs",
+        "ko": "직스",
+        "zh": "爆破鬼才",
+        "ja": "ジグス",
+        "fr": "Ziggs",
+        "es": "Ziggs",
+        "pt": "Ziggs",
+        "tr": "Ziggs"
+      },
+      "roles": [
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 550,
+      "icon": "Ziggs.png"
+    },
+    {
+      "id": "Zilean",
+      "key": "26",
+      "name": {
+        "en": "Zilean",
+        "ko": "질리언",
+        "zh": "时光守护者",
+        "ja": "ジリアン",
+        "fr": "Zilean",
+        "es": "Zilean",
+        "pt": "Zilean",
+        "tr": "Zilean"
+      },
+      "roles": [
+        "Support",
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 550,
+      "icon": "Zilean.png"
+    },
+    {
+      "id": "Zoe",
+      "key": "142",
+      "name": {
+        "en": "Zoe",
+        "ko": "조이",
+        "zh": "暮光星灵",
+        "ja": "ゾーイ",
+        "fr": "Zoé",
+        "es": "Zoe",
+        "pt": "Zoe",
+        "tr": "Zoe"
+      },
+      "roles": [
+        "Mage"
+      ],
+      "resource": "Mana",
+      "attackRange": 550,
+      "icon": "Zoe.png"
+    },
+    {
+      "id": "Zyra",
+      "key": "143",
+      "name": {
+        "en": "Zyra",
+        "ko": "자이라",
+        "zh": "荆棘之兴",
+        "ja": "ザイラ",
+        "fr": "Zyra",
+        "es": "Zyra",
+        "pt": "Zyra",
+        "tr": "Zyra"
+      },
+      "roles": [
+        "Mage",
+        "Support"
+      ],
+      "resource": "Mana",
+      "attackRange": 575,
+      "icon": "Zyra.png"
+    }
+  ]
+}

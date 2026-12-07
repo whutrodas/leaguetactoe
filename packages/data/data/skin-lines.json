@@ -1,0 +1,3450 @@
+{
+  "patch": "16.23",
+  "skinLines": [
+    {
+      "id": 22,
+      "name": "Academy",
+      "slug": "academy",
+      "championIds": [
+        "Ahri",
+        "Darius",
+        "Ekko",
+        "Fiora",
+        "Ryze",
+        "Vladimir"
+      ]
+    },
+    {
+      "id": 226,
+      "name": "Aegis Frame",
+      "slug": "aegis-frame",
+      "championIds": [
+        "Galio",
+        "Ornn"
+      ]
+    },
+    {
+      "id": 97,
+      "name": "Albion",
+      "slug": "albion",
+      "championIds": [
+        "Ashe",
+        "Ezreal",
+        "Kayle",
+        "Morgana"
+      ]
+    },
+    {
+      "id": 156,
+      "name": "Anima Squad",
+      "slug": "anima-squad",
+      "championIds": [
+        "Aurora",
+        "Briar",
+        "Illaoi",
+        "Jinx",
+        "Leona",
+        "MissFortune",
+        "Riven",
+        "Seraphine",
+        "Sylas",
+        "Vayne",
+        "Xayah",
+        "Yasuo",
+        "Yuumi"
+      ]
+    },
+    {
+      "id": 11,
+      "name": "Arcade: Battle Bosses",
+      "slug": "arcade-battle-bosses",
+      "championIds": [
+        "Belveth",
+        "Blitzcrank",
+        "Brand",
+        "Malzahar",
+        "Qiyana",
+        "Veigar",
+        "Yasuo",
+        "Ziggs"
+      ]
+    },
+    {
+      "id": 10,
+      "name": "Arcade: Heroes",
+      "slug": "arcade-heroes",
+      "championIds": [
+        "Ahri",
+        "Caitlyn",
+        "Corki",
+        "Ezreal",
+        "Hecarim",
+        "Kaisa",
+        "MissFortune",
+        "Riven",
+        "Sona"
+      ]
+    },
+    {
+      "id": 146,
+      "name": "Arcana",
+      "slug": "arcana",
+      "championIds": [
+        "Ahri",
+        "Aurora",
+        "Camille",
+        "Hecarim",
+        "Jhin",
+        "Karthus",
+        "Lucian",
+        "Lulu",
+        "Rakan",
+        "Ryze",
+        "TahmKench",
+        "Xayah",
+        "Xerath",
+        "Zilean"
+      ]
+    },
+    {
+      "id": 152,
+      "name": "Arcane",
+      "slug": "arcane",
+      "championIds": [
+        "Caitlyn",
+        "Ekko",
+        "Heimerdinger",
+        "Jayce",
+        "Jinx",
+        "Mel",
+        "Singed",
+        "Vi",
+        "Viktor",
+        "Warwick"
+      ]
+    },
+    {
+      "id": 95,
+      "name": "Arcanists",
+      "slug": "arcanists",
+      "championIds": [
+        "KogMaw",
+        "Lux",
+        "Shaco",
+        "Ziggs",
+        "Zoe"
+      ]
+    },
+    {
+      "id": 24,
+      "name": "Arclight",
+      "slug": "arclight",
+      "championIds": [
+        "Brand",
+        "Varus",
+        "Vayne",
+        "Velkoz",
+        "Yorick"
+      ]
+    },
+    {
+      "id": 63,
+      "name": "arcticops",
+      "slug": "arcticops",
+      "championIds": [
+        "Caitlyn",
+        "Gragas",
+        "Kennen",
+        "Swain",
+        "Varus",
+        "Volibear"
+      ]
+    },
+    {
+      "id": 157,
+      "name": "Ashen Knights",
+      "slug": "ashen-knights",
+      "championIds": [
+        "Mordekaiser",
+        "Pantheon",
+        "Pyke",
+        "Shen",
+        "Sylas"
+      ]
+    },
+    {
+      "id": 94,
+      "name": "Astronauts",
+      "slug": "astronauts",
+      "championIds": [
+        "Bard",
+        "Corki",
+        "Fizz",
+        "Gnar",
+        "Ivern",
+        "Kennen",
+        "Maokai",
+        "Nautilus",
+        "Poppy",
+        "Rammus",
+        "Singed",
+        "Teemo",
+        "Veigar",
+        "Xerath"
+      ]
+    },
+    {
+      "id": 113,
+      "name": "Battle Academia",
+      "slug": "battle-academia",
+      "championIds": [
+        "Briar",
+        "Caitlyn",
+        "Ezreal",
+        "Garen",
+        "Graves",
+        "Jayce",
+        "Katarina",
+        "Kayn",
+        "Leona",
+        "Lux",
+        "MonkeyKing",
+        "Qiyana",
+        "Rakan",
+        "Samira",
+        "Xayah",
+        "Yone",
+        "Yuumi"
+      ]
+    },
+    {
+      "id": 78,
+      "name": "Battle of the God-Kings",
+      "slug": "battle-of-the-god-kings",
+      "championIds": [
+        "Darius",
+        "Garen"
+      ]
+    },
+    {
+      "id": 137,
+      "name": "Battle Queens",
+      "slug": "battle-queens",
+      "championIds": [
+        "Annie",
+        "Diana",
+        "Fiora",
+        "Gwen",
+        "Janna",
+        "Katarina",
+        "MissFortune",
+        "Qiyana",
+        "Rell"
+      ]
+    },
+    {
+      "id": 25,
+      "name": "Battlecast",
+      "slug": "battlecast",
+      "championIds": [
+        "Caitlyn",
+        "Chogath",
+        "Illaoi",
+        "Jayce",
+        "KogMaw",
+        "Nasus",
+        "Singed",
+        "Skarner",
+        "Urgot",
+        "Velkoz",
+        "Viktor",
+        "Xerath",
+        "Yorick",
+        "Zac"
+      ]
+    },
+    {
+      "id": 143,
+      "name": "Bees!",
+      "slug": "bees",
+      "championIds": [
+        "Blitzcrank",
+        "Heimerdinger",
+        "KogMaw",
+        "Malzahar",
+        "Neeko",
+        "Nunu",
+        "Orianna",
+        "Singed",
+        "Teemo",
+        "Veigar",
+        "Velkoz",
+        "Yuumi",
+        "Ziggs"
+      ]
+    },
+    {
+      "id": 182,
+      "name": "Beta",
+      "slug": "beta",
+      "championIds": [
+        "Rammus"
+      ]
+    },
+    {
+      "id": 172,
+      "name": "Bewitching",
+      "slug": "bewitching",
+      "championIds": [
+        "Anivia",
+        "Cassiopeia",
+        "Elise",
+        "Fiora",
+        "Janna",
+        "Leblanc",
+        "MissFortune",
+        "Morgana",
+        "Nami",
+        "Neeko",
+        "Nidalee",
+        "Poppy",
+        "Senna",
+        "Syndra",
+        "Tristana",
+        "Yuumi"
+      ]
+    },
+    {
+      "id": 49,
+      "name": "Bilgewater: Burning Tides",
+      "slug": "bilgewater-burning-tides",
+      "championIds": [
+        "Aatrox",
+        "Fiddlesticks",
+        "Gangplank",
+        "Garen",
+        "Graves",
+        "Katarina",
+        "Malphite",
+        "MissFortune",
+        "Quinn",
+        "Rumble",
+        "Ryze",
+        "Swain",
+        "Tristana",
+        "TwistedFate",
+        "Twitch"
+      ]
+    },
+    {
+      "id": 74,
+      "name": "Bilgewater: Curse of the Drowned",
+      "slug": "bilgewater-curse-of-the-drowned",
+      "championIds": [
+        "Diana",
+        "Kayn",
+        "Vladimir"
+      ]
+    },
+    {
+      "id": 177,
+      "name": "Bilgewater: Mercs",
+      "slug": "bilgewater-mercs",
+      "championIds": [
+        "Katarina"
+      ]
+    },
+    {
+      "id": 134,
+      "name": "Black Rose Group",
+      "slug": "black-rose-group",
+      "championIds": [
+        "Kayle",
+        "Pyke",
+        "Samira",
+        "Viktor",
+        "Zed"
+      ]
+    },
+    {
+      "id": 129,
+      "name": "Blackfrost",
+      "slug": "blackfrost",
+      "championIds": [
+        "Alistar",
+        "Anivia",
+        "RekSai",
+        "Renekton",
+        "Shyvana",
+        "Sion",
+        "Velkoz"
+      ]
+    },
+    {
+      "id": 12,
+      "name": "Blood Moon",
+      "slug": "blood-moon",
+      "championIds": [
+        "Aatrox",
+        "Akali",
+        "Diana",
+        "Elise",
+        "Evelynn",
+        "Fiddlesticks",
+        "Jhin",
+        "Kalista",
+        "Katarina",
+        "Kennen",
+        "MasterYi",
+        "Pyke",
+        "Ryze",
+        "Shen",
+        "Sivir",
+        "Talon",
+        "Thresh",
+        "Tryndamere",
+        "TwistedFate",
+        "Yasuo",
+        "Zed",
+        "Zilean",
+        "Zyra"
+      ]
+    },
+    {
+      "id": 126,
+      "name": "Bloodstone",
+      "slug": "bloodstone",
+      "championIds": [
+        "Fiora",
+        "Hecarim",
+        "Lissandra",
+        "Renekton",
+        "Ryze",
+        "Taric",
+        "Vladimir"
+      ]
+    },
+    {
+      "id": 190,
+      "name": "Broken Covenant",
+      "slug": "broken-covenant",
+      "championIds": [
+        "Aurora",
+        "Chogath",
+        "Jhin",
+        "MissFortune",
+        "Nocturne",
+        "Rakan",
+        "Riven",
+        "Shen",
+        "Vladimir",
+        "Xayah"
+      ]
+    },
+    {
+      "id": 153,
+      "name": "Cafe Cuties",
+      "slug": "cafe-cuties",
+      "championIds": [
+        "Annie",
+        "Bard",
+        "Gwen",
+        "Jinx",
+        "Lulu",
+        "Neeko",
+        "Poppy",
+        "Rumble",
+        "Sivir",
+        "Soraka",
+        "Vladimir",
+        "Zoe"
+      ]
+    },
+    {
+      "id": 98,
+      "name": "Cats Versus Dogs",
+      "slug": "cats-versus-dogs",
+      "championIds": [
+        "Corki",
+        "Fizz",
+        "Kindred",
+        "Kled",
+        "Maokai",
+        "Nidalee",
+        "Rengar",
+        "Sejuani",
+        "Shaco",
+        "Yorick",
+        "Yuumi"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Challenger",
+      "slug": "challenger",
+      "championIds": [
+        "Ahri",
+        "Nidalee"
+      ]
+    },
+    {
+      "id": 209,
+      "name": "Chosen of the Wolf",
+      "slug": "chosen-of-the-wolf",
+      "championIds": [
+        "Ambessa",
+        "Katarina",
+        "Kindred",
+        "Pantheon",
+        "Swain"
+      ]
+    },
+    {
+      "id": 178,
+      "name": "Chronicle",
+      "slug": "chronicle",
+      "championIds": [
+        "Alistar",
+        "Morgana",
+        "Sona",
+        "XinZhao",
+        "Zilean"
+      ]
+    },
+    {
+      "id": 234,
+      "name": "Classic",
+      "slug": "classic",
+      "championIds": [
+        "KogMaw"
+      ]
+    },
+    {
+      "id": 83,
+      "name": "Collector's Edition",
+      "slug": "collector-s-edition",
+      "championIds": [
+        "Alistar",
+        "Kayle",
+        "Ryze"
+      ]
+    },
+    {
+      "id": 104,
+      "name": "Commando",
+      "slug": "commando",
+      "championIds": [
+        "Galio",
+        "Gangplank",
+        "Garen",
+        "JarvanIV",
+        "Lux",
+        "Tristana",
+        "XinZhao"
+      ]
+    },
+    {
+      "id": 109,
+      "name": "Conqueror",
+      "slug": "conqueror",
+      "championIds": [
+        "Alistar",
+        "Jax",
+        "Karma",
+        "Nautilus",
+        "Varus"
+      ]
+    },
+    {
+      "id": 121,
+      "name": "Cops and Robbers",
+      "slug": "cops-and-robbers",
+      "championIds": [
+        "Caitlyn",
+        "Evelynn",
+        "MissFortune",
+        "Trundle",
+        "Twitch",
+        "Vi",
+        "Volibear",
+        "XinZhao"
+      ]
+    },
+    {
+      "id": 43,
+      "name": "Cosmic",
+      "slug": "cosmic",
+      "championIds": [
+        "Anivia",
+        "Ashe",
+        "Belveth",
+        "Hecarim",
+        "Illaoi",
+        "Kassadin",
+        "Lulu",
+        "Lux",
+        "MasterYi",
+        "Nami",
+        "Nautilus",
+        "Nidalee",
+        "Nunu",
+        "Rakan",
+        "Sion",
+        "Skarner",
+        "Varus",
+        "Vladimir",
+        "Xayah",
+        "XinZhao"
+      ]
+    },
+    {
+      "id": 56,
+      "name": "Cottontail",
+      "slug": "cottontail",
+      "championIds": [
+        "Fizz",
+        "Teemo"
+      ]
+    },
+    {
+      "id": 92,
+      "name": "Coven",
+      "slug": "coven",
+      "championIds": [
+        "Ahri",
+        "Akali",
+        "Anivia",
+        "Ashe",
+        "Camille",
+        "Cassiopeia",
+        "Elise",
+        "Evelynn",
+        "Ivern",
+        "Janna",
+        "Leblanc",
+        "Lissandra",
+        "Malphite",
+        "Mel",
+        "Mordekaiser",
+        "Morgana",
+        "Nami",
+        "Nilah",
+        "Nocturne",
+        "Syndra",
+        "Urgot",
+        "Volibear",
+        "Warwick",
+        "Zyra"
+      ]
+    },
+    {
+      "id": 51,
+      "name": "Crime City",
+      "slug": "crime-city",
+      "championIds": [
+        "Braum",
+        "Gragas",
+        "Graves",
+        "Jinx",
+        "LeeSin",
+        "MissFortune",
+        "Twitch"
+      ]
+    },
+    {
+      "id": 149,
+      "name": "Crime City Nightmare",
+      "slug": "crime-city-nightmare",
+      "championIds": [
+        "Akali",
+        "Darius",
+        "Shaco",
+        "TwistedFate",
+        "Zyra"
+      ]
+    },
+    {
+      "id": 122,
+      "name": "Crimson Elite",
+      "slug": "crimson-elite",
+      "championIds": [
+        "Riven",
+        "Talon"
+      ]
+    },
+    {
+      "id": 140,
+      "name": "Crystal Rose",
+      "slug": "crystal-rose",
+      "championIds": [
+        "Akshan",
+        "Janna",
+        "Swain",
+        "Zyra"
+      ]
+    },
+    {
+      "id": 202,
+      "name": "Crystalis Indomitus",
+      "slug": "crystalis-indomitus",
+      "championIds": [
+        "Khazix",
+        "Nautilus",
+        "Xerath"
+      ]
+    },
+    {
+      "id": 195,
+      "name": "Crystalis Motus",
+      "slug": "crystalis-motus",
+      "championIds": [
+        "Ashe",
+        "Leona",
+        "Taliyah"
+      ]
+    },
+    {
+      "id": 26,
+      "name": "Culinary Masters",
+      "slug": "culinary-masters",
+      "championIds": [
+        "Akali",
+        "Galio",
+        "Leona",
+        "Morgana",
+        "Olaf",
+        "Pantheon",
+        "Sivir",
+        "TahmKench"
+      ]
+    },
+    {
+      "id": 179,
+      "name": "Curse of the Void",
+      "slug": "curse-of-the-void",
+      "championIds": [
+        "Fizz",
+        "Illaoi",
+        "Kassadin",
+        "Nocturne"
+      ]
+    },
+    {
+      "id": 148,
+      "name": "Cyber Pop",
+      "slug": "cyber-pop",
+      "championIds": [
+        "Akshan",
+        "Zoe"
+      ]
+    },
+    {
+      "id": 44,
+      "name": "Dark Star",
+      "slug": "dark-star",
+      "championIds": [
+        "Chogath",
+        "Diana",
+        "JarvanIV",
+        "Jhin",
+        "Kaisa",
+        "Karma",
+        "Khazix",
+        "Lissandra",
+        "Lux",
+        "Malphite",
+        "Mordekaiser",
+        "Orianna",
+        "Shaco",
+        "Sylas",
+        "Thresh",
+        "Varus",
+        "Xerath",
+        "Yorick",
+        "Zoe"
+      ]
+    },
+    {
+      "id": 100,
+      "name": "Day Job",
+      "slug": "day-job",
+      "championIds": [
+        "Alistar",
+        "Amumu",
+        "Annie",
+        "Azir",
+        "Blitzcrank",
+        "Braum",
+        "Chogath",
+        "DrMundo",
+        "Draven",
+        "Fizz",
+        "Gangplank",
+        "Gragas",
+        "Heimerdinger",
+        "Illaoi",
+        "Irelia",
+        "Janna",
+        "Jax",
+        "KogMaw",
+        "Leblanc",
+        "Lillia",
+        "Mordekaiser",
+        "Nidalee",
+        "Olaf",
+        "Riven",
+        "Sion",
+        "Swain",
+        "Thresh",
+        "Tristana",
+        "Trundle",
+        "Udyr",
+        "Urgot",
+        "Zilean"
+      ]
+    },
+    {
+      "id": 62,
+      "name": "Death Blossom",
+      "slug": "death-blossom",
+      "championIds": [
+        "Elise",
+        "Khazix"
+      ]
+    },
+    {
+      "id": 87,
+      "name": "Death Sworn",
+      "slug": "death-sworn",
+      "championIds": [
+        "Azir",
+        "Draven",
+        "Evelynn",
+        "Hecarim",
+        "Katarina",
+        "MonkeyKing",
+        "Sejuani",
+        "Soraka",
+        "Viktor",
+        "Zed"
+      ]
+    },
+    {
+      "id": 23,
+      "name": "Debonair",
+      "slug": "debonair",
+      "championIds": [
+        "Brand",
+        "Draven",
+        "Ezreal",
+        "Galio",
+        "Jayce",
+        "Leblanc",
+        "Leona",
+        "Malzahar",
+        "MasterYi",
+        "Vi",
+        "Zed"
+      ]
+    },
+    {
+      "id": 101,
+      "name": "Definitely Not",
+      "slug": "definitely-not",
+      "championIds": [
+        "Blitzcrank",
+        "Draven",
+        "Malzahar",
+        "Tristana",
+        "Udyr",
+        "Urgot",
+        "Veigar",
+        "Velkoz"
+      ]
+    },
+    {
+      "id": 117,
+      "name": "Demacia Vice",
+      "slug": "demacia-vice",
+      "championIds": [
+        "Garen",
+        "Lucian",
+        "Taric",
+        "Vi"
+      ]
+    },
+    {
+      "id": 116,
+      "name": "Demonic",
+      "slug": "demonic",
+      "championIds": [
+        "Fizz",
+        "Galio",
+        "Teemo",
+        "Tristana",
+        "Vi"
+      ]
+    },
+    {
+      "id": 173,
+      "name": "DJ",
+      "slug": "dj",
+      "championIds": [
+        "Sona"
+      ]
+    },
+    {
+      "id": 13,
+      "name": "Dragon World",
+      "slug": "dragon-world",
+      "championIds": [
+        "Braum",
+        "Diana",
+        "Galio",
+        "Heimerdinger",
+        "JarvanIV",
+        "Kayle",
+        "Lulu",
+        "Mordekaiser",
+        "Olaf",
+        "Pantheon",
+        "Poppy",
+        "Swain",
+        "Tristana",
+        "Trundle",
+        "Twitch",
+        "Udyr",
+        "Vayne",
+        "XinZhao",
+        "Zyra"
+      ]
+    },
+    {
+      "id": 135,
+      "name": "Dragonmancers",
+      "slug": "dragonmancers",
+      "championIds": [
+        "Ashe",
+        "AurelionSol",
+        "Brand",
+        "Fiora",
+        "Kaisa",
+        "Karma",
+        "Kassadin",
+        "LeeSin",
+        "Rakan",
+        "Sett",
+        "Thresh",
+        "Vayne",
+        "Volibear",
+        "Yasuo"
+      ]
+    },
+    {
+      "id": 123,
+      "name": "Dreadknights",
+      "slug": "dreadknights",
+      "championIds": [
+        "Garen",
+        "Nasus"
+      ]
+    },
+    {
+      "id": 76,
+      "name": "Dreadnova",
+      "slug": "dreadnova",
+      "championIds": [
+        "Darius",
+        "Gangplank"
+      ]
+    },
+    {
+      "id": 213,
+      "name": "Dumpling Darlings",
+      "slug": "dumpling-darlings",
+      "championIds": [
+        "Amumu",
+        "Seraphine",
+        "Syndra"
+      ]
+    },
+    {
+      "id": 103,
+      "name": "Dunkmaster",
+      "slug": "dunkmaster",
+      "championIds": [
+        "Darius",
+        "Ivern"
+      ]
+    },
+    {
+      "id": 93,
+      "name": "Eclipse",
+      "slug": "eclipse",
+      "championIds": [
+        "Aatrox",
+        "Kayle",
+        "Leona",
+        "Sejuani",
+        "Senna",
+        "Sivir"
+      ]
+    },
+    {
+      "id": 58,
+      "name": "Elderwood",
+      "slug": "elderwood",
+      "championIds": [
+        "Ahri",
+        "Alistar",
+        "Azir",
+        "Bard",
+        "Gnar",
+        "Hecarim",
+        "Karthus",
+        "Leblanc",
+        "MonkeyKing",
+        "Nocturne",
+        "Ornn",
+        "Rakan",
+        "RekSai",
+        "Soraka",
+        "Taric",
+        "Veigar",
+        "Xayah"
+      ]
+    },
+    {
+      "id": 166,
+      "name": "Elementalist",
+      "slug": "elementalist",
+      "championIds": [
+        "Lux"
+      ]
+    },
+    {
+      "id": 186,
+      "name": "Empyrean",
+      "slug": "empyrean",
+      "championIds": [
+        "Akali",
+        "Brand",
+        "Jax",
+        "Jhin",
+        "KSante",
+        "Kayle",
+        "Lux",
+        "Malzahar",
+        "Nocturne",
+        "Pyke",
+        "Varus",
+        "Vex",
+        "Zac",
+        "Zed"
+      ]
+    },
+    {
+      "id": 59,
+      "name": "Eternum",
+      "slug": "eternum",
+      "championIds": [
+        "Cassiopeia",
+        "Nocturne",
+        "RekSai"
+      ]
+    },
+    {
+      "id": 72,
+      "name": "Fables",
+      "slug": "fables",
+      "championIds": [
+        "Cassiopeia",
+        "Chogath",
+        "Diana",
+        "Fiora",
+        "Leona",
+        "Malzahar",
+        "Morgana",
+        "Nami",
+        "Nunu",
+        "Pantheon",
+        "Sona",
+        "TwistedFate",
+        "Veigar"
+      ]
+    },
+    {
+      "id": 191,
+      "name": "Faerie Court",
+      "slug": "faerie-court",
+      "championIds": [
+        "Belveth",
+        "Ezreal",
+        "Fiora",
+        "Gwen",
+        "Kalista",
+        "Karma",
+        "Katarina",
+        "Lillia",
+        "Lulu",
+        "Lux",
+        "Milio",
+        "Seraphine",
+        "Soraka",
+        "Tristana"
+      ]
+    },
+    {
+      "id": 216,
+      "name": "Fatemakers and Fatebreakers",
+      "slug": "fatemakers-and-fatebreakers",
+      "championIds": [
+        "Malzahar",
+        "Nasus",
+        "Taric"
+      ]
+    },
+    {
+      "id": 208,
+      "name": "Fist Bumps and Festivities",
+      "slug": "fist-bumps-and-festivities",
+      "championIds": [
+        "Sivir"
+      ]
+    },
+    {
+      "id": 221,
+      "name": "Flora Fatalis",
+      "slug": "flora-fatalis",
+      "championIds": [
+        "Fiddlesticks",
+        "Lissandra",
+        "Soraka"
+      ]
+    },
+    {
+      "id": 203,
+      "name": "Food Fight",
+      "slug": "food-fight",
+      "championIds": [
+        "Naafiri",
+        "Rammus",
+        "Twitch",
+        "Velkoz",
+        "Zac"
+      ]
+    },
+    {
+      "id": 108,
+      "name": "Forgotten Depths",
+      "slug": "forgotten-depths",
+      "championIds": [
+        "Fizz",
+        "Kassadin",
+        "KogMaw",
+        "Malphite",
+        "Nami",
+        "Nautilus",
+        "Syndra",
+        "Thresh"
+      ]
+    },
+    {
+      "id": 128,
+      "name": "Freljord",
+      "slug": "freljord",
+      "championIds": [
+        "Ashe",
+        "Ezreal",
+        "Janna",
+        "Rammus",
+        "Sylas",
+        "Taliyah",
+        "Warwick"
+      ]
+    },
+    {
+      "id": 170,
+      "name": "Fright Night",
+      "slug": "fright-night",
+      "championIds": [
+        "Annie",
+        "Draven",
+        "Nautilus",
+        "Nunu",
+        "Pyke",
+        "Renata",
+        "Shaco",
+        "Trundle",
+        "Urgot",
+        "Veigar",
+        "Zeri"
+      ]
+    },
+    {
+      "id": 136,
+      "name": "Galactic",
+      "slug": "galactic",
+      "championIds": [
+        "Azir",
+        "Nasus",
+        "Renekton"
+      ]
+    },
+    {
+      "id": 112,
+      "name": "Glacial",
+      "slug": "glacial",
+      "championIds": [
+        "Malphite",
+        "Nocturne",
+        "Olaf",
+        "Shen"
+      ]
+    },
+    {
+      "id": 110,
+      "name": "Goth",
+      "slug": "goth",
+      "championIds": [
+        "Amumu",
+        "Annie",
+        "Orianna"
+      ]
+    },
+    {
+      "id": 215,
+      "name": "Grand Reckoning",
+      "slug": "grand-reckoning",
+      "championIds": [
+        "Darius",
+        "Draven",
+        "Rell",
+        "Sion",
+        "Talon"
+      ]
+    },
+    {
+      "id": 66,
+      "name": "Guardian of the Sands",
+      "slug": "guardian-of-the-sands",
+      "championIds": [
+        "Ekko",
+        "Fiddlesticks",
+        "Janna",
+        "Katarina",
+        "Khazix",
+        "Pyke",
+        "Rammus",
+        "Rengar",
+        "Ryze",
+        "Skarner",
+        "Xerath"
+      ]
+    },
+    {
+      "id": 30,
+      "name": "Headhunter",
+      "slug": "headhunter",
+      "championIds": [
+        "Akali",
+        "Caitlyn",
+        "MasterYi",
+        "Nidalee",
+        "Rengar"
+      ]
+    },
+    {
+      "id": 64,
+      "name": "Heartbreakers",
+      "slug": "heartbreakers",
+      "championIds": [
+        "Annie",
+        "Ashe",
+        "Fiora",
+        "Jinx",
+        "Lucian",
+        "Orianna",
+        "Quinn",
+        "Rakan",
+        "Sona",
+        "Varus",
+        "Vayne",
+        "Vi",
+        "Xayah",
+        "Yuumi"
+      ]
+    },
+    {
+      "id": 233,
+      "name": "Heartsong",
+      "slug": "heartsong",
+      "championIds": [
+        "Seraphine"
+      ]
+    },
+    {
+      "id": 199,
+      "name": "HEARTSTEEL",
+      "slug": "heartsteel",
+      "championIds": [
+        "Aphelios",
+        "Ezreal",
+        "KSante",
+        "Kayn",
+        "Sett",
+        "Yone"
+      ]
+    },
+    {
+      "id": 189,
+      "name": "Heartthrobs and Heartaches",
+      "slug": "heartthrobs-and-heartaches",
+      "championIds": [
+        "Amumu",
+        "Caitlyn",
+        "Vi"
+      ]
+    },
+    {
+      "id": 201,
+      "name": "Heavenscale",
+      "slug": "heavenscale",
+      "championIds": [
+        "Diana",
+        "Ezreal",
+        "Janna",
+        "Kaisa",
+        "LeeSin",
+        "MasterYi",
+        "Smolder"
+      ]
+    },
+    {
+      "id": 118,
+      "name": "Heavy Metal",
+      "slug": "heavy-metal",
+      "championIds": [
+        "Jayce",
+        "Nunu",
+        "Pantheon",
+        "Rammus",
+        "Viktor"
+      ]
+    },
+    {
+      "id": 40,
+      "name": "Hextech",
+      "slug": "hextech",
+      "championIds": [
+        "Alistar",
+        "Amumu",
+        "Anivia",
+        "Annie",
+        "Galio",
+        "Janna",
+        "JarvanIV",
+        "Kassadin",
+        "KogMaw",
+        "Malzahar",
+        "Nocturne",
+        "Poppy",
+        "Rammus",
+        "Renekton",
+        "Sejuani",
+        "Singed",
+        "Sion",
+        "Swain",
+        "Tristana",
+        "Ziggs"
+      ]
+    },
+    {
+      "id": 39,
+      "name": "High Noon",
+      "slug": "high-noon",
+      "championIds": [
+        "Akshan",
+        "Alistar",
+        "Ashe",
+        "Caitlyn",
+        "Cassiopeia",
+        "Darius",
+        "Evelynn",
+        "Fiddlesticks",
+        "Gragas",
+        "Hecarim",
+        "Irelia",
+        "Jhin",
+        "Katarina",
+        "KogMaw",
+        "Leona",
+        "Locke",
+        "Lucian",
+        "MissFortune",
+        "Mordekaiser",
+        "Rell",
+        "Samira",
+        "Senna",
+        "Sion",
+        "Skarner",
+        "TahmKench",
+        "Talon",
+        "Thresh",
+        "TwistedFate",
+        "Twitch",
+        "Urgot",
+        "Varus",
+        "Viktor",
+        "Yasuo",
+        "Yone",
+        "Yorick"
+      ]
+    },
+    {
+      "id": 102,
+      "name": "High Society",
+      "slug": "high-society",
+      "championIds": [
+        "Chogath",
+        "Evelynn",
+        "Gnar",
+        "Nasus",
+        "Soraka",
+        "TwistedFate",
+        "Vayne",
+        "Vladimir"
+      ]
+    },
+    {
+      "id": 41,
+      "name": "Highstakes",
+      "slug": "highstakes",
+      "championIds": [
+        "Ezreal",
+        "Mordekaiser",
+        "Shaco",
+        "Syndra",
+        "TwistedFate"
+      ]
+    },
+    {
+      "id": 81,
+      "name": "Immortal Journey",
+      "slug": "immortal-journey",
+      "championIds": [
+        "Fiora",
+        "Irelia",
+        "Janna",
+        "Jax",
+        "Kayle",
+        "LeeSin",
+        "MasterYi",
+        "Morgana",
+        "Nami",
+        "Riven",
+        "Shyvana",
+        "Sona",
+        "Soraka",
+        "Talon",
+        "Zaahen",
+        "Zed",
+        "Zeri"
+      ]
+    },
+    {
+      "id": 86,
+      "name": "Infernal",
+      "slug": "infernal",
+      "championIds": [
+        "Ahri",
+        "Akali",
+        "Alistar",
+        "Amumu",
+        "Ashe",
+        "AurelionSol",
+        "Diana",
+        "Galio",
+        "Karma",
+        "Karthus",
+        "Kennen",
+        "Kindred",
+        "Malphite",
+        "Maokai",
+        "MonkeyKing",
+        "Mordekaiser",
+        "Nasus",
+        "Olaf",
+        "Rammus",
+        "Renekton",
+        "Shen",
+        "Varus",
+        "Velkoz",
+        "Warwick",
+        "Xerath",
+        "Zyra"
+      ]
+    },
+    {
+      "id": 192,
+      "name": "Inkshadow",
+      "slug": "inkshadow",
+      "championIds": [
+        "AurelionSol",
+        "Kaisa",
+        "LeeSin",
+        "MasterYi",
+        "Nilah",
+        "Pyke",
+        "Renekton",
+        "Udyr",
+        "Volibear",
+        "Yasuo",
+        "Yone"
+      ]
+    },
+    {
+      "id": 105,
+      "name": "Invaders",
+      "slug": "invaders",
+      "championIds": [
+        "Corki",
+        "Heimerdinger"
+      ]
+    },
+    {
+      "id": 33,
+      "name": "Justicar",
+      "slug": "justicar",
+      "championIds": [
+        "Aatrox",
+        "Syndra"
+      ]
+    },
+    {
+      "id": 91,
+      "name": "K/DA",
+      "slug": "k-da",
+      "championIds": [
+        "Ahri",
+        "Akali",
+        "Evelynn",
+        "Kaisa",
+        "Seraphine"
+      ]
+    },
+    {
+      "id": 79,
+      "name": "Kaiju",
+      "slug": "kaiju",
+      "championIds": [
+        "Urgot"
+      ]
+    },
+    {
+      "id": 198,
+      "name": "La Ilusión",
+      "slug": "la-ilusion",
+      "championIds": [
+        "Draven",
+        "Gnar",
+        "Nidalee",
+        "Qiyana",
+        "Renata",
+        "Ziggs"
+      ]
+    },
+    {
+      "id": 69,
+      "name": "Lancer",
+      "slug": "lancer",
+      "championIds": [
+        "Blitzcrank",
+        "Hecarim",
+        "MonkeyKing"
+      ]
+    },
+    {
+      "id": 167,
+      "name": "Legacy",
+      "slug": "legacy",
+      "championIds": [
+        "Ahri",
+        "Akali",
+        "Alistar",
+        "Anivia",
+        "Annie",
+        "Ashe",
+        "Blitzcrank",
+        "Caitlyn",
+        "Chogath",
+        "Corki",
+        "DrMundo",
+        "Draven",
+        "Evelynn",
+        "Ezreal",
+        "Fizz",
+        "Galio",
+        "Gangplank",
+        "Garen",
+        "Gragas",
+        "Graves",
+        "Irelia",
+        "Janna",
+        "JarvanIV",
+        "Jax",
+        "Jayce",
+        "Karma",
+        "Karthus",
+        "Kassadin",
+        "Katarina",
+        "Kayle",
+        "Kennen",
+        "KogMaw",
+        "Leblanc",
+        "Leona",
+        "Lucian",
+        "Lux",
+        "Malphite",
+        "Malzahar",
+        "Maokai",
+        "MasterYi",
+        "MissFortune",
+        "MonkeyKing",
+        "Nami",
+        "Nautilus",
+        "Nidalee",
+        "Olaf",
+        "Orianna",
+        "Poppy",
+        "Rammus",
+        "Rengar",
+        "Rumble",
+        "Shaco",
+        "Shen",
+        "Shyvana",
+        "Sion",
+        "Sivir",
+        "Talon",
+        "Teemo",
+        "Tryndamere",
+        "TwistedFate",
+        "Varus",
+        "Xerath",
+        "XinZhao",
+        "Zac",
+        "Ziggs"
+      ]
+    },
+    {
+      "id": 34,
+      "name": "Luchador",
+      "slug": "luchador",
+      "championIds": [
+        "Braum",
+        "DrMundo",
+        "Gnar",
+        "Volibear"
+      ]
+    },
+    {
+      "id": 142,
+      "name": "Lunar Beast",
+      "slug": "lunar-beast",
+      "championIds": [
+        "Alistar",
+        "Annie",
+        "Aphelios",
+        "Darius",
+        "Fiora",
+        "JarvanIV",
+        "Viego"
+      ]
+    },
+    {
+      "id": 55,
+      "name": "Lunar Revel",
+      "slug": "lunar-revel",
+      "championIds": [
+        "Ashe",
+        "Caitlyn",
+        "Cassiopeia",
+        "Diana",
+        "Khazix",
+        "LeeSin",
+        "Lux",
+        "Malphite",
+        "MonkeyKing",
+        "Morgana",
+        "Nasus",
+        "Qiyana",
+        "Sona",
+        "Sylas",
+        "TahmKench",
+        "Thresh",
+        "Warwick"
+      ]
+    },
+    {
+      "id": 54,
+      "name": "Lunar Revel: Firecracker",
+      "slug": "lunar-revel-firecracker",
+      "championIds": [
+        "Annie",
+        "Ashe",
+        "Caitlyn",
+        "Corki",
+        "Diana",
+        "Jinx",
+        "KogMaw",
+        "Poppy",
+        "Sejuani",
+        "Seraphine",
+        "Sett",
+        "Teemo",
+        "Tristana",
+        "Vayne",
+        "XinZhao",
+        "Yuumi",
+        "Ziggs"
+      ]
+    },
+    {
+      "id": 53,
+      "name": "Lunar Revel: Warring Kingdoms",
+      "slug": "lunar-revel-warring-kingdoms",
+      "championIds": [
+        "Azir",
+        "Garen",
+        "JarvanIV",
+        "Katarina",
+        "Nidalee",
+        "Riven",
+        "Talon",
+        "Tryndamere",
+        "Vi",
+        "XinZhao"
+      ]
+    },
+    {
+      "id": 106,
+      "name": "Mad Scientists",
+      "slug": "mad-scientists",
+      "championIds": [
+        "Amumu",
+        "Singed",
+        "Viktor",
+        "Ziggs",
+        "Zilean"
+      ]
+    },
+    {
+      "id": 231,
+      "name": "Magma Chamber",
+      "slug": "magma-chamber",
+      "championIds": [
+        "Jax",
+        "Veigar"
+      ]
+    },
+    {
+      "id": 45,
+      "name": "Marauder",
+      "slug": "marauder",
+      "championIds": [
+        "Alistar",
+        "Ashe",
+        "Kalista",
+        "Kled",
+        "Olaf",
+        "Warwick",
+        "XinZhao"
+      ]
+    },
+    {
+      "id": 214,
+      "name": "Masked Justice",
+      "slug": "masked-justice",
+      "championIds": [
+        "Lucian",
+        "Senna",
+        "Yone"
+      ]
+    },
+    {
+      "id": 211,
+      "name": "Masque of the Black Rose",
+      "slug": "masque-of-the-black-rose",
+      "championIds": [
+        "Elise",
+        "Ezreal",
+        "Katarina",
+        "Renata",
+        "Samira",
+        "Vladimir"
+      ]
+    },
+    {
+      "id": 35,
+      "name": "Mecha",
+      "slug": "mecha",
+      "championIds": [
+        "Aatrox",
+        "AurelionSol",
+        "Khazix",
+        "Malphite",
+        "Rengar",
+        "Sion"
+      ]
+    },
+    {
+      "id": 127,
+      "name": "Mecha Kingdoms",
+      "slug": "mecha-kingdoms",
+      "championIds": [
+        "Darius",
+        "Draven",
+        "Garen",
+        "Jax",
+        "Leona",
+        "MonkeyKing",
+        "Sett",
+        "Skarner"
+      ]
+    },
+    {
+      "id": 114,
+      "name": "Medieval",
+      "slug": "medieval",
+      "championIds": [
+        "Amumu",
+        "Ashe",
+        "Kled",
+        "Lux",
+        "Poppy",
+        "Tryndamere",
+        "Twitch",
+        "Veigar"
+      ]
+    },
+    {
+      "id": 212,
+      "name": "Modern Mythos",
+      "slug": "modern-mythos",
+      "championIds": [
+        "Sett"
+      ]
+    },
+    {
+      "id": 162,
+      "name": "Monster Tamers",
+      "slug": "monster-tamers",
+      "championIds": [
+        "KogMaw",
+        "Lulu",
+        "Veigar"
+      ]
+    },
+    {
+      "id": 188,
+      "name": "Mythmaker",
+      "slug": "mythmaker",
+      "championIds": [
+        "Cassiopeia",
+        "Galio",
+        "Garen",
+        "Irelia",
+        "JarvanIV",
+        "Jhin",
+        "Nami",
+        "Sivir",
+        "Zyra"
+      ]
+    },
+    {
+      "id": 193,
+      "name": "Nightbringer and Dawnbringer",
+      "slug": "nightbringer-and-dawnbringer",
+      "championIds": [
+        "Aphelios",
+        "Evelynn",
+        "Hecarim",
+        "Janna",
+        "JarvanIV",
+        "Kalista",
+        "Karma",
+        "Kayn",
+        "LeeSin",
+        "Lillia",
+        "Morgana",
+        "Nasus",
+        "Nidalee",
+        "Renekton",
+        "Riven",
+        "Soraka",
+        "Tryndamere",
+        "Vayne",
+        "Vex",
+        "Vladimir",
+        "Yasuo",
+        "Yone",
+        "Yuumi"
+      ]
+    },
+    {
+      "id": 159,
+      "name": "Ocean Song",
+      "slug": "ocean-song",
+      "championIds": [
+        "Ashe",
+        "Jinx",
+        "Nidalee",
+        "Seraphine",
+        "Soraka",
+        "Yone",
+        "Zeri"
+      ]
+    },
+    {
+      "id": 73,
+      "name": "Odyssey",
+      "slug": "odyssey",
+      "championIds": [
+        "Aatrox",
+        "Jinx",
+        "Karma",
+        "Kayn",
+        "Khazix",
+        "Malphite",
+        "Sivir",
+        "Sona",
+        "TwistedFate",
+        "Yasuo",
+        "Zed",
+        "Ziggs"
+      ]
+    },
+    {
+      "id": 14,
+      "name": "Omega Squad",
+      "slug": "omega-squad",
+      "championIds": [
+        "Fizz",
+        "Teemo",
+        "Tristana",
+        "Twitch",
+        "Veigar"
+      ]
+    },
+    {
+      "id": 80,
+      "name": "Omen of the Dark",
+      "slug": "omen-of-the-dark",
+      "championIds": [
+        "DrMundo",
+        "Fiddlesticks",
+        "Kayle",
+        "Lissandra",
+        "Nocturne",
+        "Singed",
+        "Warwick",
+        "Yorick"
+      ]
+    },
+    {
+      "id": 60,
+      "name": "Order of the Lotus",
+      "slug": "order-of-the-lotus",
+      "championIds": [
+        "Irelia",
+        "Karma"
+      ]
+    },
+    {
+      "id": 180,
+      "name": "Otherroads",
+      "slug": "otherroads",
+      "championIds": [
+        "Kayle",
+        "LeeSin",
+        "Poppy",
+        "Renekton",
+        "Riven",
+        "Soraka",
+        "Swain",
+        "Tryndamere",
+        "Volibear",
+        "Yasuo"
+      ]
+    },
+    {
+      "id": 229,
+      "name": "Pandemonium",
+      "slug": "pandemonium",
+      "championIds": [
+        "Annie",
+        "Kindred",
+        "Shaco",
+        "Vayne"
+      ]
+    },
+    {
+      "id": 96,
+      "name": "Papercraft",
+      "slug": "papercraft",
+      "championIds": [
+        "Anivia",
+        "Nunu"
+      ]
+    },
+    {
+      "id": 84,
+      "name": "PAX",
+      "slug": "pax",
+      "championIds": [
+        "Jax",
+        "Sivir",
+        "TwistedFate"
+      ]
+    },
+    {
+      "id": 16,
+      "name": "Pentakill",
+      "slug": "pentakill",
+      "championIds": [
+        "Karthus",
+        "Kayle",
+        "Mordekaiser",
+        "Olaf",
+        "Sona",
+        "Yorick"
+      ]
+    },
+    {
+      "id": 151,
+      "name": "Pentakill III: The Lost Chapter",
+      "slug": "pentakill-iii-the-lost-chapter",
+      "championIds": [
+        "Karthus",
+        "Kayle",
+        "Mordekaiser",
+        "Olaf",
+        "Sona",
+        "Viego",
+        "Yorick"
+      ]
+    },
+    {
+      "id": 225,
+      "name": "Petals of Spring",
+      "slug": "petals-of-spring",
+      "championIds": [
+        "Camille",
+        "Jayce",
+        "Katarina",
+        "Lillia",
+        "Yasuo"
+      ]
+    },
+    {
+      "id": 67,
+      "name": "Pharaoh",
+      "slug": "pharaoh",
+      "championIds": [
+        "Amumu",
+        "Nasus",
+        "Nidalee"
+      ]
+    },
+    {
+      "id": 150,
+      "name": "Phoenixmancers",
+      "slug": "phoenixmancers",
+      "championIds": [
+        "Anivia",
+        "Seraphine",
+        "Xayah"
+      ]
+    },
+    {
+      "id": 42,
+      "name": "Piltover Customs",
+      "slug": "piltover-customs",
+      "championIds": [
+        "Blitzcrank",
+        "Corki",
+        "Heimerdinger"
+      ]
+    },
+    {
+      "id": 15,
+      "name": "Pool Party",
+      "slug": "pool-party",
+      "championIds": [
+        "Braum",
+        "Caitlyn",
+        "DrMundo",
+        "Draven",
+        "Fiora",
+        "Gangplank",
+        "Graves",
+        "Heimerdinger",
+        "JarvanIV",
+        "LeeSin",
+        "Leona",
+        "Lulu",
+        "Malphite",
+        "MissFortune",
+        "Orianna",
+        "RekSai",
+        "Renekton",
+        "Sett",
+        "Singed",
+        "Syndra",
+        "Taliyah",
+        "Taric",
+        "Twitch",
+        "Zac",
+        "Ziggs",
+        "Zoe"
+      ]
+    },
+    {
+      "id": 174,
+      "name": "Popstar",
+      "slug": "popstar",
+      "championIds": [
+        "Ahri"
+      ]
+    },
+    {
+      "id": 154,
+      "name": "Porcelain",
+      "slug": "porcelain",
+      "championIds": [
+        "Amumu",
+        "AurelionSol",
+        "Darius",
+        "Ezreal",
+        "Graves",
+        "Irelia",
+        "Kindred",
+        "Lissandra",
+        "Lux",
+        "MissFortune",
+        "Morgana"
+      ]
+    },
+    {
+      "id": 90,
+      "name": "Praetorian",
+      "slug": "praetorian",
+      "championIds": [
+        "Fiddlesticks",
+        "Graves"
+      ]
+    },
+    {
+      "id": 32,
+      "name": "Prehistoric Hunters",
+      "slug": "prehistoric-hunters",
+      "championIds": [
+        "Anivia",
+        "Chogath",
+        "Draven",
+        "Renekton",
+        "Ryze",
+        "Sejuani",
+        "Shyvana",
+        "Sivir",
+        "Tryndamere",
+        "Udyr"
+      ]
+    },
+    {
+      "id": 200,
+      "name": "Primal Ambush",
+      "slug": "primal-ambush",
+      "championIds": [
+        "Riven",
+        "Sivir",
+        "Talon",
+        "Vi"
+      ]
+    },
+    {
+      "id": 206,
+      "name": "Primordian",
+      "slug": "primordian",
+      "championIds": [
+        "Aatrox",
+        "Belveth",
+        "RekSai"
+      ]
+    },
+    {
+      "id": 17,
+      "name": "Program",
+      "slug": "program",
+      "championIds": [
+        "Blitzcrank",
+        "Camille",
+        "Leblanc",
+        "Lissandra",
+        "Nami",
+        "Soraka"
+      ]
+    },
+    {
+      "id": 18,
+      "name": "PROJECT",
+      "slug": "project",
+      "championIds": [
+        "Akali",
+        "Ashe",
+        "Ekko",
+        "Fiora",
+        "Gangplank",
+        "Irelia",
+        "Jax",
+        "Jhin",
+        "Jinx",
+        "Katarina",
+        "Leona",
+        "Lucian",
+        "MasterYi",
+        "Mordekaiser",
+        "Naafiri",
+        "Pyke",
+        "Quinn",
+        "Renekton",
+        "Sejuani",
+        "Senna",
+        "Sivir",
+        "Sylas",
+        "Varus",
+        "Vayne",
+        "Vi",
+        "Warwick",
+        "Yasuo",
+        "Zed"
+      ]
+    },
+    {
+      "id": 133,
+      "name": "PsyOps",
+      "slug": "psyops",
+      "championIds": [
+        "Ezreal",
+        "MasterYi",
+        "Shen",
+        "Sona",
+        "Vi",
+        "Vladimir"
+      ]
+    },
+    {
+      "id": 36,
+      "name": "Pulsefire",
+      "slug": "pulsefire",
+      "championIds": [
+        "Caitlyn",
+        "Ekko",
+        "Ezreal",
+        "Fiora",
+        "Lucian",
+        "Pantheon",
+        "Riven",
+        "Shen",
+        "Thresh",
+        "TwistedFate"
+      ]
+    },
+    {
+      "id": 205,
+      "name": "Rain Shepherd",
+      "slug": "rain-shepherd",
+      "championIds": [
+        "Fizz",
+        "Gwen",
+        "Ivern",
+        "Milio",
+        "Tristana"
+      ]
+    },
+    {
+      "id": 227,
+      "name": "Revenant Reign",
+      "slug": "revenant-reign",
+      "championIds": [
+        "Viego"
+      ]
+    },
+    {
+      "id": 115,
+      "name": "Rift Hospital",
+      "slug": "rift-hospital",
+      "championIds": [
+        "Akali",
+        "Kennen",
+        "Shen"
+      ]
+    },
+    {
+      "id": 38,
+      "name": "Rift Quest",
+      "slug": "rift-quest",
+      "championIds": [
+        "Bard",
+        "Braum",
+        "Darius",
+        "DrMundo",
+        "Garen",
+        "Gragas",
+        "Jayce",
+        "Karthus",
+        "Mordekaiser",
+        "Nunu",
+        "Ryze",
+        "Sejuani",
+        "Shyvana",
+        "Sion",
+        "Soraka",
+        "Talon",
+        "Taric",
+        "Twitch",
+        "Varus",
+        "Veigar"
+      ]
+    },
+    {
+      "id": 37,
+      "name": "Riot",
+      "slug": "riot",
+      "championIds": [
+        "Blitzcrank",
+        "Graves",
+        "Kayle",
+        "Nasus",
+        "Singed",
+        "Tristana"
+      ]
+    },
+    {
+      "id": 204,
+      "name": "Risen Legends",
+      "slug": "risen-legends",
+      "championIds": [
+        "Ahri",
+        "Kaisa",
+        "Leblanc",
+        "Orianna",
+        "Tristana",
+        "Vayne"
+      ]
+    },
+    {
+      "id": 70,
+      "name": "Road Warrior",
+      "slug": "road-warrior",
+      "championIds": [
+        "Brand",
+        "Heimerdinger",
+        "MissFortune",
+        "Pantheon",
+        "Rumble",
+        "Trundle",
+        "Veigar",
+        "Warwick"
+      ]
+    },
+    {
+      "id": 164,
+      "name": "Ruination",
+      "slug": "ruination",
+      "championIds": [
+        "Viego"
+      ]
+    },
+    {
+      "id": 138,
+      "name": "Ruined",
+      "slug": "ruined",
+      "championIds": [
+        "Draven",
+        "Gangplank",
+        "Karma",
+        "MissFortune",
+        "Pantheon",
+        "Shyvana",
+        "Thresh",
+        "Yasuo"
+      ]
+    },
+    {
+      "id": 147,
+      "name": "Sentinels of Light",
+      "slug": "sentinels-of-light",
+      "championIds": [
+        "Diana",
+        "Graves",
+        "Irelia",
+        "Olaf",
+        "Pyke",
+        "Rengar",
+        "Riven",
+        "Vayne"
+      ]
+    },
+    {
+      "id": 139,
+      "name": "Shan Hai Scrolls",
+      "slug": "shan-hai-scrolls",
+      "championIds": [
+        "Bard",
+        "Chogath",
+        "Jhin",
+        "KogMaw",
+        "Lillia",
+        "Nautilus",
+        "Neeko",
+        "TahmKench"
+      ]
+    },
+    {
+      "id": 155,
+      "name": "Shockblade",
+      "slug": "shockblade",
+      "championIds": [
+        "Kassadin",
+        "Qiyana",
+        "Shen",
+        "Zed"
+      ]
+    },
+    {
+      "id": 111,
+      "name": "Silver Age",
+      "slug": "silver-age",
+      "championIds": [
+        "Brand",
+        "Darius",
+        "DrMundo",
+        "Irelia",
+        "Kennen",
+        "Nocturne",
+        "Quinn",
+        "Singed",
+        "Teemo",
+        "Tristana",
+        "Tryndamere",
+        "Veigar",
+        "Warwick"
+      ]
+    },
+    {
+      "id": 230,
+      "name": "Sinful Shores",
+      "slug": "sinful-shores",
+      "championIds": [
+        "Brand",
+        "Hwei",
+        "Leblanc"
+      ]
+    },
+    {
+      "id": 46,
+      "name": "Snow Day",
+      "slug": "snow-day",
+      "championIds": [
+        "Bard",
+        "Gnar",
+        "Graves",
+        "Malzahar",
+        "Singed",
+        "Syndra",
+        "Ziggs"
+      ]
+    },
+    {
+      "id": 160,
+      "name": "Snow Moon",
+      "slug": "snow-moon",
+      "championIds": [
+        "Ahri",
+        "Caitlyn",
+        "Illaoi",
+        "Kayn",
+        "Morgana",
+        "Varus"
+      ]
+    },
+    {
+      "id": 48,
+      "name": "Snowdown Showdown",
+      "slug": "snowdown-showdown",
+      "championIds": [
+        "Amumu",
+        "Braum",
+        "Draven",
+        "Gragas",
+        "Heimerdinger",
+        "Jinx",
+        "Katarina",
+        "KogMaw",
+        "Leblanc",
+        "Maokai",
+        "MissFortune",
+        "Nidalee",
+        "Nunu",
+        "Shaco",
+        "Smolder",
+        "Sona",
+        "Teemo",
+        "Tristana",
+        "Veigar",
+        "Zilean"
+      ]
+    },
+    {
+      "id": 31,
+      "name": "Soccer Cup",
+      "slug": "soccer-cup",
+      "championIds": [
+        "Akali",
+        "Alistar",
+        "Blitzcrank",
+        "Ezreal",
+        "Gragas",
+        "Katarina",
+        "LeeSin",
+        "Lucian",
+        "Maokai",
+        "Rammus",
+        "TwistedFate"
+      ]
+    },
+    {
+      "id": 196,
+      "name": "Soul Fighter",
+      "slug": "soul-fighter",
+      "championIds": [
+        "Evelynn",
+        "Gwen",
+        "Jhin",
+        "Lux",
+        "Naafiri",
+        "Pyke",
+        "Samira",
+        "Sett",
+        "Shaco",
+        "Viego"
+      ]
+    },
+    {
+      "id": 183,
+      "name": "Soulstealer",
+      "slug": "soulstealer",
+      "championIds": [
+        "Vayne",
+        "Vladimir"
+      ]
+    },
+    {
+      "id": 144,
+      "name": "Space Groove",
+      "slug": "space-groove",
+      "championIds": [
+        "Blitzcrank",
+        "Gragas",
+        "Gwen",
+        "Lissandra",
+        "Lulu",
+        "Lux",
+        "Nami",
+        "Nasus",
+        "Nunu",
+        "Ornn",
+        "Rumble",
+        "Samira",
+        "Taric",
+        "Teemo",
+        "TwistedFate",
+        "Zac"
+      ]
+    },
+    {
+      "id": 171,
+      "name": "Spirit Blossom",
+      "slug": "spirit-blossom",
+      "championIds": [
+        "Ahri",
+        "Akali",
+        "Aphelios",
+        "Ashe",
+        "Bard",
+        "Cassiopeia",
+        "Darius",
+        "Evelynn",
+        "Hwei",
+        "Irelia",
+        "Ivern",
+        "Karma",
+        "Kayle",
+        "Kindred",
+        "Lillia",
+        "Lux",
+        "MasterYi",
+        "Morgana",
+        "Nidalee",
+        "Riven",
+        "Sett",
+        "Soraka",
+        "Syndra",
+        "Teemo",
+        "Thresh",
+        "Tristana",
+        "Varus",
+        "Vayne",
+        "Yasuo",
+        "Yone",
+        "Yorick",
+        "Zed",
+        "Zyra"
+      ]
+    },
+    {
+      "id": 218,
+      "name": "Spirit Blossom Springs",
+      "slug": "spirit-blossom-springs",
+      "championIds": [
+        "Ahri",
+        "Aphelios",
+        "Sett",
+        "Sona",
+        "Teemo",
+        "Volibear",
+        "Yunara"
+      ]
+    },
+    {
+      "id": 163,
+      "name": "Spirit Guard",
+      "slug": "spirit-guard",
+      "championIds": [
+        "Udyr"
+      ]
+    },
+    {
+      "id": 19,
+      "name": "Star Guardian Season 1",
+      "slug": "star-guardian-season-1",
+      "championIds": [
+        "Janna",
+        "Jinx",
+        "Lulu",
+        "Lux",
+        "Poppy"
+      ]
+    },
+    {
+      "id": 20,
+      "name": "Star Guardian Season 2",
+      "slug": "star-guardian-season-2",
+      "championIds": [
+        "Ahri",
+        "Ezreal",
+        "MissFortune",
+        "Soraka",
+        "Syndra"
+      ]
+    },
+    {
+      "id": 119,
+      "name": "Star Guardian Season 3",
+      "slug": "star-guardian-season-3",
+      "championIds": [
+        "Neeko",
+        "Rakan",
+        "Xayah",
+        "Zoe"
+      ]
+    },
+    {
+      "id": 161,
+      "name": "Star Guardian Season 4",
+      "slug": "star-guardian-season-4",
+      "championIds": [
+        "Akali",
+        "Ekko",
+        "Fiddlesticks",
+        "Kaisa",
+        "Morgana",
+        "Nilah",
+        "Orianna",
+        "Quinn",
+        "Rakan",
+        "Rell",
+        "Senna",
+        "Seraphine",
+        "Sona",
+        "Syndra",
+        "Taliyah",
+        "Xayah"
+      ]
+    },
+    {
+      "id": 217,
+      "name": "Stargazer",
+      "slug": "stargazer",
+      "championIds": [
+        "Vex"
+      ]
+    },
+    {
+      "id": 85,
+      "name": "Steel Legion",
+      "slug": "steel-legion",
+      "championIds": [
+        "Garen",
+        "Lux"
+      ]
+    },
+    {
+      "id": 65,
+      "name": "Steel Valkyries",
+      "slug": "steel-valkyries",
+      "championIds": [
+        "Camille",
+        "Janna",
+        "Kaisa",
+        "Kayle",
+        "Lucian",
+        "MissFortune",
+        "Morgana",
+        "Nasus",
+        "Renata"
+      ]
+    },
+    {
+      "id": 71,
+      "name": "Storybook",
+      "slug": "storybook",
+      "championIds": [
+        "Annie",
+        "KogMaw",
+        "Shaco",
+        "Vladimir",
+        "Warwick"
+      ]
+    },
+    {
+      "id": 197,
+      "name": "Street Demons",
+      "slug": "street-demons",
+      "championIds": [
+        "Brand",
+        "Briar",
+        "DrMundo",
+        "Neeko",
+        "Rengar",
+        "Zyra"
+      ]
+    },
+    {
+      "id": 57,
+      "name": "Sugar Rush",
+      "slug": "sugar-rush",
+      "championIds": [
+        "Braum",
+        "Evelynn",
+        "Fiddlesticks",
+        "Ivern",
+        "Lulu",
+        "Poppy",
+        "Ziggs",
+        "Zilean"
+      ]
+    },
+    {
+      "id": 223,
+      "name": "Sunken Shadows",
+      "slug": "sunken-shadows",
+      "championIds": [
+        "Lucian",
+        "Nami"
+      ]
+    },
+    {
+      "id": 21,
+      "name": "Super Galaxy",
+      "slug": "super-galaxy",
+      "championIds": [
+        "Annie",
+        "Elise",
+        "Fizz",
+        "Gnar",
+        "Kindred",
+        "Nidalee",
+        "Rumble",
+        "Shyvana"
+      ]
+    },
+    {
+      "id": 210,
+      "name": "Superfans",
+      "slug": "superfans",
+      "championIds": [
+        "Gragas",
+        "Neeko",
+        "TahmKench",
+        "Trundle"
+      ]
+    },
+    {
+      "id": 169,
+      "name": "Surprise Party",
+      "slug": "surprise-party",
+      "championIds": [
+        "Amumu",
+        "Annie",
+        "Fiddlesticks",
+        "Vex"
+      ]
+    },
+    {
+      "id": 222,
+      "name": "The Eternal Aspects",
+      "slug": "the-eternal-aspects",
+      "championIds": [
+        "Diana",
+        "Leona",
+        "Zoe"
+      ]
+    },
+    {
+      "id": 224,
+      "name": "The Laws of Stone",
+      "slug": "the-laws-of-stone",
+      "championIds": [
+        "Chogath",
+        "Maokai",
+        "Nautilus",
+        "Taliyah",
+        "Xerath"
+      ]
+    },
+    {
+      "id": 176,
+      "name": "Three Honors",
+      "slug": "three-honors",
+      "championIds": [
+        "Akshan",
+        "Malzahar",
+        "Shen"
+      ]
+    },
+    {
+      "id": 52,
+      "name": "Thunder Lord",
+      "slug": "thunder-lord",
+      "championIds": [
+        "Ornn",
+        "Volibear"
+      ]
+    },
+    {
+      "id": 61,
+      "name": "Toy Box",
+      "slug": "toy-box",
+      "championIds": [
+        "Alistar",
+        "Blitzcrank",
+        "Chogath",
+        "Corki",
+        "Gangplank",
+        "Gnar",
+        "KogMaw",
+        "Nunu",
+        "Orianna",
+        "Ornn",
+        "Poppy",
+        "Renekton"
+      ]
+    },
+    {
+      "id": 82,
+      "name": "Traditional",
+      "slug": "traditional",
+      "championIds": [
+        "Karma",
+        "LeeSin",
+        "Sejuani",
+        "Trundle",
+        "Viktor"
+      ]
+    },
+    {
+      "id": 88,
+      "name": "Trick-or-Treat",
+      "slug": "trick-or-treat",
+      "championIds": [
+        "Amumu",
+        "Annie",
+        "Blitzcrank",
+        "DrMundo",
+        "Ekko",
+        "Fiddlesticks",
+        "Gangplank",
+        "Hecarim",
+        "Karthus",
+        "Kassadin",
+        "Katarina",
+        "Kled",
+        "Leblanc",
+        "Lulu",
+        "Maokai",
+        "Nocturne",
+        "Tryndamere",
+        "TwistedFate",
+        "Urgot",
+        "Vayne",
+        "Vladimir",
+        "Zyra"
+      ]
+    },
+    {
+      "id": 184,
+      "name": "Triumphant",
+      "slug": "triumphant",
+      "championIds": [
+        "Ryze"
+      ]
+    },
+    {
+      "id": 120,
+      "name": "True Damage",
+      "slug": "true-damage",
+      "championIds": [
+        "Akali",
+        "Ekko",
+        "Qiyana",
+        "Senna",
+        "Yasuo"
+      ]
+    },
+    {
+      "id": 168,
+      "name": "Urf the Manatee",
+      "slug": "urf-the-manatee",
+      "championIds": [
+        "Corki",
+        "Nami",
+        "TahmKench",
+        "Warwick"
+      ]
+    },
+    {
+      "id": 27,
+      "name": "Vandal",
+      "slug": "vandal",
+      "championIds": [
+        "Brand",
+        "Gragas",
+        "Graves",
+        "Jax",
+        "Twitch",
+        "Vladimir"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Victorious",
+      "slug": "victorious",
+      "championIds": [
+        "Aatrox",
+        "Anivia",
+        "Blitzcrank",
+        "Braum",
+        "Draven",
+        "Elise",
+        "Fiora",
+        "Graves",
+        "Janna",
+        "JarvanIV",
+        "KogMaw",
+        "Lucian",
+        "Maokai",
+        "MasterYi",
+        "Morgana",
+        "Orianna",
+        "Rengar",
+        "Sejuani",
+        "Sivir",
+        "Sona",
+        "Tryndamere",
+        "TwistedFate"
+      ]
+    },
+    {
+      "id": 219,
+      "name": "Visions of the Fallen",
+      "slug": "visions-of-the-fallen",
+      "championIds": [
+        "Garen",
+        "JarvanIV",
+        "Tryndamere"
+      ]
+    },
+    {
+      "id": 50,
+      "name": "Warden",
+      "slug": "warden",
+      "championIds": [
+        "Gragas",
+        "Jax",
+        "Karma",
+        "Nautilus",
+        "Quinn",
+        "Sivir"
+      ]
+    },
+    {
+      "id": 228,
+      "name": "Warhounds",
+      "slug": "warhounds",
+      "championIds": [
+        "Naafiri",
+        "Senna",
+        "Warwick"
+      ]
+    },
+    {
+      "id": 28,
+      "name": "Winter Sports",
+      "slug": "winter-sports",
+      "championIds": [
+        "Amumu",
+        "Anivia",
+        "Corki",
+        "Fiddlesticks",
+        "Jax",
+        "Kassadin",
+        "Twitch",
+        "Veigar"
+      ]
+    },
+    {
+      "id": 47,
+      "name": "Winter Wonder",
+      "slug": "winter-wonder",
+      "championIds": [
+        "Annie",
+        "DrMundo",
+        "Irelia",
+        "Karma",
+        "Lulu",
+        "MasterYi",
+        "Milio",
+        "Neeko",
+        "Orianna",
+        "Poppy",
+        "Sejuani",
+        "Sivir",
+        "Soraka",
+        "Twitch",
+        "Zeri"
+      ]
+    },
+    {
+      "id": 187,
+      "name": "Winterblessed",
+      "slug": "winterblessed",
+      "championIds": [
+        "Annie",
+        "Camille",
+        "Diana",
+        "Hecarim",
+        "Hwei",
+        "Lucian",
+        "Mel",
+        "Senna",
+        "Shaco",
+        "Swain",
+        "Sylas",
+        "Thresh",
+        "Warwick",
+        "Zilean",
+        "Zoe"
+      ]
+    },
+    {
+      "id": 141,
+      "name": "Withered Rose",
+      "slug": "withered-rose",
+      "championIds": [
+        "Elise",
+        "Syndra",
+        "Talon",
+        "Zeri"
+      ]
+    },
+    {
+      "id": 68,
+      "name": "Woad",
+      "slug": "woad",
+      "championIds": [
+        "Ashe",
+        "Darius",
+        "Kayle",
+        "Morgana",
+        "Quinn"
+      ]
+    },
+    {
+      "id": 99,
+      "name": "Wonders of the World",
+      "slug": "wonders-of-the-world",
+      "championIds": [
+        "Ahri",
+        "Anivia",
+        "Gangplank",
+        "Gragas",
+        "Karthus",
+        "LeeSin",
+        "Malphite",
+        "Malzahar",
+        "Pantheon",
+        "Renekton",
+        "Ryze",
+        "Sejuani",
+        "Shaco",
+        "Teemo",
+        "Tryndamere",
+        "XinZhao"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "World Champions: 2011",
+      "slug": "world-champions-2011",
+      "championIds": [
+        "Corki",
+        "Gragas",
+        "Janna",
+        "JarvanIV",
+        "Karthus"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "World Champions: 2012",
+      "slug": "world-champions-2012",
+      "championIds": [
+        "DrMundo",
+        "Ezreal",
+        "Nunu",
+        "Orianna",
+        "Shen"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "World Champions: 2013",
+      "slug": "world-champions-2013",
+      "championIds": [
+        "Jax",
+        "LeeSin",
+        "Vayne",
+        "Zed",
+        "Zyra"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "World Champions: 2014",
+      "slug": "world-champions-2014",
+      "championIds": [
+        "Rengar",
+        "Singed",
+        "Talon",
+        "Thresh",
+        "Twitch"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "World Champions: 2015",
+      "slug": "world-champions-2015",
+      "championIds": [
+        "Alistar",
+        "Azir",
+        "Elise",
+        "Kalista",
+        "Renekton",
+        "Ryze"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "World Champions: 2016",
+      "slug": "world-champions-2016",
+      "championIds": [
+        "Ekko",
+        "Jhin",
+        "Nami",
+        "Olaf",
+        "Syndra",
+        "Zac"
+      ]
+    },
+    {
+      "id": 75,
+      "name": "World Champions: 2017",
+      "slug": "world-champions-2017",
+      "championIds": [
+        "Ezreal",
+        "Gnar",
+        "JarvanIV",
+        "Rakan",
+        "Taliyah",
+        "Xayah"
+      ]
+    },
+    {
+      "id": 107,
+      "name": "World Champions: 2018",
+      "slug": "world-champions-2018",
+      "championIds": [
+        "Camille",
+        "Fiora",
+        "Irelia",
+        "Kaisa",
+        "Leblanc",
+        "Rakan"
+      ]
+    },
+    {
+      "id": 130,
+      "name": "World Champions: 2019",
+      "slug": "world-champions-2019",
+      "championIds": [
+        "Gangplank",
+        "LeeSin",
+        "Malphite",
+        "Thresh",
+        "Vayne"
+      ]
+    },
+    {
+      "id": 145,
+      "name": "World Champions: 2020",
+      "slug": "world-champions-2020",
+      "championIds": [
+        "Jhin",
+        "Kennen",
+        "Leona",
+        "Nidalee",
+        "TwistedFate"
+      ]
+    },
+    {
+      "id": 158,
+      "name": "World Champions: 2021",
+      "slug": "world-champions-2021",
+      "championIds": [
+        "Aphelios",
+        "Graves",
+        "Viego",
+        "Yuumi",
+        "Zoe"
+      ]
+    },
+    {
+      "id": 194,
+      "name": "World Champions: 2022",
+      "slug": "world-champions-2022",
+      "championIds": [
+        "Aatrox",
+        "Akali",
+        "Ashe",
+        "Caitlyn",
+        "Kindred",
+        "Maokai"
+      ]
+    },
+    {
+      "id": 207,
+      "name": "World Champions: 2023",
+      "slug": "world-champions-2023",
+      "championIds": [
+        "Bard",
+        "Jayce",
+        "Jinx",
+        "LeeSin",
+        "Orianna"
+      ]
+    },
+    {
+      "id": 220,
+      "name": "World Champions: 2024",
+      "slug": "world-champions-2024",
+      "championIds": [
+        "Gnar",
+        "Pyke",
+        "Sylas",
+        "Varus",
+        "Vi",
+        "Yone"
+      ]
+    },
+    {
+      "id": 232,
+      "name": "World Champions: 2025",
+      "slug": "world-champions-2025",
+      "championIds": [
+        "Ambessa",
+        "Galio",
+        "MissFortune",
+        "Seraphine",
+        "XinZhao",
+        "Yunara"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "World Championship",
+      "slug": "world-championship",
+      "championIds": [
+        "Ashe",
+        "Azir",
+        "JarvanIV",
+        "Kalista",
+        "Khazix",
+        "Leblanc",
+        "Renekton",
+        "Riven",
+        "Ryze",
+        "Shyvana",
+        "Thresh",
+        "Viego",
+        "Zed"
+      ]
+    },
+    {
+      "id": 29,
+      "name": "Worldbreaker",
+      "slug": "worldbreaker",
+      "championIds": [
+        "Brand",
+        "Hecarim",
+        "Karma",
+        "Malzahar",
+        "Maokai",
+        "Nasus",
+        "Nautilus",
+        "Sion",
+        "Trundle"
+      ]
+    },
+    {
+      "id": 165,
+      "name": "Zenith Games",
+      "slug": "zenith-games",
+      "championIds": [
+        "Blitzcrank",
+        "Jayce",
+        "LeeSin"
+      ]
+    },
+    {
+      "id": 89,
+      "name": "Zombies VS Slayers",
+      "slug": "zombies-vs-slayers",
+      "championIds": [
+        "Brand",
+        "Jinx",
+        "Nunu",
+        "Pantheon",
+        "Ryze"
+      ]
+    }
+  ],
+  "prestigeChampionIds": [
+    "Aatrox",
+    "Ahri",
+    "Akali",
+    "Aphelios",
+    "Brand",
+    "Caitlyn",
+    "Camille",
+    "Cassiopeia",
+    "Darius",
+    "Diana",
+    "Ekko",
+    "Evelynn",
+    "Ezreal",
+    "Fiora",
+    "Fizz",
+    "Garen",
+    "Irelia",
+    "Janna",
+    "JarvanIV",
+    "Jax",
+    "Jayce",
+    "Jinx",
+    "KSante",
+    "Kaisa",
+    "Katarina",
+    "Kayle",
+    "Kayn",
+    "Kindred",
+    "KogMaw",
+    "Leblanc",
+    "LeeSin",
+    "Leona",
+    "Lissandra",
+    "Lucian",
+    "Lulu",
+    "Lux",
+    "Malphite",
+    "MasterYi",
+    "Mel",
+    "MissFortune",
+    "Mordekaiser",
+    "Morgana",
+    "Nami",
+    "Neeko",
+    "Pantheon",
+    "Pyke",
+    "Qiyana",
+    "Rakan",
+    "Renata",
+    "Riven",
+    "Senna",
+    "Seraphine",
+    "Sett",
+    "Shaco",
+    "Sivir",
+    "Sona",
+    "Soraka",
+    "Swain",
+    "Sylas",
+    "Syndra",
+    "Talon",
+    "Teemo",
+    "Thresh",
+    "Vayne",
+    "Veigar",
+    "Volibear",
+    "Warwick",
+    "Xayah",
+    "Yasuo",
+    "Yone",
+    "Yuumi",
+    "Zed",
+    "Zeri",
+    "Zoe",
+    "Zyra"
+  ]
+}

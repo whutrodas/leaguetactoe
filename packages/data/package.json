@@ -1,0 +1,31 @@
+{
+  "name": "@leaguetactoe/data",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --passWithNoTests",
+    "fetch:ddragon": "npm run build -w @leaguetactoe/shared -w @leaguetactoe/data && node dist/cli/fetch-ddragon.js",
+    "refresh:data": "npm run fetch:ddragon && npm run fetch:skins && npm run fetch:pro-play",
+    "fetch:pro-play": "npm run build -w @leaguetactoe/shared -w @leaguetactoe/data && node dist/cli/fetch-pro-play.js",
+    "fetch:skins": "npm run build -w @leaguetactoe/shared -w @leaguetactoe/data && node dist/cli/fetch-skins.js"
+  },
+  "dependencies": {
+    "@leaguetactoe/shared": "*",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0"
+  }
+}

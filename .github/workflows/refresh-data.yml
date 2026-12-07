@@ -1,0 +1,119 @@
+name: Refresh data
+
+# Rebuilds the datasets in packages/data/data from Data Dragon, CommunityDragon
+# and Leaguepedia, and opens a pull request only when something changed.
+#
+# Interim: once the datasets live in the database (#80), this job writes to the
+# database instead and no longer opens pull requests.
+#
+# Needs "Allow GitHub Actions to create and approve pull requests" turned on in
+# Settings > Actions > General.
+#
+# Pull requests opened with the built-in token don't start the Check workflow
+# (GitHub does this on purpose, to stop workflows triggering each other). So
+# after pushing the branch this job starts Check on it with workflow_dispatch,
+# which is allowed, and its result shows on the pull request as usual.
+#
+# Each run rebuilds the branch from the default branch and force-pushes it, so
+# the branch only holds generated data. Fixes, such as a missing champion in
+# curated-tags.yaml, go to the default branch; then run this job again.
+
+on:
+  schedule:
+    # Wednesdays 06:00 UTC = 6 AM in Portugal in winter (WET, UTC+0). Cron has no
+    # daylight saving, so in summer (WEST, UTC+1) this is 7 AM.
+    - cron: "0 6 * * 3"
+  workflow_dispatch:
+
+concurrency:
+  group: refresh-data
+  cancel-in-progress: false
+
+permissions:
+  actions: write
+  contents: write
+  pull-requests: write
+
+env:
+  BRANCH: chore/refresh-data
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    # Leaguepedia rate-limits hard, so a cold fetch takes about five minutes.
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Fetch datasets
+        run: npm run refresh:data -w @leaguetactoe/data
+
+      - name: Detect changes
+        id: changes
+        run: |
+          if [ -z "$(git status --porcelain -- packages/data/data)" ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "Datasets are up to date."
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Close a stale pull request
+        if: steps.changes.outputs.changed == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # The default branch already has this data, so an open refresh pull
+          # request is out of date.
+          if gh pr view "$BRANCH" --json state --jq '.state' 2>/dev/null | grep -q '^OPEN$'; then
+            gh pr close "$BRANCH" --delete-branch \
+              --comment "Closed by the data refresh: the default branch already has this data."
+          fi
+
+      - name: Open or update the pull request
+        if: steps.changes.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          patch=$(node -p "require('./packages/data/data/ddragon-champions.json').version")
+          title="chore: refresh datasets (patch ${patch})"
+
+          {
+            echo "Automated refresh of \`packages/data/data\` from Data Dragon, CommunityDragon and Leaguepedia."
+            echo
+            echo "The Check workflow was started on this branch; its result is in the checks below."
+            echo "New data can break it, for example a new champion with no entry in \`curated-tags.yaml\`. Fix it on master, then run Refresh data again from the Actions tab to rebuild this pull request on top of the fix. Don't push to this branch: every run replaces it."
+            echo
+            echo "Run: ${RUN_URL}"
+            echo
+            echo '```'
+            git diff --stat -- packages/data/data
+            git ls-files --others --exclude-standard -- packages/data/data
+            echo '```'
+          } > "$RUNNER_TEMP/body.md"
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$BRANCH"
+          git add packages/data/data
+          git commit -m "$title"
+          git push --force origin "$BRANCH"
+
+          if gh pr view "$BRANCH" --json state --jq '.state' 2>/dev/null | grep -q '^OPEN$'; then
+            gh pr edit "$BRANCH" --title "$title" --body-file "$RUNNER_TEMP/body.md"
+          else
+            gh pr create --base "${GITHUB_REF_NAME}" --head "$BRANCH" \
+              --title "$title" --body-file "$RUNNER_TEMP/body.md" \
+              --label "type:chore" --label "area:data"
+          fi
+
+          # Starts the Check workflow on the pushed commit (see the top of this file).
+          gh workflow run check.yml --ref "$BRANCH"
