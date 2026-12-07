@@ -3,7 +3,10 @@
     "name": "League Tac Toe",
     "tagline": "Name a champion for every square. Beat your friend to three in a row."
   },
-  "nav": { "home": "Home", "language": "Language" },
+  "nav": {
+    "home": "Home",
+    "language": "Language"
+  },
   "home": {
     "nickname": "Nickname",
     "nicknamePlaceholder": "Summoner name",
@@ -22,10 +25,35 @@
   },
   "lobby": {
     "title": "Lobby {{code}}",
-    "soon": "The lobby screen is coming soon.",
+    "back": "Back to home",
+    "leave": "Leave lobby",
+    "connecting": "Connecting…",
+    "gameSoon": "The game screen is coming soon.",
+    "closed": {
+      "idle": "This lobby closed because nobody was active.",
+      "host-left": "The host left, so the lobby closed.",
+      "server-shutdown": "The server is restarting. Please create a new lobby.",
+      "gone": "This lobby is no longer available."
+    },
+    "retry": "Try again",
+    "elsewhere": "You are already in lobby {{code}}.",
+    "goThere": "Go to lobby {{code}}",
+    "joinTitle": "Join lobby {{code}}",
+    "players": "Players",
+    "host": "Host",
+    "you": "you",
+    "away": "disconnected",
+    "waitingOpponent": "Waiting for an opponent…",
+    "start": "Start game",
+    "starting": "Starting…",
+    "startNeedsOpponent": "You need an opponent to start.",
+    "startNeedsConnected": "Both players must be connected to start.",
+    "hostStarts": "The host will start the game."
+  },
+  "notFound": {
+    "title": "Page not found",
     "back": "Back to home"
   },
-  "notFound": { "title": "Page not found", "back": "Back to home" },
   "validation": {
     "nickname": "Enter a nickname (1 to 24 characters).",
     "code": "Enter the 6-character lobby code."
@@ -37,9 +65,44 @@
     "lobby-full": "That lobby is full.",
     "rate-limited": "Too many requests. Wait a moment and try again.",
     "illegal-action": "That isn't possible right now.",
-    "invalid-payload": "Check the nickname and code and try again."
+    "invalid-payload": "Check the nickname and code and try again.",
+    "not-in-lobby": "You are not in a lobby.",
+    "not-host": "Only the host can do that.",
+    "not-implemented": "That isn't available yet."
   },
   "footer": {
     "disclaimer": "League Tac Toe isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc."
+  },
+  "share": {
+    "title": "Invite a friend",
+    "link": "Lobby link",
+    "copy": "Copy link",
+    "copied": "Copied!",
+    "qr": "QR code for the lobby link",
+    "code": "Lobby code"
+  },
+  "settings": {
+    "title": "Game settings",
+    "readOnly": "Only the host can change these.",
+    "turnSeconds": "Time per turn",
+    "seconds": "{{count}} s",
+    "steals": "Steals",
+    "stealsHint": "Take a cell your opponent holds, up to 3 times per round.",
+    "format": "Series format",
+    "formats": {
+      "bo1": "Best of 1",
+      "bo3": "Best of 3",
+      "bo5": "Best of 5",
+      "endless": "Endless"
+    },
+    "families": "Category families",
+    "familiesHint": "At least {{count}} families must stay on, so you can't turn this one off.",
+    "familyNames": {
+      "attributes": "Attributes",
+      "lore": "Lore",
+      "cosmetics": "Skins & cosmetics",
+      "pro-play": "Pro play",
+      "kit": "Abilities"
+    }
   }
 }
