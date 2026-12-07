@@ -35,6 +35,8 @@ export interface LobbyModuleOptions {
   now?: () => number;
   /** Reads the client's address. Replace to trust a proxy header. */
   addressOf?: (socket: GameSocket) => string;
+  /** Called when a lobby closes for any reason, so its game can be dropped. */
+  onClosed?: (code: string) => void;
 }
 
 /**
@@ -62,6 +64,7 @@ export function createLobbyModule(
   };
 
   const closeRoom = (code: string, reason: "idle" | "host-left") => {
+    options.onClosed?.(code);
     io.to(roomOf(code)).emit("lobby:closed", { reason });
     io.in(roomOf(code)).socketsLeave(roomOf(code));
     for (const socket of io.sockets.sockets.values()) {
@@ -132,6 +135,7 @@ export function createLobbyModule(
 
   return {
     handlers,
+    broadcastState,
 
     /** Pass as `allow` to `registerHandlers`. */
     allow: (socket: GameSocket) => eventLimiter.allow(socket.id, now()),

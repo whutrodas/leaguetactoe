@@ -152,6 +152,15 @@ export class LobbyStore {
     return { ok: true, lobby };
   }
 
+  setStatus(code: string, status: LobbyState["status"]): Lobby | undefined {
+    const lobby = this.lobbies.get(code);
+    if (lobby) {
+      lobby.status = status;
+      lobby.lastActivity = this.now();
+    }
+    return lobby;
+  }
+
   setConnected(code: string, seat: Seat, connected: boolean): Lobby | undefined {
     const lobby = this.lobbies.get(code);
     const player = lobby?.players[seat];
