@@ -8,9 +8,10 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run --passWithNoTests",
     "start": "node dist/index.js",
-    "dev": "npm run build -w @leaguetactoe/shared && tsc -p tsconfig.build.json && node dist/index.js"
+    "dev": "npm run build -w @leaguetactoe/shared -w @leaguetactoe/data && tsc -p tsconfig.build.json && node dist/index.js"
   },
   "dependencies": {
+    "@leaguetactoe/data": "*",
     "@leaguetactoe/shared": "*",
     "socket.io": "^4.8.4",
     "zod": "^4.6.7"

@@ -14,7 +14,7 @@
   ],
   "scripts": {
     "build": "npm run build --workspaces --if-present",
-    "typecheck": "npm run build -w @leaguetactoe/shared && npm run typecheck --workspaces --if-present",
+    "typecheck": "npm run build -w @leaguetactoe/shared -w @leaguetactoe/data && npm run typecheck --workspaces --if-present",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",

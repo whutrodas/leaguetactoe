@@ -62,7 +62,7 @@ describe("socket connections", () => {
 
   it("answers an event with no handler as not implemented", async () => {
     const socket = await client();
-    const response = await send(socket, "lobby:start", {});
+    const response = await send(socket, "session:resume", { code: "ABCDEF", token: "x" });
     expect(response).toMatchObject({ ok: false, error: { code: "not-implemented" } });
   });
 });
