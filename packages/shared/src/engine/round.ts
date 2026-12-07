@@ -11,6 +11,8 @@ export type Seat = 0 | 1;
 export const GRID_SIZE = 3;
 export const CELL_COUNT = GRID_SIZE * GRID_SIZE;
 export const DEFAULT_TURN_MS = 30_000;
+/** Steals each player gets per round when steals are on. */
+export const STEALS_PER_PLAYER = 3;
 
 /** Cell indexes (row * 3 + column) of the 8 winning lines. */
 export const WIN_LINES: readonly (readonly [number, number, number])[] = [
@@ -39,12 +41,17 @@ export interface RoundConfig {
   startingSeat: Seat;
   /** Time a player has per turn. Default 30 s. */
   turnMs?: number;
+  /** Lets players take cells from each other, `STEALS_PER_PLAYER` times each. Default off. */
+  steals?: boolean;
 }
 
 export interface RoundState {
   readonly rowIds: readonly [string, string, string];
   readonly colIds: readonly [string, string, string];
   readonly turnMs: number;
+  readonly stealsEnabled: boolean;
+  /** Steals left per seat. Both 0 when steals are off. */
+  readonly stealsLeft: readonly [number, number];
   /** `cells[row * 3 + column]`. */
   readonly cells: readonly Cell[];
   /** Whose turn it is. Stays on the last player once the round is over. */
@@ -71,11 +78,23 @@ export interface Answer {
   championId: string;
 }
 
-export type AnswerRejection = "round-over" | "not-your-turn" | "invalid-cell" | "cell-taken";
+export type AnswerRejection =
+  | "round-over"
+  | "not-your-turn"
+  | "invalid-cell"
+  | "cell-taken"
+  /** Steals only: steals are off for this round. */
+  | "steals-disabled"
+  /** Steals only: the player has used all their steals. */
+  | "no-steals-left"
+  /** Steals only: the cell is empty or the player's own. */
+  | "not-stealable";
 
 export type TurnOutcome =
   /** The champion fits both categories: the cell is claimed. */
   | "claimed"
+  /** A steal worked: the opponent's cell is now the player's. */
+  | "stolen"
   /** The champion does not fit: the turn is lost. */
   | "wrong"
   /** The champion already claimed a cell this round: the turn is lost. */
@@ -113,6 +132,8 @@ export function startRound(config: RoundConfig, now: number): RoundState {
     rowIds: config.rowIds,
     colIds: config.colIds,
     turnMs,
+    stealsEnabled: config.steals ?? false,
+    stealsLeft: config.steals ? [STEALS_PER_PLAYER, STEALS_PER_PLAYER] : [0, 0],
     cells: Array.from({ length: CELL_COUNT }, () => ({ owner: null, championId: null })),
     turn: config.startingSeat,
     deadline: now + turnMs,
@@ -180,35 +201,74 @@ export function submitAnswer(
   now: number,
   matches: MatchesCategory,
 ): AnswerResult {
+  return play(state, answer, now, matches, false);
+}
+
+/**
+ * Tries to take an opponent's cell with a different champion that fits it and
+ * has not been used this round. Costs a steal whether it works or not, and a
+ * failed steal (wrong or already-used champion) also loses the turn. A stolen
+ * cell can be stolen back. Timeouts and rejections behave as in `submitAnswer`.
+ */
+export function submitSteal(
+  state: RoundState,
+  answer: Answer,
+  now: number,
+  matches: MatchesCategory,
+): AnswerResult {
+  return play(state, answer, now, matches, true);
+}
+
+function play(
+  state: RoundState,
+  answer: Answer,
+  now: number,
+  matches: MatchesCategory,
+  steal: boolean,
+): AnswerResult {
   if (state.status !== "playing") return { ok: false, reason: "round-over", state };
 
   if (isTurnExpired(state, now)) {
     const expired = expireTurn(state, now);
     if (answer.seat === state.turn) return { ok: true, outcome: "timeout", state: expired };
-    return submitAnswer(expired, answer, now, matches);
+    return play(expired, answer, now, matches, steal);
   }
 
   if (answer.seat !== state.turn) return { ok: false, reason: "not-your-turn", state };
   const cell = state.cells[answer.cell];
   if (!Number.isInteger(answer.cell) || !cell) return { ok: false, reason: "invalid-cell", state };
-  if (cell.owner !== null) return { ok: false, reason: "cell-taken", state };
+
+  let spent = state;
+  if (steal) {
+    if (!state.stealsEnabled) return { ok: false, reason: "steals-disabled", state };
+    if (cell.owner !== otherSeat(answer.seat)) return { ok: false, reason: "not-stealable", state };
+    if ((state.stealsLeft[answer.seat] ?? 0) <= 0) {
+      return { ok: false, reason: "no-steals-left", state };
+    }
+    const stealsLeft: [number, number] = [state.stealsLeft[0], state.stealsLeft[1]];
+    stealsLeft[answer.seat] -= 1;
+    spent = { ...state, stealsLeft };
+  } else if (cell.owner !== null) {
+    return { ok: false, reason: "cell-taken", state };
+  }
 
   if (state.usedChampionIds.includes(answer.championId)) {
-    return { ok: true, outcome: "already-used", state: passTurn(state, now) };
+    return { ok: true, outcome: "already-used", state: passTurn(spent, now) };
   }
 
   const rowId = state.rowIds[Math.floor(answer.cell / GRID_SIZE)] as string;
   const colId = state.colIds[answer.cell % GRID_SIZE] as string;
 
   if (!matches(answer.championId, rowId) || !matches(answer.championId, colId)) {
-    return { ok: true, outcome: "wrong", state: passTurn(state, now) };
+    return { ok: true, outcome: "wrong", state: passTurn(spent, now) };
   }
 
+  const outcome = steal ? "stolen" : "claimed";
   const cells = state.cells.map((c, index) =>
     index === answer.cell ? { owner: answer.seat, championId: answer.championId } : c,
   );
-  const claimed: RoundState = {
-    ...state,
+  const next: RoundState = {
+    ...spent,
     cells,
     usedChampionIds: [...state.usedChampionIds, answer.championId],
     turnCount: state.turnCount + 1,
@@ -218,16 +278,16 @@ export function submitAnswer(
   if (winLine) {
     return {
       ok: true,
-      outcome: "claimed",
-      state: { ...claimed, status: "won", winner: answer.seat, winLine, deadline: null },
+      outcome,
+      state: { ...next, status: "won", winner: answer.seat, winLine, deadline: null },
     };
   }
   if (cells.every((c) => c.owner !== null)) {
-    return { ok: true, outcome: "claimed", state: { ...claimed, status: "draw", deadline: null } };
+    return { ok: true, outcome, state: { ...next, status: "draw", deadline: null } };
   }
   return {
     ok: true,
-    outcome: "claimed",
-    state: { ...claimed, turn: otherSeat(state.turn), deadline: now + state.turnMs },
+    outcome,
+    state: { ...next, turn: otherSeat(state.turn), deadline: now + state.turnMs },
   };
 }

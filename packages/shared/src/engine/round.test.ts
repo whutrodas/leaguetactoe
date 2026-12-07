@@ -8,7 +8,9 @@ import {
   otherSeat,
   startRound,
   startingSeatFor,
+  STEALS_PER_PLAYER,
   submitAnswer,
+  submitSteal,
   timeLeft,
   type MatchesCategory,
   type RoundState,
@@ -25,11 +27,17 @@ const matches: MatchesCategory = (championId, categoryId) => {
   return categoryId === `r${row}` || categoryId === `c${col}`;
 };
 
-const start = (startingSeat: Seat = 0, turnMs?: number): RoundState =>
-  startRound({ rowIds, colIds, startingSeat, turnMs }, 1000);
+const start = (startingSeat: Seat = 0, turnMs?: number, steals?: boolean): RoundState =>
+  startRound({ rowIds, colIds, startingSeat, turnMs, steals }, 1000);
 
 function play(state: RoundState, seat: Seat, cell: number, championId: string, now = 1000) {
   const result = submitAnswer(state, { seat, cell, championId }, now, matches);
+  if (!result.ok) throw new Error(`rejected: ${result.reason}`);
+  return result;
+}
+
+function steal(state: RoundState, seat: Seat, cell: number, championId: string, now = 1000) {
+  const result = submitSteal(state, { seat, cell, championId }, now, matches);
   if (!result.ok) throw new Error(`rejected: ${result.reason}`);
   return result;
 }
@@ -265,6 +273,128 @@ describe("turn timer", () => {
     }
     expect(timeLeft(state, 5000)).toBeNull();
     expect(expireTurn(state, 10 ** 9)).toBe(state);
+  });
+});
+
+describe("steals", () => {
+  /** Seat 0 holds cell 4 with "x11"; it is seat 1's turn. */
+  const stealing = () => play(start(0, undefined, true), 0, 4, "x11").state;
+
+  it("gives each player 3 steals when on and none when off", () => {
+    expect(start(0, undefined, true).stealsLeft).toEqual([STEALS_PER_PLAYER, STEALS_PER_PLAYER]);
+    expect(STEALS_PER_PLAYER).toBe(3);
+    expect(start(0).stealsLeft).toEqual([0, 0]);
+    expect(start(0).stealsEnabled).toBe(false);
+  });
+
+  it("takes an opponent's cell with a different valid champion", () => {
+    const { outcome, state } = steal(stealing(), 1, 4, "any2");
+    expect(outcome).toBe("stolen");
+    expect(state.cells[4]).toEqual({ owner: 1, championId: "any2" });
+    expect(state.stealsLeft).toEqual([3, 2]);
+    expect(state.turn).toBe(0);
+    expect(state.usedChampionIds).toEqual(["x11", "any2"]);
+  });
+
+  it("lets a stolen cell be stolen back", () => {
+    const back = steal(steal(stealing(), 1, 4, "any2").state, 0, 4, "any3");
+    expect(back.state.cells[4]).toEqual({ owner: 0, championId: "any3" });
+    expect(back.state.stealsLeft).toEqual([2, 2]);
+  });
+
+  it("rejects the cell's own champion, which is already used, and loses the turn and the steal", () => {
+    const { outcome, state } = steal(stealing(), 1, 4, "x11");
+    expect(outcome).toBe("already-used");
+    expect(state.cells[4]?.owner).toBe(0);
+    expect(state.turn).toBe(0);
+    expect(state.stealsLeft).toEqual([3, 2]);
+  });
+
+  it("loses the turn and the steal on a wrong champion, without using the champion up", () => {
+    const { outcome, state } = steal(stealing(), 1, 4, "x00");
+    expect(outcome).toBe("wrong");
+    expect(state.cells[4]?.owner).toBe(0);
+    expect(state.turn).toBe(0);
+    expect(state.stealsLeft).toEqual([3, 2]);
+    expect(state.usedChampionIds).toEqual(["x11"]);
+  });
+
+  it("rejects a steal on an empty cell, on your own cell, or with steals off", () => {
+    const state = stealing();
+    expect(submitSteal(state, { seat: 1, cell: 0, championId: "x00" }, 1000, matches)).toEqual({
+      ok: false,
+      reason: "not-stealable",
+      state,
+    });
+    const own = play(state, 1, 0, "x00").state;
+    const turnBack = play(own, 0, 1, "x01").state;
+    expect(
+      submitSteal(turnBack, { seat: 1, cell: 0, championId: "any9" }, 1000, matches),
+    ).toMatchObject({ ok: false, reason: "not-stealable" });
+    const off = play(start(0), 0, 4, "x11").state;
+    expect(submitSteal(off, { seat: 1, cell: 4, championId: "any2" }, 1000, matches)).toEqual({
+      ok: false,
+      reason: "steals-disabled",
+      state: off,
+    });
+  });
+
+  it("rejects a steal when none are left, and does not let a plain answer take a held cell", () => {
+    let state = stealing();
+    // Seat 1 spends all 3 steals with a wrong champion; seat 0 takes plain turns.
+    for (const cell of [0, 1, 3]) {
+      const failed = steal(state, 1, 4, "x22");
+      expect(failed.outcome).toBe("wrong");
+      state = play(failed.state, 0, cell, champForCell(cell)).state;
+    }
+    expect(state.stealsLeft[1]).toBe(0);
+    expect(state.turn).toBe(1);
+    expect(
+      submitSteal(state, { seat: 1, cell: 4, championId: "any7" }, 1000, matches),
+    ).toMatchObject({
+      ok: false,
+      reason: "no-steals-left",
+    });
+    expect(
+      submitAnswer(state, { seat: 1, cell: 4, championId: "any7" }, 1000, matches),
+    ).toMatchObject({
+      ok: false,
+      reason: "cell-taken",
+    });
+  });
+
+  it("wins when a steal completes a line", () => {
+    // Seat 1 holds 3 and 4; seat 0 holds 5 and 0.
+    let state = start(1, undefined, true);
+    state = play(state, 1, 3, "x10").state;
+    state = play(state, 0, 5, "x12").state;
+    state = play(state, 1, 4, "x11").state;
+    state = play(state, 0, 0, "x00").state;
+    // Seat 1 steals cell 5 with another champion: 3, 4, 5 are seat 1's.
+    const { outcome, state: won } = steal(state, 1, 5, "any5");
+    expect(outcome).toBe("stolen");
+    expect(won.status).toBe("won");
+    expect(won.winner).toBe(1);
+    expect(won.winLine).toEqual([3, 4, 5]);
+    expect(won.deadline).toBeNull();
+  });
+
+  it("treats a late steal like a late answer", () => {
+    const state = stealing();
+    const late = steal(state, 1, 4, "any2", 100_000);
+    expect(late.outcome).toBe("timeout");
+    expect(late.state.cells[4]?.owner).toBe(0);
+    expect(late.state.stealsLeft).toEqual([3, 3]);
+  });
+
+  it("handles the other player's steal on the new turn after a timeout", () => {
+    // Seat 1 holds cell 0; seat 0's turn times out, then seat 1 steals cell 4.
+    const state = play(stealing(), 1, 0, "x00").state;
+    expect(state.turn).toBe(0);
+    const late = steal(state, 1, 4, "any2", 100_000);
+    expect(late.outcome).toBe("stolen");
+    expect(late.state.cells[4]).toEqual({ owner: 1, championId: "any2" });
+    expect(late.state.stealsLeft).toEqual([3, 2]);
   });
 });
 
