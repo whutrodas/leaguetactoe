@@ -1,0 +1,276 @@
+import { describe, expect, it } from "vitest";
+import {
+  DEFAULT_TURN_MS,
+  WIN_LINES,
+  emptyCells,
+  expireTurn,
+  isTurnExpired,
+  otherSeat,
+  startRound,
+  startingSeatFor,
+  submitAnswer,
+  timeLeft,
+  type MatchesCategory,
+  type RoundState,
+  type Seat,
+} from "./round.js";
+
+const rowIds = ["r0", "r1", "r2"] as const;
+const colIds = ["c0", "c1", "c2"] as const;
+
+/** Champion "x<row><col>" fits exactly that cell's row and column. */
+const matches: MatchesCategory = (championId, categoryId) => {
+  if (championId.startsWith("any")) return true;
+  const [, row, col] = championId;
+  return categoryId === `r${row}` || categoryId === `c${col}`;
+};
+
+const start = (startingSeat: Seat = 0, turnMs?: number): RoundState =>
+  startRound({ rowIds, colIds, startingSeat, turnMs }, 1000);
+
+function play(state: RoundState, seat: Seat, cell: number, championId: string, now = 1000) {
+  const result = submitAnswer(state, { seat, cell, championId }, now, matches);
+  if (!result.ok) throw new Error(`rejected: ${result.reason}`);
+  return result;
+}
+
+const champForCell = (cell: number) => `x${Math.floor(cell / 3)}${cell % 3}`;
+
+describe("startRound", () => {
+  it("starts empty with the given player and a 30 s deadline", () => {
+    const state = start(1);
+    expect(state.turn).toBe(1);
+    expect(state.status).toBe("playing");
+    expect(state.cells).toHaveLength(9);
+    expect(state.cells.every((c) => c.owner === null)).toBe(true);
+    expect(state.deadline).toBe(1000 + DEFAULT_TURN_MS);
+    expect(state.turnMs).toBe(30_000);
+  });
+
+  it("accepts a custom turn length and rejects a bad one", () => {
+    expect(start(0, 10_000).deadline).toBe(11_000);
+    expect(() => start(0, 0)).toThrow(RangeError);
+    expect(() => start(0, 1.5)).toThrow(RangeError);
+  });
+
+  it("needs six different categories", () => {
+    expect(() =>
+      startRound({ rowIds: ["a", "b", "c"], colIds: ["c", "d", "e"], startingSeat: 0 }, 0),
+    ).toThrow();
+  });
+});
+
+describe("startingSeatFor", () => {
+  it("alternates between rounds", () => {
+    expect([0, 1, 2, 3].map((i) => startingSeatFor(i, 0))).toEqual([0, 1, 0, 1]);
+    expect([0, 1, 2, 3].map((i) => startingSeatFor(i, 1))).toEqual([1, 0, 1, 0]);
+  });
+});
+
+describe("submitAnswer", () => {
+  it("claims the cell for a champion that fits both categories and passes the turn", () => {
+    const { outcome, state } = play(start(), 0, 4, "x11", 2000);
+    expect(outcome).toBe("claimed");
+    expect(state.cells[4]).toEqual({ owner: 0, championId: "x11" });
+    expect(state.turn).toBe(1);
+    expect(state.deadline).toBe(2000 + DEFAULT_TURN_MS);
+    expect(state.turnCount).toBe(1);
+  });
+
+  it("loses the turn on a wrong answer and leaves the cell empty", () => {
+    const { outcome, state } = play(start(), 0, 4, "x00");
+    expect(outcome).toBe("wrong");
+    expect(state.cells[4]?.owner).toBeNull();
+    expect(state.turn).toBe(1);
+    expect(state.turnCount).toBe(1);
+  });
+
+  it("requires both categories, not just one", () => {
+    // x01 fits row 0 and column 1, so it only fits one of cell 4's categories.
+    expect(play(start(), 0, 4, "x01").outcome).toBe("wrong");
+    expect(play(start(), 0, 4, "x10").outcome).toBe("wrong");
+  });
+
+  it("does not use up a champion on a wrong answer", () => {
+    const wrong = play(start(), 0, 4, "x00").state;
+    expect(wrong.usedChampionIds).toEqual([]);
+    expect(play(wrong, 1, 0, "x00").outcome).toBe("claimed");
+  });
+
+  it("lets a champion claim only one cell per round and loses the turn when reused", () => {
+    const first = play(start(), 0, 0, "any1").state;
+    const second = play(first, 1, 1, "any1");
+    expect(second.outcome).toBe("already-used");
+    expect(second.state.cells[1]?.owner).toBeNull();
+    expect(second.state.turn).toBe(0);
+  });
+
+  it("rejects an action from the wrong seat without changing anything", () => {
+    const state = start(0);
+    const result = submitAnswer(state, { seat: 1, cell: 0, championId: "x00" }, 1000, matches);
+    expect(result).toEqual({ ok: false, reason: "not-your-turn", state });
+  });
+
+  it("rejects a taken cell and an invalid cell without losing the turn", () => {
+    const taken = play(start(), 0, 0, "x00").state;
+    const takenResult = submitAnswer(taken, { seat: 1, cell: 0, championId: "x01" }, 1000, matches);
+    expect(takenResult).toMatchObject({ ok: false, reason: "cell-taken" });
+    for (const cell of [-1, 9, 1.5]) {
+      const result = submitAnswer(taken, { seat: 1, cell, championId: "x11" }, 1000, matches);
+      expect(result).toMatchObject({ ok: false, reason: "invalid-cell", state: taken });
+    }
+  });
+
+  it("never changes the state it is given", () => {
+    const state = start();
+    const snapshot = structuredClone(state);
+    play(state, 0, 0, "x00");
+    play(state, 0, 0, "x99");
+    expect(state).toEqual(snapshot);
+  });
+});
+
+describe("win and draw", () => {
+  it("detects all 8 lines", () => {
+    expect(WIN_LINES).toHaveLength(8);
+    for (const line of WIN_LINES) {
+      let state = start(0);
+      // Seat 0 claims the line; seat 1 loses its turns with wrong answers.
+      for (const [i, cell] of line.entries()) {
+        state = play(state, 0, cell, champForCell(cell)).state;
+        if (i < 2) state = play(state, 1, cell === 8 ? 0 : 8, "zzz").state;
+      }
+      expect(state.status).toBe("won");
+      expect(state.winner).toBe(0);
+      expect(state.winLine).toEqual(line);
+      expect(state.deadline).toBeNull();
+    }
+  });
+
+  it("lets seat 1 win too", () => {
+    let state = start(1);
+    for (const cell of [0, 1, 2]) {
+      state = play(state, 1, cell, champForCell(cell)).state;
+      if (cell < 2) state = play(state, 0, 8, "zzz").state;
+    }
+    expect(state.winner).toBe(1);
+  });
+
+  it("calls a full board with no line a draw", () => {
+    // Seat 0 owns 0, 1, 5, 6, 8 and seat 1 owns 2, 3, 4, 7: no line.
+    const order: [Seat, number][] = [
+      [0, 0],
+      [1, 2],
+      [0, 1],
+      [1, 3],
+      [0, 5],
+      [1, 4],
+      [0, 6],
+      [1, 7],
+      [0, 8],
+    ];
+    let state = start(0);
+    for (const [seat, cell] of order) state = play(state, seat, cell, champForCell(cell)).state;
+    expect(state.status).toBe("draw");
+    expect(state.winner).toBeNull();
+    expect(state.winLine).toBeNull();
+    expect(emptyCells(state)).toEqual([]);
+  });
+
+  it("prefers a win over a draw when the last cell completes a line", () => {
+    // Seat 0 ends with 0, 1, 4, 5, 8 (diagonal 0-4-8 on the ninth cell); seat 1 has no line.
+    const order: [Seat, number][] = [
+      [0, 0],
+      [1, 2],
+      [0, 1],
+      [1, 3],
+      [0, 5],
+      [1, 6],
+      [0, 8],
+      [1, 7],
+      [0, 4],
+    ];
+    let state = start(0);
+    for (const [seat, cell] of order) state = play(state, seat, cell, champForCell(cell)).state;
+    expect(emptyCells(state)).toEqual([]);
+    expect(state.status).toBe("won");
+    expect(state.winner).toBe(0);
+  });
+
+  it("rejects answers once the round is over", () => {
+    let state = start(0);
+    for (const cell of [0, 1, 2]) {
+      state = play(state, 0, cell, champForCell(cell)).state;
+      if (cell < 2) state = play(state, 1, 8, "zzz").state;
+    }
+    const result = submitAnswer(state, { seat: 1, cell: 5, championId: "x12" }, 1000, matches);
+    expect(result).toEqual({ ok: false, reason: "round-over", state });
+  });
+});
+
+describe("turn timer", () => {
+  it("counts down from a stored deadline", () => {
+    const state = start(0, 10_000);
+    expect(timeLeft(state, 1000)).toBe(10_000);
+    expect(timeLeft(state, 6000)).toBe(5000);
+    expect(timeLeft(state, 99_000)).toBe(0);
+  });
+
+  it("expires exactly at the deadline", () => {
+    const state = start(0, 10_000);
+    expect(isTurnExpired(state, 10_999)).toBe(false);
+    expect(isTurnExpired(state, 11_000)).toBe(true);
+  });
+
+  it("loses the turn on timeout and gives the next player a fresh deadline", () => {
+    const state = start(0, 10_000);
+    expect(expireTurn(state, 10_999)).toBe(state);
+    const next = expireTurn(state, 12_000);
+    expect(next.turn).toBe(1);
+    expect(next.deadline).toBe(22_000);
+    expect(next.turnCount).toBe(1);
+    expect(next.cells).toEqual(state.cells);
+  });
+
+  it("treats a late answer from the player who timed out as a timeout", () => {
+    const state = start(0, 10_000);
+    const result = play(state, 0, 0, "x00", 12_000);
+    expect(result.outcome).toBe("timeout");
+    expect(result.state.cells[0]?.owner).toBeNull();
+    expect(result.state.turn).toBe(1);
+  });
+
+  it("applies a timeout first, then the other player's answer", () => {
+    const state = start(0, 10_000);
+    const result = play(state, 1, 0, "x00", 12_000);
+    expect(result.outcome).toBe("claimed");
+    expect(result.state.cells[0]?.owner).toBe(1);
+    expect(result.state.turnCount).toBe(2);
+  });
+
+  it("keeps the timeout when the other player's late answer is rejected", () => {
+    const state = play(start(0, 10_000), 0, 0, "x00").state;
+    const result = submitAnswer(state, { seat: 0, cell: 0, championId: "x01" }, 20_000, matches);
+    expect(result).toMatchObject({ ok: false, reason: "cell-taken" });
+    expect(result.state.turn).toBe(0);
+    expect(result.state.turnCount).toBe(2);
+    expect(result.state.deadline).toBe(20_000 + 10_000);
+  });
+
+  it("stops the timer once the round is over", () => {
+    let state = start(0);
+    for (const cell of [0, 1, 2]) {
+      state = play(state, 0, cell, champForCell(cell)).state;
+      if (cell < 2) state = play(state, 1, 8, "zzz").state;
+    }
+    expect(timeLeft(state, 5000)).toBeNull();
+    expect(expireTurn(state, 10 ** 9)).toBe(state);
+  });
+});
+
+describe("helpers", () => {
+  it("flips seats", () => {
+    expect(otherSeat(0)).toBe(1);
+    expect(otherSeat(1)).toBe(0);
+  });
+});
