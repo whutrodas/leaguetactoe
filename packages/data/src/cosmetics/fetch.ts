@@ -1,5 +1,6 @@
 import { getJson } from "../http.js";
 import {
+  CdragonMetadataSchema,
   CdragonSkinLinesFileSchema,
   CdragonSkinsFileSchema,
   SkinDatasetSchema,
@@ -12,7 +13,10 @@ const DATA_PATH = "plugins/rcp-be-lol-game-data/global/default/v1";
 export interface FetchSkinsOptions {
   /** The champions to collect skins for: Data Dragon id and numeric key. */
   champions: readonly { id: string; key: string }[];
-  /** CommunityDragon patch, e.g. "16.23" (major.minor). Defaults to "latest". */
+  /**
+   * CommunityDragon patch, e.g. "16.23" (major.minor). Defaults to the latest
+   * snapshot, recorded under its real patch number.
+   */
   patch?: string;
   /** Injectable for tests. Defaults to the global fetch. */
   fetch?: typeof fetch;
@@ -28,6 +32,16 @@ export function slugify(name: string): string {
     .replace(/^-+|-+$/g, "");
 }
 
+/** The patch ("16.23") of CommunityDragon's latest snapshot, from its content-metadata.json. */
+async function getLatestPatch(fetchFn: typeof fetch): Promise<string> {
+  const { version } = CdragonMetadataSchema.parse(
+    await getJson(fetchFn, `${BASE_URL}/latest/content-metadata.json`),
+  );
+  const patch = /^(\d+\.\d+)\./.exec(version)?.[1];
+  if (!patch) throw new Error(`Unexpected CommunityDragon version "${version}"`);
+  return patch;
+}
+
 const compare = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
 
 /**
@@ -39,8 +53,9 @@ const compare = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
  */
 export async function fetchSkinDataset(options: FetchSkinsOptions): Promise<SkinDataset> {
   const fetchFn = options.fetch ?? fetch;
-  const patch = options.patch ?? "latest";
-  const base = `${BASE_URL}/${patch}/${DATA_PATH}`;
+  const path = options.patch ?? "latest";
+  const base = `${BASE_URL}/${path}/${DATA_PATH}`;
+  const patch = options.patch ?? (await getLatestPatch(fetchFn));
 
   const [skins, lines] = await Promise.all([
     getJson(fetchFn, `${base}/skins.json`).then((json) => CdragonSkinsFileSchema.parse(json)),
