@@ -10,7 +10,7 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { createApp, type App } from "../app.js";
 import type { GameSocket } from "../handlers.js";
 import { CREATE_LIMIT, EVENT_LIMIT, forwardedAddress } from "./handlers.js";
-import { LOBBY_IDLE_MS } from "./store.js";
+import { LOBBY_IDLE_MS, RECONNECT_GRACE_MS } from "./store.js";
 
 type Client = Socket<ServerToClientEvents, ClientToServerEvents>;
 
@@ -202,19 +202,40 @@ describe("leaving and disconnecting", () => {
     expect(app.store.get(code)?.players).toHaveLength(2);
   });
 
-  it("frees the seat when the guest drops before the game starts", async () => {
+  it("keeps a guest's seat during the grace period, then frees it", async () => {
     const host = await client();
     const { code } = await create(host);
     const guest = await client();
     await send(guest, "lobby:join", { code, playerName: "Bo" });
     const hostSees = next<LobbyState>(host, "lobby:state");
     guest.disconnect();
-    expect((await hostSees).players).toHaveLength(1);
-    const third = await client();
-    expect(await send(third, "lobby:join", { code, playerName: "Cy" })).toMatchObject({
+    expect((await hostSees).players[1]).toMatchObject({ name: "Bo", connected: false });
+    time += RECONNECT_GRACE_MS - 1;
+    app.sweep();
+    expect(app.store.get(code)?.players).toHaveLength(2);
+
+    time += 1;
+    const freed = next<LobbyState>(host, "lobby:state");
+    app.sweep();
+    expect((await freed).players).toHaveLength(1);
+    expect(await send(await client(), "lobby:join", { code, playerName: "Cy" })).toMatchObject({
       ok: true,
       data: { code, seat: 1 },
     });
+  });
+
+  it("closes the lobby when the host stays away past the grace period", async () => {
+    const host = await client();
+    const { code } = await create(host);
+    const guest = await client();
+    await send(guest, "lobby:join", { code, playerName: "Bo" });
+    host.disconnect();
+    await next(guest, "lobby:state");
+    time += RECONNECT_GRACE_MS;
+    const closed = next(guest, "lobby:closed");
+    app.sweep();
+    expect(await closed).toEqual({ reason: "host-left" });
+    expect(app.store.get(code)).toBeUndefined();
   });
 
   it("answers not-in-lobby when leaving without a lobby", async () => {
@@ -340,5 +361,61 @@ describe("rate limits", () => {
     const responses: Ack<unknown>[] = [];
     for (let i = 0; i < EVENT_LIMIT + 3; i++) responses.push(await send(socket, "lobby:join", {}));
     expect(responses.filter((r) => !r.ok && r.error.code === "rate-limited")).toHaveLength(3);
+  });
+});
+
+describe("session:resume", () => {
+  it("gives the seat back with the token and tells the other player", async () => {
+    const host = await client();
+    const { code } = await create(host);
+    const guest = await client();
+    const joined = (await send(guest, "lobby:join", { code, playerName: "Bo" })) as {
+      data: JoinedData;
+    };
+    guest.disconnect();
+    await next(host, "lobby:state");
+
+    const hostSees = next<LobbyState>(host, "lobby:state");
+    const back = await client();
+    expect(await send(back, "session:resume", { code, token: joined.data.token })).toEqual({
+      ok: true,
+      data: joined.data,
+    });
+    expect((await hostSees).players[1]).toMatchObject({ name: "Bo", connected: true });
+
+    time += RECONNECT_GRACE_MS * 2;
+    app.sweep();
+    expect(app.store.get(code)?.players).toHaveLength(2);
+  });
+
+  it("lets a new connection take over while the old one is still open", async () => {
+    const host = await client();
+    const { code, token } = await create(host);
+    const again = await client();
+    const dropped = new Promise((resolve) => host.once("disconnect", resolve));
+    expect(await send(again, "session:resume", { code, token })).toMatchObject({
+      ok: true,
+      data: { seat: 0 },
+    });
+    await dropped;
+    expect(app.store.get(code)?.players[0]?.connected).toBe(true);
+  });
+
+  it("refuses a wrong token or an unknown code the same way", async () => {
+    const host = await client();
+    const { code, token } = await create(host);
+    const wrongToken = await send(await client(), "session:resume", { code, token: "nope" });
+    const wrongCode = await send(await client(), "session:resume", { code: "ZZZZZZ", token });
+    expect(wrongToken).toMatchObject({ ok: false, error: { code: "lobby-not-found" } });
+    expect(wrongCode).toEqual(wrongToken);
+  });
+
+  it("refuses when the socket is already in a lobby", async () => {
+    const host = await client();
+    const { code, token } = await create(host);
+    expect(await send(host, "session:resume", { code, token })).toMatchObject({
+      ok: false,
+      error: { code: "illegal-action" },
+    });
   });
 });

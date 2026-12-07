@@ -179,8 +179,15 @@ export function createGameModule(
   return {
     handlers,
     close,
-    /** For tests and the lobby module's reconnect handling later. */
+    /** For tests. */
     gameFor: (code: string) => games.get(code)?.game,
     broadcastState,
+    /** Sends one player the current state, for example after they reconnect. */
+    sendState: (socket: GameSocket) => {
+      const { code, seat } = socket.data;
+      if (code === undefined || seat === undefined) return;
+      const running = games.get(code);
+      if (running) socket.emit("game:state", running.game.view(seat, now()));
+    },
   };
 }

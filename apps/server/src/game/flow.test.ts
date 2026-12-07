@@ -475,3 +475,37 @@ describe("steals and draw offers", () => {
     expect(t.states.host.at(-1)?.round?.status).toBe("draw");
   });
 });
+
+describe("reconnecting during a game", () => {
+  it("sends the returning player the current state and keeps the game running", async () => {
+    const t = await table();
+    const token = app.store.get(t.code)?.players[1]?.token ?? "";
+    await start(t);
+    const away = next(t.host, "lobby:state");
+    t.guest.disconnect();
+    await away;
+    expect(app.store.get(t.code)?.players[1]?.connected).toBe(false);
+
+    const back = await client();
+    const seen = record<GameState>(back, "game:state");
+    expect(await send(back, "session:resume", { code: t.code, token })).toMatchObject({
+      ok: true,
+      data: { seat: 1 },
+    });
+    await waitForStates(seen, 1);
+    expect(seen[0]?.seat).toBe(1);
+    expect(seen[0]?.round?.rows).toEqual(t.states.host[0]?.round?.rows);
+    expect(app.store.get(t.code)?.players[1]?.connected).toBe(true);
+
+    // Later turns reach the new connection too.
+    const game = app.gameFor(t.code);
+    if (!game) throw new Error("no game");
+    const turn = game.round.turn;
+    await send(turn === 0 ? t.host : back, "game:answer", {
+      cell: 0,
+      championId: wrongChampion(game.answersForCell(0)),
+    });
+    await waitForStates(seen, 2);
+    expect(seen.at(-1)?.round?.turn).not.toBe(turn);
+  });
+});
