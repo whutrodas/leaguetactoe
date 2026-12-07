@@ -9,6 +9,9 @@ import {
   startRound,
   startingSeatFor,
   STEALS_PER_PLAYER,
+  canOfferDraw,
+  offerDraw,
+  respondToDraw,
   submitAnswer,
   submitSteal,
   timeLeft,
@@ -395,6 +398,158 @@ describe("steals", () => {
     expect(late.outcome).toBe("stolen");
     expect(late.state.cells[4]).toEqual({ owner: 1, championId: "any2" });
     expect(late.state.stealsLeft).toEqual([3, 2]);
+  });
+});
+
+describe("draw offers", () => {
+  /** Six turns played, 3 cells empty, no line; it is seat 0's turn. Seat 0 holds 0, 1, 5; seat 1 holds 2, 3, 4. */
+  const sixTurns = (steals = false) => {
+    let state = start(0, undefined, steals);
+    const order: [Seat, number][] = [
+      [0, 0],
+      [1, 2],
+      [0, 1],
+      [1, 3],
+      [0, 5],
+      [1, 4],
+    ];
+    for (const [seat, cell] of order) state = play(state, seat, cell, champForCell(cell)).state;
+    return state;
+  };
+  const ok = (r: ReturnType<typeof offerDraw>) => {
+    if (!r.ok) throw new Error(`rejected: ${r.reason}`);
+    return r.state;
+  };
+
+  it("is available with 3 or fewer empty cells", () => {
+    const state = sixTurns();
+    expect(emptyCells(state)).toHaveLength(3);
+    expect(canOfferDraw(state)).toBe(true);
+    expect(canOfferDraw(start())).toBe(false);
+  });
+
+  it("is available after 8 turns even with many empty cells", () => {
+    let state = start(0);
+    for (let i = 0; i < 7; i++) state = play(state, state.turn, 0, "zzz").state;
+    expect(state.turnCount).toBe(7);
+    expect(canOfferDraw(state)).toBe(false);
+    state = play(state, state.turn, 0, "zzz").state;
+    expect(state.turnCount).toBe(8);
+    expect(emptyCells(state)).toHaveLength(9);
+    expect(canOfferDraw(state)).toBe(true);
+  });
+
+  it("is refused while unavailable", () => {
+    const state = start();
+    expect(offerDraw(state, 0, 1000)).toEqual({ ok: false, reason: "not-available", state });
+  });
+
+  it("ends the round as a draw when the opponent accepts", () => {
+    const offered = ok(offerDraw(sixTurns(), 0, 1000));
+    expect(offered.drawOffer).toBe(0);
+    const accepted = respondToDraw(offered, 1, true, 1000);
+    expect(accepted.ok && accepted.state.status).toBe("draw");
+    expect(accepted.ok && accepted.state.winner).toBeNull();
+    expect(accepted.ok && accepted.state.deadline).toBeNull();
+    expect(accepted.ok && accepted.state.drawOffer).toBeNull();
+  });
+
+  it("continues the round when the opponent declines", () => {
+    const offered = ok(offerDraw(sixTurns(), 0, 1000));
+    const declined = respondToDraw(offered, 1, false, 1000);
+    expect(declined.ok && declined.state.status).toBe("playing");
+    expect(declined.ok && declined.state.drawOffer).toBeNull();
+    expect(declined.ok && declined.state.turn).toBe(offered.turn);
+  });
+
+  it("only lets the player whose turn it is offer", () => {
+    const state = sixTurns();
+    expect(state.turn).toBe(0);
+    expect(offerDraw(state, 0, 1000).ok).toBe(true);
+    expect(offerDraw(state, 1, 1000)).toEqual({ ok: false, reason: "not-your-turn", state });
+  });
+
+  it("checks the turn after a timed-out turn is applied", () => {
+    const state = sixTurns();
+    const late = offerDraw(state, 1, 999_999);
+    expect(late.ok).toBe(true);
+    expect(late.state.turn).toBe(1);
+    expect(late.state.drawOffer).toBe(1);
+  });
+
+  it("keeps the turn timer running while an offer is open", () => {
+    const state = sixTurns();
+    const offered = ok(offerDraw(state, 0, 5000));
+    expect(offered.deadline).toBe(state.deadline);
+    const declined = respondToDraw(offered, 1, false, 6000);
+    expect(declined.ok && declined.state.deadline).toBe(state.deadline);
+  });
+
+  it("allows one offer per turn", () => {
+    const offered = ok(offerDraw(sixTurns(), 0, 1000));
+    expect(offerDraw(offered, 0, 1000)).toMatchObject({ ok: false, reason: "offer-pending" });
+    const declined = respondToDraw(offered, 1, false, 1000);
+    if (!declined.ok) throw new Error("unexpected");
+    expect(offerDraw(declined.state, 0, 1000)).toMatchObject({
+      ok: false,
+      reason: "already-offered",
+    });
+    const moved = play(declined.state, 0, 7, "any1").state;
+    expect(moved.turn).toBe(1);
+    expect(offerDraw(moved, 1, 1000).ok).toBe(true);
+  });
+
+  it("rejects answering your own offer or a missing offer", () => {
+    const state = sixTurns();
+    expect(respondToDraw(state, 1, true, 1000)).toMatchObject({ ok: false, reason: "no-offer" });
+    const offered = ok(offerDraw(state, 0, 1000));
+    expect(respondToDraw(offered, 0, true, 1000)).toMatchObject({ ok: false, reason: "own-offer" });
+  });
+
+  it("withdraws an open offer when a turn is played or times out", () => {
+    const offered = ok(offerDraw(sixTurns(), 0, 1000));
+    expect(play(offered, offered.turn, 7, "any1").state.drawOffer).toBeNull();
+    expect(play(offered, offered.turn, 7, "zzz").state.drawOffer).toBeNull();
+    const late = expireTurn(offered, 999_999);
+    expect(late.drawOffer).toBeNull();
+    expect(late.turnCount).toBe(offered.turnCount + 1);
+  });
+
+  it("is refused once the round is over", () => {
+    const offered = ok(offerDraw(sixTurns(), 0, 1000));
+    const over = respondToDraw(offered, 1, true, 1000);
+    if (!over.ok) throw new Error("unexpected");
+    expect(offerDraw(over.state, 0, 1000)).toMatchObject({ ok: false, reason: "round-over" });
+    expect(respondToDraw(over.state, 1, true, 1000)).toMatchObject({
+      ok: false,
+      reason: "round-over",
+    });
+  });
+
+  it("keeps an open offer when a move is rejected", () => {
+    const offered = ok(offerDraw(sixTurns(), 0, 1000));
+    // Cell 2 belongs to seat 1, so seat 0's answer there is rejected and no turn passes.
+    const rejected = submitAnswer(offered, { seat: 0, cell: 2, championId: "any1" }, 1000, matches);
+    expect(rejected).toMatchObject({ ok: false, reason: "cell-taken" });
+    expect(rejected.state.drawOffer).toBe(0);
+  });
+
+  it("reports no offer when the answer comes after the turn timed out", () => {
+    const offered = ok(offerDraw(sixTurns(), 0, 1000));
+    const late = respondToDraw(offered, 1, true, 999_999);
+    expect(late).toMatchObject({ ok: false, reason: "no-offer" });
+    expect(late.state.status).toBe("playing");
+    expect(late.state.turnCount).toBe(offered.turnCount + 1);
+  });
+
+  it("withdraws an open offer when a steal is played", () => {
+    const state = sixTurns(true);
+    expect(state.turn).toBe(0);
+    const offered = ok(offerDraw(state, 0, 1000));
+    // Seat 1 holds cell 2; seat 0 steals it instead of waiting for an answer.
+    const result = steal(offered, 0, 2, "any8");
+    expect(result.outcome).toBe("stolen");
+    expect(result.state.drawOffer).toBeNull();
   });
 });
 
