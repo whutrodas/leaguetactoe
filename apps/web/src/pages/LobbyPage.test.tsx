@@ -47,10 +47,10 @@ const withGuest = state({
   ],
 });
 
-function renderPage() {
+function renderPage(path = "/l/ABC234") {
   return render(
     <I18nextProvider i18n={i18n}>
-      <MemoryRouter initialEntries={["/l/ABC234"]}>
+      <MemoryRouter initialEntries={[path]}>
         <Routes>
           <Route path="/l/:code" element={<LobbyPage />} />
           <Route path="/" element={<p>home</p>} />
@@ -138,6 +138,30 @@ describe("waiting room as host", () => {
     });
   });
 
+  it("sends quick changes one after another, each keeping the last", async () => {
+    let answer: (value: { ok: true }) => void = () => {};
+    request.mockImplementation(() => new Promise((resolve) => (answer = resolve)) as never);
+    const sent = () => request.mock.calls.filter(([event]) => event === "lobby:settings");
+    renderPage();
+    server("lobby:state", state());
+    fireEvent.click(screen.getByLabelText(/Steals/));
+    fireEvent.change(screen.getByLabelText("Series format"), { target: { value: "bo3" } });
+    // The second change waits for the first and includes it.
+    expect(sent()).toHaveLength(1);
+    expect((screen.getByLabelText(/Steals/) as HTMLInputElement).checked).toBe(true);
+    await act(async () => answer({ ok: true }));
+    expect(request).toHaveBeenLastCalledWith("lobby:settings", {
+      settings: { ...DEFAULT_LOBBY_SETTINGS, steals: true, format: "bo3" },
+    });
+    server(
+      "lobby:state",
+      state({ settings: { ...DEFAULT_LOBBY_SETTINGS, steals: true, format: "bo3" } }),
+    );
+    await act(async () => answer({ ok: true }));
+    expect(sent()).toHaveLength(2);
+    expect((screen.getByLabelText("Series format") as HTMLSelectElement).value).toBe("bo3");
+  });
+
   it("shows the server's reason when the game can't start", async () => {
     request.mockImplementation(
       (event) =>
@@ -221,8 +245,20 @@ describe("opening a lobby link", () => {
     expect(loadSession()).toEqual({ code: "ABC234", seat: 1, token: "t" });
   });
 
+  it("opens a link typed in lower case", async () => {
+    saveSession({ code: "ABC234", seat: 0, token: "secret" });
+    renderPage("/l/abc234");
+    expect(request).toHaveBeenCalledWith("session:resume", { code: "ABC234", token: "secret" });
+    server("lobby:state", state());
+    expect(await screen.findByText("Ana")).toBeTruthy();
+  });
+
   it("doesn't take the host role from a saved seat in another lobby", async () => {
     saveSession({ code: "XYZ789", seat: 0, token: "old" });
+    request.mockResolvedValueOnce({
+      ok: false,
+      error: { code: "lobby-not-found", message: "gone" },
+    });
     enterLobby.mockImplementation(() => new Promise(() => {}));
     renderPage();
     fireEvent.change(await screen.findByLabelText("Nickname"), { target: { value: "Bo" } });
@@ -231,6 +267,34 @@ describe("opening a lobby link", () => {
     server("lobby:state", withGuest);
     expect(screen.queryByRole("button", { name: "Start game" })).toBeNull();
     expect(screen.getByText("The host will start the game.")).toBeTruthy();
+  });
+
+  it("takes back a seat saved for another lobby, which must be left first", async () => {
+    saveSession({ code: "XYZ789", seat: 0, token: "old" });
+    leaveLobby.mockImplementation(async () => {
+      lobbyStore.reset();
+      localStorage.clear();
+      return { ok: true };
+    });
+    renderPage();
+    expect(request).toHaveBeenCalledWith("session:resume", { code: "XYZ789", token: "old" });
+    server("lobby:state", state({ code: "XYZ789" }));
+    expect(screen.getByText("You are already in lobby XYZ789.")).toBeTruthy();
+    expect(screen.queryByLabelText("Nickname")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Leave lobby" }));
+    expect(await screen.findByLabelText("Nickname")).toBeTruthy();
+  });
+
+  it("says why leaving the other lobby failed", async () => {
+    saveSession({ code: "XYZ789", seat: 0, token: "old" });
+    leaveLobby.mockResolvedValue({ ok: false, error: { code: "network" } });
+    renderPage();
+    server("lobby:state", state({ code: "XYZ789" }));
+    fireEvent.click(screen.getByRole("button", { name: "Leave lobby" }));
+    expect((await screen.findByRole("alert")).textContent).toBe(
+      "Can't reach the server. Please try again.",
+    );
+    expect(screen.getByText("You are already in lobby XYZ789.")).toBeTruthy();
   });
 
   it("keeps the saved seat and offers a retry when the server can't be reached", async () => {

@@ -34,33 +34,73 @@ const SEATING_EVENTS: ReadonlySet<ClientEventName> = new Set([
 
 let socket: GameSocket | null = null;
 
+/** How long to wait before asking for the saved seat again after no answer. */
+export const RESUME_RETRY_MS = 3_000;
+
 /**
- * The one connection the whole app shares. Opened on first use. When it comes
- * back after a drop, the saved token takes the player's seat back.
+ * The one connection the whole app shares. Opened on first use. Every time it
+ * connects, the saved token takes the player's seat back.
  */
 export function getSocket(): GameSocket {
   if (socket) return socket;
   const created: GameSocket = io(SERVER_URL, { transports: ["websocket", "polling"] });
   lobbyStore.attach(created);
-  let connectedBefore = false;
-  created.on("connect", () => {
-    const session = loadSession();
-    if (connectedBefore && session) void resumeAfterReconnect(session.code, session.token);
-    connectedBefore = true;
-  });
+  created.on("connect", () => void resumeOnConnect(created));
   socket = created;
   return created;
 }
 
-async function resumeAfterReconnect(code: string, token: string): Promise<void> {
-  const response = await request("session:resume", { code, token });
-  // The lobby closed or the seat was given up while we were away. A network
-  // failure is left alone: the next reconnect tries again.
-  if (!response.ok && response.error.code !== "network") lobbyStore.close("gone");
+/**
+ * Opens the connection at startup when a seat is saved, so a page refresh
+ * anywhere in the app puts the player back in their lobby. Until they leave it
+ * they can't create or join another one.
+ */
+export function restoreSavedSeat(): void {
+  if (loadSession()) getSocket();
 }
+
+/** Counts connects, so a retry loop from an older connect stops. */
+let connects = 0;
+
+async function resumeOnConnect(connected: GameSocket): Promise<void> {
+  const run = ++connects;
+  for (;;) {
+    const session = loadSession();
+    if (!session || lobbyStore.getSnapshot().seated) return;
+    const response = await request("session:resume", { code: session.code, token: session.token });
+    if (response.ok) return;
+    if (response.error.code !== "network") {
+      // The lobby closed or the seat was given up while we were away. Say so
+      // if the lobby is on screen; otherwise just forget the seat.
+      if (lobbyStore.getSnapshot().lobby) lobbyStore.close("gone");
+      else clearSession();
+      return;
+    }
+    // No answer in time. Ask again while connected; a new connect starts over.
+    await new Promise((resolve) => setTimeout(resolve, RESUME_RETRY_MS));
+    if (run !== connects || !connected.connected) return;
+  }
+}
+
+/** The `session:resume` waiting for its answer, so two callers share one request. */
+let pendingResume: Promise<Ack<JoinedData> | NetworkFailure> | null = null;
 
 /** Sends one event and waits for the server's answer, or gives up after a while. */
 export function request<E extends ClientEventName>(
+  event: E,
+  payload: ClientPayload<E>,
+): Promise<Ack<ClientAckData[E]> | NetworkFailure> {
+  // Asking twice would fail the second time, as the first already took the seat.
+  if (event === "session:resume") {
+    pendingResume ??= send("session:resume", payload as ClientPayload<"session:resume">).finally(
+      () => (pendingResume = null),
+    );
+    return pendingResume as Promise<Ack<ClientAckData[E]> | NetworkFailure>;
+  }
+  return send(event, payload);
+}
+
+function send<E extends ClientEventName>(
   event: E,
   payload: ClientPayload<E>,
 ): Promise<Ack<ClientAckData[E]> | NetworkFailure> {

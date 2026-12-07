@@ -1,5 +1,5 @@
 import type { LobbySettings, LobbyState } from "@leaguetactoe/shared";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
 import { leaveLobby } from "../lib/connection.js";
@@ -30,7 +30,29 @@ export function WaitingRoom({ lobby, seat }: { lobby: LobbyState; seat: number |
     );
   };
 
-  const change = async (settings: LobbySettings) => report(await updateSettings(settings));
+  // Changes the server hasn't confirmed yet. Each change builds on the last one
+  // and they go out one at a time, so a quick second click can't undo the first.
+  const [draft, setDraft] = useState<LobbySettings | null>(null);
+  const wanted = useRef<LobbySettings | null>(null);
+  const sending = useRef(false);
+
+  const change = async (settings: LobbySettings) => {
+    wanted.current = settings;
+    setDraft(settings);
+    if (sending.current) return;
+    sending.current = true;
+    let sent = settings;
+    let response: Response;
+    do {
+      sent = wanted.current ?? sent;
+      response = await updateSettings(sent);
+    } while (response.ok && wanted.current !== sent);
+    sending.current = false;
+    wanted.current = null;
+    // The server's lobby state, which came before its answer, is the truth now.
+    setDraft(null);
+    report(response);
+  };
 
   const start = async () => {
     setStarting(true);
@@ -75,7 +97,7 @@ export function WaitingRoom({ lobby, seat }: { lobby: LobbyState; seat: number |
         </ul>
 
         <SettingsForm
-          settings={lobby.settings}
+          settings={draft ?? lobby.settings}
           editable={isHost}
           onChange={(s) => void change(s)}
         />
