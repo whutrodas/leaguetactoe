@@ -2,7 +2,7 @@ import { loadGameData } from "@leaguetactoe/data";
 import { DEFAULT_LOBBY_SETTINGS, GameStateSchema, type LobbySettings } from "@leaguetactoe/shared";
 import { describe, expect, it } from "vitest";
 import { indexGameData } from "./dataset.js";
-import { Game } from "./game.js";
+import { Game, NEXT_ROUND_DELAY_MS } from "./game.js";
 
 const indexed = indexGameData(loadGameData());
 
@@ -263,3 +263,92 @@ describe("draw offers", () => {
     });
   });
 });
+
+describe("after a round", () => {
+  it("starts a new grid after the pause in a Bo3", () => {
+    const game = start({ format: "bo3" });
+    const firstRows = game.round.rowIds;
+    playToWin(game);
+    expect(game.deadline).toBe(2000 + NEXT_ROUND_DELAY_MS);
+    expect(game.view(0, 2000).nextRoundAt).toBe(2000 + NEXT_ROUND_DELAY_MS);
+    expect(game.tick(2000 + NEXT_ROUND_DELAY_MS - 1).changed).toBe(false);
+    expect(game.tick(2000 + NEXT_ROUND_DELAY_MS).changed).toBe(true);
+    expect(game.round.status).toBe("playing");
+    expect(game.round.cells.every((c) => c.owner === null)).toBe(true);
+    expect([...game.round.rowIds, ...game.round.colIds]).not.toEqual([
+      ...firstRows,
+      ...game.round.colIds,
+    ]);
+    expect(game.view(0, 0).nextRoundAt).toBeNull();
+  });
+
+  it("reveals one example for each open cell only once the round is over", () => {
+    const game = start();
+    expect(game.reveal()).toBeNull();
+    playToWin(game);
+    const revealed = game.reveal() ?? [];
+    const open = game.round.cells.flatMap((c, i) => (c.owner === null ? [i] : []));
+    expect(revealed.map((r) => r.cell)).toEqual(open);
+    for (const r of revealed) expect(game.answersForCell(r.cell)).toContain(r.championId);
+  });
+});
+
+describe("forfeit", () => {
+  it("gives the series to the opponent, even mid-round, and stops the clock", () => {
+    const game = start({ format: "bo3" });
+    expect(game.forfeit(0)).toMatchObject({ ok: true, changed: true });
+    expect(game.series).toMatchObject({ status: "finished", winner: 1, forfeitedBy: 0 });
+    expect(game.deadline).toBeNull();
+    expect(game.view(0, 2000).round?.deadline).toBeNull();
+    expect(game.tick(10 ** 9).changed).toBe(false);
+  });
+
+  it("refuses further moves and a second forfeit", () => {
+    const game = start();
+    game.forfeit(1);
+    expect(game.answer(game.round.turn, 0, rightFor(game, 0), 2000).ok).toBe(false);
+    expect(game.offerDraw(game.round.turn, 2000).ok).toBe(false);
+    expect(game.forfeit(0).ok).toBe(false);
+  });
+});
+
+describe("rematch", () => {
+  it("needs both players, then starts a new series with a new grid", () => {
+    const game = start();
+    playToWin(game);
+    const rows = game.round.rowIds;
+    expect(game.voteRematch(0, 3000, Math.random)).toMatchObject({ ok: true });
+    expect(game.view(1, 3000).rematch).toEqual([0]);
+    expect(game.series.status).toBe("finished");
+    game.voteRematch(0, 3000, Math.random);
+    expect(game.series.status).toBe("finished");
+
+    game.voteRematch(1, 3000, Math.random);
+    expect(game.series).toMatchObject({ status: "playing", roundsPlayed: 0, wins: [0, 0] });
+    expect(game.round.status).toBe("playing");
+    expect(game.round.rowIds).not.toEqual(rows);
+    expect(game.view(0, 3000).rematch).toEqual([]);
+  });
+
+  it("is refused while the series is on and after a forfeit", () => {
+    const game = start({ format: "bo3" });
+    expect(game.voteRematch(0, 2000, Math.random).ok).toBe(false);
+    game.forfeit(1);
+    expect(game.voteRematch(0, 2000, Math.random)).toMatchObject({
+      ok: false,
+      error: { message: "Nobody is left to play a rematch" },
+    });
+  });
+});
+
+function playToWin(game: Game) {
+  const winner = game.round.turn;
+  const used: string[] = [];
+  for (const cell of [0, 1, 2]) {
+    const champion = rightFor(game, cell, used);
+    used.push(champion);
+    game.answer(winner, cell, champion, 2000);
+    if (cell < 2) game.answer(game.round.turn, 8, wrongFor(game, 8), 2000);
+  }
+  return winner;
+}

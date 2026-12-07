@@ -59,12 +59,6 @@ describe("socket connections", () => {
     const socket = await client();
     expect(socket.connected).toBe(true);
   });
-
-  it("answers an event with no handler as not implemented", async () => {
-    const socket = await client();
-    const response = await send(socket, "game:forfeit", {});
-    expect(response).toMatchObject({ ok: false, error: { code: "not-implemented" } });
-  });
 });
 
 describe("payload validation", () => {

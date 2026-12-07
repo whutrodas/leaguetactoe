@@ -100,6 +100,7 @@ export function createApp(config: ServerConfig, options: AppOptions = {}): App {
     now: options.now,
     onClosed: game.close,
     onResumed: game.sendState,
+    onAbandoned: game.abandon,
     addressOf: config.trustProxy ? forwardedAddress : undefined,
   });
   const handlers: Handlers = { ...lobby.handlers, ...game.handlers, ...options.handlers };

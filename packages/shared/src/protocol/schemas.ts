@@ -137,6 +137,10 @@ export const GameStateSchema = z.strictObject({
   seat: SeatSchema,
   series: SeriesViewSchema,
   round: RoundViewSchema.nullable(),
+  /** Seats that asked for a rematch. The series restarts once both have. */
+  rematch: z.array(SeatSchema).max(2),
+  /** When the next round starts after one ended (server time, ms), else null. */
+  nextRoundAt: z.number().int().nullable(),
   /** Server clock (ms), so clients can fix their timers for clock drift. */
   serverTime: z.number().int(),
 });

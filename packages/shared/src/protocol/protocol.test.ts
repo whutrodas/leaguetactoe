@@ -73,6 +73,8 @@ describe("game state", () => {
       forfeitedBy: null,
     },
     round,
+    rematch: [],
+    nextRoundAt: null,
     serverTime: 1,
   };
 
