@@ -1,0 +1,8 @@
+{
+  "name": "leaguetactoe-deploy-tools",
+  "private": true,
+  "description": "CLIs the deploy workflow runs. Kept out of the npm workspaces so they don't slow every install or trip npm audit; Dependabot updates them.",
+  "devDependencies": {
+    "vercel": "68.7.0"
+  }
+}

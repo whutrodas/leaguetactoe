@@ -1,0 +1,83 @@
+name: Deploy
+
+# Every push to master runs the end-to-end test, then deploys the server to
+# Fly.io and the web app to Vercel. Nothing deploys unless the test passes.
+#
+# Needs these in the repository settings (see "Deploying" in the README):
+#   secrets:   FLY_API_TOKEN, VERCEL_TOKEN, VERCEL_ORG_ID, VERCEL_PROJECT_ID
+#   variables: SERVER_URL (public https URL of the Fly app, no trailing slash)
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+# Deploys never run at the same time and are never cancelled half way.
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  e2e:
+    uses: ./.github/workflows/e2e.yml
+
+  server:
+    needs: e2e
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      # Pinned to a commit, since this job holds the Fly token. Dependabot bumps
+      # the commit and the version comment together.
+      - uses: superfly/flyctl-actions/setup-flyctl@fc53c09e1bc3be6f54706524e3b82c4f462f77be # 1.5
+      # --ha=false: the server keeps games in memory, so it must stay on one machine.
+      - run: flyctl deploy --remote-only --ha=false
+        env:
+          FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+
+  web:
+    # Waits for the server so a new client never goes live against an old one.
+    needs: [e2e, server]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+      # VERCEL_TOKEN is set only on the steps that call Vercel, so dependency
+      # install scripts (npm ci here and inside `vercel build`) never see it.
+      # Pinned in .github/deploy-tools (Dependabot bumps it there).
+      VERCEL: ${{ github.workspace }}/.github/deploy-tools/node_modules/.bin/vercel
+      # The web app reads this at build time.
+      VITE_SERVER_URL: ${{ vars.SERVER_URL }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            .github/deploy-tools/package-lock.json
+
+      - name: Check the server URL is set
+        run: test -n "$VITE_SERVER_URL" || { echo "Set the SERVER_URL repository variable"; exit 1; }
+
+      - name: Install the Vercel CLI
+        run: npm ci --prefix .github/deploy-tools --ignore-scripts --no-audit --no-fund
+
+      - run: '"$VERCEL" pull --yes --environment=production'
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      - run: '"$VERCEL" build --prod'
+      - run: '"$VERCEL" deploy --prebuilt --prod'
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+
+      # The server is already live, so a failure here leaves it running with the
+      # previous client (see "Deploying" in the README).
+      - name: Flag a server/client mismatch
+        if: failure()
+        run: echo "::error title=Web deploy failed::The new server is live but production still serves the previous web app. Fix the cause and re-run this job."
