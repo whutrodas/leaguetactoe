@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 type Listener = (...args: unknown[]) => void;
 
@@ -8,6 +8,7 @@ const fake = vi.hoisted(() => {
   const answers: Record<string, unknown> = {};
   const sent: string[] = [];
   const socket = {
+    connected: false,
     on(event: string, listener: Listener) {
       listeners.set(event, listener);
       return socket;
@@ -26,7 +27,7 @@ const fake = vi.hoisted(() => {
 
 vi.mock("socket.io-client", () => ({ io: () => fake.socket }));
 
-const { enterLobby, getCurrentLobby, leaveLobby, onCurrentLobbyChange } =
+const { RESUME_RETRY_MS, enterLobby, getCurrentLobby, leaveLobby, onCurrentLobbyChange, request } =
   await import("./connection.js");
 const { lobbyStore } = await import("./lobbyStore.js");
 const { loadSession, saveSession } = await import("./session.js");
@@ -37,6 +38,7 @@ beforeEach(() => {
   localStorage.clear();
   lobbyStore.reset();
   fake.sent.length = 0;
+  fake.socket.connected = false;
   fake.listeners.get("disconnect")?.();
   fake.answers["lobby:create"] = { ok: true, data: { code: "ABC234", seat: 0, token: "t" } };
   fake.answers["lobby:leave"] = { ok: true };
@@ -86,12 +88,22 @@ describe("current lobby", () => {
 
 describe("reconnecting", () => {
   const reconnect = () => {
+    fake.socket.connected = false;
     fake.listeners.get("disconnect")?.();
+    fake.socket.connected = true;
     fake.listeners.get("connect")?.();
   };
+  const showLobby = () =>
+    fake.listeners.get("lobby:state")?.({
+      code: "ABC234",
+      status: "waiting",
+      settings: {},
+      players: [],
+    });
 
   beforeEach(() => {
-    // The first connect only marks the socket as connected before.
+    // Connect before a seat is saved, so only the reconnect below resumes.
+    fake.socket.connected = true;
     fake.listeners.get("connect")?.();
     saveSession({ code: "ABC234", seat: 0, token: "t" });
   });
@@ -104,22 +116,72 @@ describe("reconnecting", () => {
   });
 
   it("tells the player when the seat is gone", async () => {
+    showLobby();
     fake.answers["session:resume"] = {
       ok: false,
       error: { code: "lobby-not-found", message: "x" },
     };
     reconnect();
     await vi.waitFor(() =>
-      expect(lobbyStore.getSnapshot().closed).toEqual({ code: "", reason: "gone" }),
+      expect(lobbyStore.getSnapshot().closed).toEqual({ code: "ABC234", reason: "gone" }),
     );
     expect(loadSession()).toBeNull();
   });
 
-  it("keeps the seat when the server can't be reached", async () => {
-    fake.answers["session:resume"] = undefined;
+  it("just forgets a gone seat when no lobby is on screen", async () => {
+    fake.answers["session:resume"] = {
+      ok: false,
+      error: { code: "lobby-not-found", message: "x" },
+    };
     reconnect();
-    await Promise.resolve();
+    await vi.waitFor(() => expect(loadSession()).toBeNull());
     expect(lobbyStore.getSnapshot().closed).toBeNull();
-    expect(loadSession()).not.toBeNull();
+  });
+
+  describe("when the server doesn't answer", () => {
+    beforeEach(() => {
+      vi.useFakeTimers();
+    });
+    afterEach(() => {
+      vi.useRealTimers();
+    });
+
+    it("keeps the seat and asks again while connected", async () => {
+      showLobby();
+      fake.answers["session:resume"] = undefined;
+      reconnect();
+      await vi.advanceTimersByTimeAsync(0);
+      expect(lobbyStore.getSnapshot().closed).toBeNull();
+      expect(loadSession()).not.toBeNull();
+      expect(fake.sent.filter((e) => e === "session:resume")).toHaveLength(1);
+
+      fake.answers["session:resume"] = { ok: true, data: { code: "ABC234", seat: 0, token: "t" } };
+      await vi.advanceTimersByTimeAsync(RESUME_RETRY_MS);
+      expect(fake.sent.filter((e) => e === "session:resume")).toHaveLength(2);
+      expect(getCurrentLobby()).toBe("ABC234");
+    });
+
+    it("stops asking once the connection drops", async () => {
+      fake.answers["session:resume"] = undefined;
+      reconnect();
+      await vi.advanceTimersByTimeAsync(0);
+      fake.socket.connected = false;
+      fake.listeners.get("disconnect")?.();
+      await vi.advanceTimersByTimeAsync(RESUME_RETRY_MS * 3);
+      expect(fake.sent.filter((e) => e === "session:resume")).toHaveLength(1);
+    });
+  });
+});
+
+describe("taking a seat back", () => {
+  it("sends one request when two callers ask at once", async () => {
+    fake.answers["session:resume"] = { ok: true, data: { code: "ABC234", seat: 0, token: "t" } };
+    const payload = { code: "ABC234", token: "t" };
+    const [a, b] = await Promise.all([
+      request("session:resume", payload),
+      request("session:resume", payload),
+    ]);
+    expect(a).toEqual(b);
+    expect(fake.sent.filter((e) => e === "session:resume")).toHaveLength(1);
   });
 });

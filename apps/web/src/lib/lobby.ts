@@ -7,11 +7,15 @@ import { loadSession } from "./session.js";
 export const useLobbySnapshot = (): LobbySnapshot =>
   useSyncExternalStore(lobbyStore.subscribe, lobbyStore.getSnapshot);
 
-/** Takes the saved seat back, for example after a page refresh. */
-export function resumeSavedSession(code: string) {
+/**
+ * Takes the saved seat back, for example after a page refresh. A seat saved
+ * for another lobby is taken back too: the player leaves it before joining a
+ * new one, as they would without the refresh.
+ */
+export function resumeSavedSession() {
   const session = loadSession();
-  if (!session || session.code !== code) return Promise.resolve(null);
-  return request("session:resume", { code, token: session.token });
+  if (!session) return Promise.resolve(null);
+  return request("session:resume", { code: session.code, token: session.token });
 }
 
 export const updateSettings = (settings: LobbySettings) => request("lobby:settings", { settings });

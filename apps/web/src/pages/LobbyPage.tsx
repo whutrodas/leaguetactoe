@@ -67,12 +67,48 @@ function JoinForm({ code }: { code: string }) {
   );
 }
 
+/** Opening a lobby link while seated in another: leave that one first. */
+function InOtherLobby({ current }: { current: string }) {
+  const { t } = useTranslation();
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const leave = async () => {
+    setError(null);
+    setBusy(true);
+    const response = await leaveLobby();
+    setBusy(false);
+    // On success the store forgets the lobby and this page offers to join.
+    if (response.ok || response.error.code === "not-in-lobby") return;
+    const message = "message" in response.error ? response.error.message : undefined;
+    setError(t(errorKey(response.error.code), { defaultValue: message ?? t("errors.generic") }));
+  };
+
+  return (
+    <section className="card">
+      <p>{t("lobby.elsewhere", { code: current })}</p>
+      <p>
+        <Link to={`/l/${current}`}>{t("lobby.goThere", { code: current })}</Link>
+      </p>
+      <button type="button" disabled={busy} onClick={() => void leave()}>
+        {busy ? t("home.leaving") : t("lobby.leave")}
+      </button>
+      {error && (
+        <p role="alert" className="error">
+          {error}
+        </p>
+      )}
+    </section>
+  );
+}
+
 /** What to show while there is no lobby yet. */
 type Entry = "resuming" | "offline" | "name";
 
 export function LobbyPage() {
   const { t } = useTranslation();
-  const { code = "" } = useParams();
+  // Codes are upper case; a link typed in lower case still opens the lobby.
+  const code = (useParams().code ?? "").toUpperCase();
   const { lobby, seated, closed } = useLobbySnapshot();
   const inThisLobby = lobby?.code === code;
   const [entry, setEntry] = useState<Entry>("resuming");
@@ -82,7 +118,7 @@ export function LobbyPage() {
   useEffect(() => {
     if (lobby) return;
     let current = true;
-    void resumeSavedSession(code).then((response) => {
+    void resumeSavedSession().then((response) => {
       if (!current || response?.ok) return;
       // Server unreachable (or still waking up): keep the seat and offer a retry.
       if (response?.error.code === "network") return setEntry("offline");
@@ -104,19 +140,7 @@ export function LobbyPage() {
     );
   }
 
-  if (lobby && !inThisLobby) {
-    return (
-      <section className="card">
-        <p>{t("lobby.elsewhere", { code: lobby.code })}</p>
-        <p>
-          <Link to={`/l/${lobby.code}`}>{t("lobby.goThere", { code: lobby.code })}</Link>
-        </p>
-        <button type="button" onClick={() => void leaveLobby()}>
-          {t("lobby.leave")}
-        </button>
-      </section>
-    );
-  }
+  if (lobby && !inThisLobby) return <InOtherLobby current={lobby.code} />;
 
   if (lobby && inThisLobby) {
     if (lobby.status !== "waiting") {
