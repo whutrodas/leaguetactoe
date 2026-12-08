@@ -12,14 +12,6 @@ import {
 } from "../pro-play/index.js";
 import { ChampionSchema, type Category, type Champion } from "../schema/index.js";
 
-/**
- * The release year isn't in the datasets yet: it comes from the wiki champion
- * data in #72. Until then every champion gets this placeholder, and the
- * release-year categories (`year:*`) are left out of the game, so nothing
- * reads it. Remove both once #72 lands.
- */
-export const PLACEHOLDER_RELEASE_YEAR = 2009;
-
 /** The text of every dataset file in `packages/data/data`. */
 export interface DatasetFiles {
   ddragonJson: string;
@@ -62,13 +54,12 @@ export function buildGameData(files: DatasetFiles): GameData {
   const champions = ddragon.champions.map(({ key: _key, ...champion }) =>
     ChampionSchema.parse({
       ...champion,
-      releaseYear: PLACEHOLDER_RELEASE_YEAR,
       tags: tagSets.flatMap((tags) => tags[champion.id] ?? []),
     }),
   );
 
   const categories: Category[] = [
-    ...ATTRIBUTE_CATEGORIES.filter((category) => !category.id.startsWith("year:")),
+    ...ATTRIBUTE_CATEGORIES,
     ...REGION_CATEGORIES,
     ...POSITION_CATEGORIES,
     ...KIT_CATEGORIES,

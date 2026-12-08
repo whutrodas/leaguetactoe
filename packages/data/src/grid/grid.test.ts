@@ -76,7 +76,6 @@ function world(bases: Record<number, CategoryFamily>) {
       roles: ["Mage"],
       resource: "Mana",
       attackRange: 550,
-      releaseYear: 2011,
       icon: `Champ${i}.png`,
       tags: Object.keys(bases).map((base) => `mod:${base}-${i % Number(base)}`),
     }),
@@ -296,16 +295,14 @@ describe("generateGrid on the real data", () => {
     skinTags(skinDataset),
     proPlayTags(proDataset, proPlayers),
   ];
-  // Release years come later with the wiki data (#72), so year categories are left out here.
   const champions = ddragon.champions.map((c) =>
     ChampionSchema.parse({
       ...c,
-      releaseYear: 2011,
       tags: tagSets.flatMap((tags) => tags[c.id] ?? []),
     }),
   );
   const categories = [
-    ...ATTRIBUTE_CATEGORIES.filter((c) => !c.id.startsWith("year:")),
+    ...ATTRIBUTE_CATEGORIES,
     ...REGION_CATEGORIES,
     ...POSITION_CATEGORIES,
     ...KIT_CATEGORIES,

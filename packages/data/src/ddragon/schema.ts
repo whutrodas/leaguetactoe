@@ -29,9 +29,8 @@ export const DdragonNamesFileSchema = z.object({
 });
 
 /**
- * A champion as fetched from Data Dragon. It has no release year (Data Dragon
- * doesn't provide one) and no curated tags; those get merged in later to make
- * a full Champion.
+ * A champion as fetched from Data Dragon. It has no curated tags; those get merged
+ * in later to make a full Champion.
  */
 export const FetchedChampionSchema = z.object({
   id: z.string().min(1),

@@ -67,7 +67,6 @@ describe("curated-tags.yaml", () => {
       roles: ["Mage"],
       resource: "Mana",
       attackRange: 550,
-      releaseYear: 2011,
       icon: `${id}.png`,
       tags: tags[id],
     });
@@ -89,7 +88,6 @@ describe("region and position categories", () => {
     roles: ["Fighter"],
     resource: "Manaless",
     attackRange: 175,
-    releaseYear: 2010,
     icon: "Garen.png",
     tags: ["region:demacia", "position:top"],
   });

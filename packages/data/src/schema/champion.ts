@@ -48,7 +48,6 @@ export const ChampionSchema = z.object({
   resource: z.string().min(1),
   /** Basic attack range; <= 200 is treated as melee by the range categories. */
   attackRange: z.number().int().positive(),
-  releaseYear: z.number().int().min(2009).max(2100),
   /** Icon file name from Data Dragon, e.g. "Ahri.png". */
   icon: z.string().min(1),
   tags: z.array(ChampionTagSchema).default([]),

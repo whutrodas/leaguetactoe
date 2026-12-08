@@ -103,7 +103,6 @@ A normal run only asks Leaguepedia for data once a new Worlds has finished, so i
 - Champion data and icons come from Riot's [Data Dragon](https://developer.riotgames.com/docs/lol#data-dragon).
 - Skin and skin line data comes from [CommunityDragon](https://www.communitydragon.org/).
 - Pro play data comes from [Leaguepedia](https://lol.fandom.com/), which is available under the [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) licence: Worlds finals are fetched from it, and player champion pools start from it and are then edited by hand.
-- Champion release dates and positions will come from the [League of Legends Wiki](https://wiki.leagueoflegends.com/), which is available under the [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) licence, once that data is added.
 
 ## Legal
 

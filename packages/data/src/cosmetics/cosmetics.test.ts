@@ -256,7 +256,6 @@ describe("skin tags and categories", () => {
       roles: ["Mage"],
       resource: "Mana",
       attackRange: 550,
-      releaseYear: 2011,
       icon: "Ahri.png",
       tags: ["skin:big"],
     });
@@ -312,7 +311,6 @@ describe("skin-lines.json", () => {
         roles: ["Mage"],
         resource: "Mana",
         attackRange: 550,
-        releaseYear: 2011,
         icon: `${id}.png`,
         tags: tags[id] ?? [],
       }),
