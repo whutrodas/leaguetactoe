@@ -98,6 +98,30 @@ npm run refresh:data -w @leaguetactoe/data
 
 A normal run only asks Leaguepedia for data once a new Worlds has finished, so it is quick. Leaguepedia rate-limits hard, so fetching all of its data again with `npm run fetch:pro-play -w @leaguetactoe/data -- --refresh` takes a few minutes. The refresh doesn't touch the hand-curated files (`curated-tags.yaml`, `kit-tags.yaml`, `lore-tags.yaml`, `pro-players.yaml`); edit those by hand.
 
+## Deploying
+
+Every push to `master` runs the end-to-end test (`e2e.yml`) and, only if it passes, deploys the server to [Fly.io](https://fly.io) and the web app to [Vercel](https://vercel.com) (`deploy.yml`).
+
+The server keeps lobbies and games in memory, so Fly must run **one machine** (`fly.toml` keeps it always on). Without `REDIS_URL`, every deploy or restart ends the games in progress.
+
+The server deploys first and the web app only after it. If the web deploy then fails, production runs the new server with the previous web app until the job is re-run, and open tabs keep the old client until they reload. So a server change must still work with the previous web app for one deploy: add a new event or field before removing the old one.
+
+One-time setup:
+
+1. **Server.** Install `flyctl` and set `app` (your app name) and `primary_region` in `fly.toml`. Then, from the repository root:
+
+   ```sh
+   flyctl apps create <app-name>          # the same name as in fly.toml
+   flyctl secrets set CORS_ORIGINS=https://<your-web-domain> --app <app-name>
+   flyctl deploy --ha=false              # one machine only, never two
+   ```
+
+   Optionally add `REDIS_URL` as a secret so deploys don't end games.
+
+2. **Web.** Create a Vercel project for this repository (framework preset "Other"; `vercel.json` sets the build). Take the org and project ids from `.vercel/project.json` after running `npx vercel link` once. Its domain is the `CORS_ORIGINS` value above. `vercel.json` turns off Vercel's own Git deployments, so only `deploy.yml` deploys, after the test passes.
+
+3. **GitHub.** In the repository settings add the secrets `FLY_API_TOKEN` (`flyctl tokens create deploy`), `VERCEL_TOKEN`, `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID`, and the variable `SERVER_URL` (for example `https://<app-name>.fly.dev`). The web app is built with `VITE_SERVER_URL` set to it.
+
 ## Credits
 
 - Champion data and icons come from Riot's [Data Dragon](https://developer.riotgames.com/docs/lol#data-dragon).

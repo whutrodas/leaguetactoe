@@ -18,9 +18,12 @@ on:
   workflow_call:
   workflow_dispatch:
 
+# A new push to a pull request cancels its older run. Called from Deploy,
+# github.workflow is "Deploy", so the group is separate and a manual E2E run on
+# master can't cancel a deploy's test; nothing outside pull requests is cancelled.
 concurrency:
-  group: e2e-${{ github.ref }}
-  cancel-in-progress: true
+  group: e2e-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
