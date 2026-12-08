@@ -2,7 +2,7 @@ import type { Champion, LocalizedName } from "../schema/index.js";
 
 /**
  * A champion as a client may see it: enough to search by name and show an
- * icon. No tags, release year or anything else that would reveal which
+ * icon. No tags or anything else that would reveal which
  * categories a champion belongs to.
  */
 export interface ClientChampion {

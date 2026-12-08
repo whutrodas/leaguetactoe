@@ -43,7 +43,6 @@ describe("lore-tags.yaml", () => {
       roles: ["Mage"],
       resource: "Mana",
       attackRange: 550,
-      releaseYear: 2011,
       icon: `${id}.png`,
       tags: tags[id] ?? [],
     });

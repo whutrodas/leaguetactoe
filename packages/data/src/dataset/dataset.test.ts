@@ -14,10 +14,9 @@ describe("loadGameData", () => {
     expect([...families].sort()).toEqual([...CATEGORY_FAMILIES].sort());
   });
 
-  it("has unique category ids and leaves out the release-year categories until #72", () => {
+  it("has unique category ids", () => {
     const ids = data.categories.map((c) => c.id);
     expect(new Set(ids).size).toBe(ids.length);
-    expect(ids.some((id) => id.startsWith("year:"))).toBe(false);
   });
 
   it("gives every category at least one champion", () => {
@@ -41,10 +40,9 @@ describe("toClientChampions", () => {
     }
   });
 
-  it("leaks no category membership: no tags, years or category ids anywhere", () => {
+  it("leaks no category membership: no tags or category ids anywhere", () => {
     const json = JSON.stringify(list);
     expect(json).not.toContain("tags");
-    expect(json).not.toContain("releaseYear");
     expect(json).not.toContain("region:");
     expect(json).not.toContain("skin:");
     expect(json).not.toContain("kit:");

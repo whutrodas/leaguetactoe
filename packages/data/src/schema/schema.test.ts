@@ -16,7 +16,6 @@ const ahri = {
   roles: ["Mage", "Assassin"],
   resource: "Mana",
   attackRange: 550,
-  releaseYear: 2011,
   icon: "Ahri.png",
   tags: ["region:ionia"],
 };
@@ -54,10 +53,6 @@ describe("ChampionSchema", () => {
 
   it("rejects malformed tags", () => {
     expect(ChampionSchema.safeParse({ ...ahri, tags: ["Ionia"] }).success).toBe(false);
-  });
-
-  it("rejects an impossible release year", () => {
-    expect(ChampionSchema.safeParse({ ...ahri, releaseYear: 1999 }).success).toBe(false);
   });
 });
 

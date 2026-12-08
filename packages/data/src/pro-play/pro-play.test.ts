@@ -522,7 +522,6 @@ describe("pro-play tags and categories", () => {
       roles: ["Mage"],
       resource: "Mana",
       attackRange: 550,
-      releaseYear: 2011,
       icon: "Ahri.png",
       tags: proPlayTags(dataset, players).Ahri,
     });
@@ -578,7 +577,6 @@ describe("pro-players.yaml and pro-play.json", () => {
         roles: ["Mage"],
         resource: "Mana",
         attackRange: 550,
-        releaseYear: 2011,
         icon: `${id}.png`,
         tags: tags[id] ?? [],
       }),
