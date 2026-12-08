@@ -12,7 +12,7 @@ const clients: Client[] = [];
 
 async function start(handlers: Handlers = {}) {
   app = createApp(
-    { port: 0, host: "127.0.0.1", corsOrigins: ["*"], trustProxy: false },
+    { port: 0, host: "127.0.0.1", corsOrigins: ["*"], trustProxy: false, createLimit: 5 },
     { handlers },
   );
   port = await app.listen();

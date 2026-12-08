@@ -22,7 +22,13 @@ const clients: Client[] = [];
 beforeEach(async () => {
   time = 1_000_000;
   app = createApp(
-    { port: 0, host: "127.0.0.1", corsOrigins: ["*"], trustProxy: false },
+    {
+      port: 0,
+      host: "127.0.0.1",
+      corsOrigins: ["*"],
+      trustProxy: false,
+      createLimit: CREATE_LIMIT,
+    },
     { now: () => time },
   );
   port = await app.listen();
@@ -321,10 +327,34 @@ describe("rate limits", () => {
     expect(await send(socket, "lobby:create", { playerName: "Late" })).toMatchObject({ ok: true });
   });
 
+  it("uses the configured lobby creation limit", async () => {
+    await app.close();
+    app = createApp(
+      { port: 0, host: "127.0.0.1", corsOrigins: ["*"], trustProxy: false, createLimit: 2 },
+      { now: () => time },
+    );
+    port = await app.listen();
+    for (let i = 0; i < 2; i++) {
+      const socket = await client();
+      await create(socket, `P${i}`);
+    }
+    const socket = await client();
+    expect(await send(socket, "lobby:create", { playerName: "Late" })).toMatchObject({
+      ok: false,
+      error: { code: "rate-limited" },
+    });
+  });
+
   it("can't be dodged by faking the start of X-Forwarded-For behind a proxy", async () => {
     await app.close();
     app = createApp(
-      { port: 0, host: "127.0.0.1", corsOrigins: ["*"], trustProxy: true },
+      {
+        port: 0,
+        host: "127.0.0.1",
+        corsOrigins: ["*"],
+        trustProxy: true,
+        createLimit: CREATE_LIMIT,
+      },
       { now: () => time },
     );
     port = await app.listen();

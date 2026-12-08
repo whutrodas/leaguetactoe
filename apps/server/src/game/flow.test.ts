@@ -59,7 +59,7 @@ beforeEach(async () => {
     return n / 2147483647;
   };
   app = createApp(
-    { port: 0, host: "127.0.0.1", corsOrigins: ["*"], trustProxy: false },
+    { port: 0, host: "127.0.0.1", corsOrigins: ["*"], trustProxy: false, createLimit: 5 },
     { now: () => time, random, scheduler, data: indexed },
   );
   port = await app.listen();
@@ -204,7 +204,7 @@ describe("starting a game", () => {
       categories: indexed.data.categories.slice(0, 12),
     });
     app = createApp(
-      { port: 0, host: "127.0.0.1", corsOrigins: ["*"], trustProxy: false },
+      { port: 0, host: "127.0.0.1", corsOrigins: ["*"], trustProxy: false, createLimit: 5 },
       { now: () => time, scheduler, data: tiny },
     );
     port = await app.listen();

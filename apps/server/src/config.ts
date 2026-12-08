@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { CREATE_LIMIT } from "./lobby/handlers.js";
 
 /**
  * Server settings, read from environment variables:
@@ -11,12 +12,15 @@ import { z } from "zod";
  *   client address is the last `X-Forwarded-For` entry, the one that proxy added
  *   (used for the lobby creation limit). Leave it off otherwise: clients write
  *   the rest of the header and can fake it. More than one proxy needs a change.
+ * - `LOBBY_CREATE_LIMIT`: lobbies one address can create in a minute. Default 5.
+ *   The E2E test raises it so repeated runs against one server don't hit it.
  */
 const ConfigSchema = z.object({
   port: z.number().int().min(0).max(65535),
   host: z.string().min(1),
   corsOrigins: z.array(z.string().min(1)).min(1),
   trustProxy: z.boolean(),
+  createLimit: z.number().int().min(1),
 });
 export type ServerConfig = z.infer<typeof ConfigSchema>;
 
@@ -47,6 +51,16 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): ServerConfig {
     problems.push(`TRUST_PROXY must be true or false, got "${rawProxy}"`);
   }
 
+  const rawCreateLimit = env.LOBBY_CREATE_LIMIT?.trim();
+  let createLimit = CREATE_LIMIT;
+  if (rawCreateLimit) {
+    createLimit = Number(rawCreateLimit);
+    if (!/^\d+$/.test(rawCreateLimit) || createLimit < 1)
+      problems.push(
+        `LOBBY_CREATE_LIMIT must be a whole number of 1 or more, got "${rawCreateLimit}"`,
+      );
+  }
+
   if (corsOrigins.length === 0) problems.push("CORS_ORIGINS has no origins");
 
   if (problems.length > 0) throw new Error(`Invalid server config: ${problems.join("; ")}`);
@@ -55,5 +69,6 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): ServerConfig {
     host: env.HOST?.trim() || "0.0.0.0",
     corsOrigins,
     trustProxy: rawProxy === "true",
+    createLimit,
   });
 }
