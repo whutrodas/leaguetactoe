@@ -4,8 +4,13 @@ import type { GameServer } from "../app.js";
 import { RateLimiter } from "./rate-limit.js";
 import type { Lobby, LobbyStore } from "./store.js";
 
-/** Lobbies one IP address can create in a minute. */
-export const CREATE_LIMIT = 5;
+/**
+ * Lobbies one IP address can create in a minute, unless `LOBBY_CREATE_LIMIT`
+ * says otherwise. Schools, offices and mobile carriers put many players behind
+ * one address, so this leaves room for several hosts; each socket is still held
+ * to `EVENT_LIMIT`.
+ */
+export const CREATE_LIMIT = 20;
 export const CREATE_WINDOW_MS = 60_000;
 
 /** Events one socket can send in 10 seconds. */
@@ -14,21 +19,34 @@ export const EVENT_WINDOW_MS = 10_000;
 
 export const roomOf = (code: string) => `lobby:${code}`;
 
-/**
- * The client address behind one reverse proxy. The proxy adds the address it
- * saw to the END of `X-Forwarded-For`; anything before it was written by the
- * client and can be faked, so only the last entry is trusted. Falls back to the
- * socket's own address when the header is missing or empty.
- */
-export function forwardedAddress(socket: GameSocket): string {
+/** The sockets on this server that are in a lobby's room. */
+export function socketsIn(io: GameServer, code: string): GameSocket[] {
+  const ids = io.sockets.adapter.rooms.get(roomOf(code)) ?? new Set<string>();
+  return [...ids]
+    .map((id) => io.sockets.sockets.get(id))
+    .filter((socket): socket is GameSocket => socket !== undefined);
+}
+
+/** The entries of a socket's `X-Forwarded-For` header, oldest first. */
+export function forwardedFor(socket: GameSocket): string[] {
   const header = socket.handshake.headers["x-forwarded-for"];
   const joined = Array.isArray(header) ? header.join(",") : (header ?? "");
-  const last = joined
+  return joined
     .split(",")
     .map((entry) => entry.trim())
-    .filter(Boolean)
-    .at(-1);
-  return last ?? socket.handshake.address;
+    .filter(Boolean);
+}
+
+/**
+ * The client address behind `proxies` reverse proxies. Each proxy adds the
+ * address it saw to the END of `X-Forwarded-For`, so the entry `proxies` from
+ * the end was added by the outermost proxy; anything before it was written by
+ * the client and can be faked. Falls back to the socket's own address when the
+ * header has fewer entries than that.
+ */
+export function forwardedAddress(socket: GameSocket, proxies = 1): string {
+  const entries = forwardedFor(socket);
+  return entries.at(-proxies) ?? socket.handshake.address;
 }
 
 export interface LobbyModuleOptions {
@@ -43,7 +61,22 @@ export interface LobbyModuleOptions {
   onAbandoned?: (code: string, seat: Seat) => void;
   /** Lobbies one address can create in a minute. Default `CREATE_LIMIT`. */
   createLimit?: number;
+  /** Called after any change to a lobby, for example to save it. */
+  onChanged?: (code: string) => void;
+  /**
+   * Brings back a lobby saved before a restart, if there is one. Called when a
+   * player joins or resumes a code this server doesn't know.
+   */
+  load?: (code: string) => Promise<void>;
+  /**
+   * Claims a code for a new lobby where lobbies are saved, resolving false when
+   * a saved lobby already uses it. Called before a lobby is created.
+   */
+  reserve?: (code: string) => Promise<boolean>;
 }
+
+/** Codes tried before giving up when each one is already reserved. */
+const RESERVE_TRIES = 5;
 
 /**
  * Connects the lobby rules to sockets: lobby events, broadcasts, the
@@ -61,6 +94,7 @@ export function createLobbyModule(
 
   const broadcastState = (lobby: Lobby) => {
     io.to(roomOf(lobby.code)).emit("lobby:state", store.toState(lobby) satisfies LobbyState);
+    options.onChanged?.(lobby.code);
   };
 
   const enter = (socket: GameSocket, lobby: Lobby, seat: 0 | 1) => {
@@ -72,22 +106,36 @@ export function createLobbyModule(
   const closeRoom = (code: string, reason: "idle" | "host-left") => {
     options.onClosed?.(code);
     io.to(roomOf(code)).emit("lobby:closed", { reason });
-    io.in(roomOf(code)).socketsLeave(roomOf(code));
-    for (const socket of io.sockets.sockets.values()) {
-      if (socket.data.code === code) {
-        socket.data.code = undefined;
-        socket.data.seat = undefined;
-      }
+    // Only the lobby's own sockets, found through its room: looping over every
+    // socket on the server froze it for seconds when thousands of lobbies closed.
+    for (const socket of socketsIn(io, code)) {
+      socket.data.code = undefined;
+      socket.data.seat = undefined;
     }
+    io.in(roomOf(code)).socketsLeave(roomOf(code));
   };
 
   const handlers: Handlers = {
-    "lobby:create": (socket, { playerName, settings }) => {
+    "lobby:create": async (socket, { playerName, settings }) => {
       if (socket.data.code) return fail("illegal-action", "Leave your current lobby first");
       if (!createLimiter.allow(addressOf(socket), now())) {
         return fail("rate-limited", "You are creating lobbies too fast, wait a moment");
       }
-      const created = store.create(playerName, settings);
+      let code: string | undefined;
+      if (options.reserve) {
+        for (let tries = 0; tries < RESERVE_TRIES && code === undefined; tries++) {
+          const candidate = store.newCode();
+          if (candidate && (await options.reserve(candidate))) code = candidate;
+        }
+        if (code === undefined) {
+          return fail("rate-limited", "Too many lobbies right now, try again shortly");
+        }
+        // Same as when joining: a socket that dropped meanwhile gets no lobby.
+        // Its reserved code expires on its own.
+        if (socket.disconnected) return fail("illegal-action", "Disconnected");
+        if (socket.data.code) return fail("illegal-action", "Leave your current lobby first");
+      }
+      const created = store.create(playerName, settings, code);
       if (!created.ok) return created;
       enter(socket, created.lobby, 0);
       broadcastState(created.lobby);
@@ -97,7 +145,15 @@ export function createLobbyModule(
       };
     },
 
-    "lobby:join": (socket, { code, playerName }) => {
+    "lobby:join": async (socket, { code, playerName }) => {
+      if (socket.data.code) return fail("illegal-action", "Leave your current lobby first");
+      if (!store.get(code)) {
+        await options.load?.(code);
+        // The socket can drop while the lobby loads. Its disconnect found no
+        // lobby to mark it away in, so taking the seat now would leave the
+        // player counted as connected for good.
+        if (socket.disconnected) return fail("illegal-action", "Disconnected");
+      }
       if (socket.data.code) return fail("illegal-action", "Leave your current lobby first");
       const joined = store.join(code, playerName);
       if (!joined.ok) return joined;
@@ -137,7 +193,15 @@ export function createLobbyModule(
       return { ok: true };
     },
 
-    "session:resume": (socket, { code, token }) => {
+    "session:resume": async (socket, { code, token }) => {
+      if (socket.data.code) return fail("illegal-action", "Leave your current lobby first");
+      if (!store.get(code)) {
+        await options.load?.(code);
+        // The socket can drop while the lobby loads. Its disconnect found no
+        // lobby to mark it away in, so taking the seat now would leave the
+        // player counted as connected for good.
+        if (socket.disconnected) return fail("illegal-action", "Disconnected");
+      }
       if (socket.data.code) return fail("illegal-action", "Leave your current lobby first");
       const resumed = store.resume(code, token);
       if (!resumed.ok) return resumed;
@@ -145,8 +209,8 @@ export function createLobbyModule(
       // A refresh can reach the server before it noticed the old connection
       // dropped. The new connection takes over; the old one is detached first
       // so its disconnect doesn't mark the player as away again.
-      for (const other of io.sockets.sockets.values()) {
-        if (other.id !== socket.id && other.data.code === code && other.data.seat === player.seat) {
+      for (const other of socketsIn(io, code)) {
+        if (other.id !== socket.id && other.data.seat === player.seat) {
           other.data.code = undefined;
           other.data.seat = undefined;
           other.disconnect(true);

@@ -1,6 +1,6 @@
 import { DEFAULT_LOBBY_SETTINGS, type LobbySettings } from "@leaguetactoe/shared";
 import { describe, expect, it } from "vitest";
-import { LOBBY_IDLE_MS, LobbyStore } from "./store.js";
+import { LOBBY_IDLE_MS, LobbyStore, PLAYING_IDLE_MS, WAITING_IDLE_MS } from "./store.js";
 
 function setup() {
   let time = 1000;
@@ -168,25 +168,87 @@ describe("settings", () => {
 });
 
 describe("idle expiry", () => {
-  it("removes a lobby after 2 minutes without activity", () => {
+  it("gives a waiting lobby 10 minutes, so a friend has time to open the link", () => {
     const { store, advance } = setup();
     const created = store.create("Ana");
     if (!created.ok) throw new Error("rejected");
-    advance(LOBBY_IDLE_MS - 1);
+    advance(WAITING_IDLE_MS - 1);
     expect(store.expireIdle()).toEqual([]);
     advance(1);
     expect(store.expireIdle().map((l) => l.code)).toEqual([created.lobby.code]);
     expect(store.size).toBe(0);
   });
 
+  it("removes a finished lobby after 2 minutes without activity", () => {
+    const { store, advance } = setup();
+    const created = store.create("Ana");
+    if (!created.ok) throw new Error("rejected");
+    store.setStatus(created.lobby.code, "finished");
+    advance(LOBBY_IDLE_MS - 1);
+    expect(store.expireIdle()).toEqual([]);
+    advance(1);
+    expect(store.expireIdle().map((l) => l.code)).toEqual([created.lobby.code]);
+  });
+
   it("restarts the timer on activity", () => {
     const { store, advance } = setup();
     const created = store.create("Ana");
     if (!created.ok) throw new Error("rejected");
-    advance(LOBBY_IDLE_MS - 1);
+    advance(WAITING_IDLE_MS - 1);
     store.touch(created.lobby.code);
-    advance(LOBBY_IDLE_MS - 1);
+    advance(WAITING_IDLE_MS - 1);
     expect(store.expireIdle()).toEqual([]);
+  });
+
+  it("keeps a running game with a player connected for 30 minutes without activity", () => {
+    const { store, advance } = setup();
+    const created = store.create("Ana");
+    if (!created.ok) throw new Error("rejected");
+    const { code } = created.lobby;
+    store.join(code, "Bo");
+    store.setStatus(code, "playing");
+    store.setConnected(code, 0, false);
+    advance(LOBBY_IDLE_MS * 5);
+    expect(store.expireIdle()).toEqual([]);
+    store.setConnected(code, 1, false);
+    expect(store.expireIdle().map((l) => l.code)).toEqual([code]);
+  });
+
+  it("ends a running game left open in a forgotten tab", () => {
+    const { store, advance } = setup();
+    const created = store.create("Ana");
+    if (!created.ok) throw new Error("rejected");
+    const { code } = created.lobby;
+    store.join(code, "Bo");
+    store.setStatus(code, "playing");
+    advance(PLAYING_IDLE_MS - 1);
+    expect(store.expireIdle()).toEqual([]);
+    advance(1);
+    expect(store.expireIdle().map((l) => l.code)).toEqual([code]);
+  });
+});
+
+describe("restore", () => {
+  it("puts a saved lobby back with nobody connected and fresh timers", () => {
+    const { store } = setup();
+    const created = store.create("Ana");
+    if (!created.ok) throw new Error("rejected");
+    const saved = structuredClone(created.lobby);
+    const other = setup();
+    other.advance(5000);
+    const restored = other.store.restore(saved);
+    expect(restored?.players).toEqual([
+      expect.objectContaining({ name: "Ana", connected: false, disconnectedAt: 6000 }),
+    ]);
+    expect(restored?.lastActivity).toBe(6000);
+    expect(other.store.resume(saved.code, created.player.token)).toMatchObject({ ok: true });
+  });
+
+  it("refuses a code that is already in use", () => {
+    const { store } = setup();
+    const created = store.create("Ana");
+    if (!created.ok) throw new Error("rejected");
+    expect(store.restore(structuredClone(created.lobby))).toBeUndefined();
   });
 });
 

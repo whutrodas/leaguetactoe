@@ -59,11 +59,30 @@ npm run dev -w @leaguetactoe/server   # http://localhost:3001
 npm run dev -w @leaguetactoe/web      # http://localhost:5173
 ```
 
-The web app talks to `http://localhost:3001` unless `VITE_SERVER_URL` says otherwise. The server only accepts the web origins listed in `CORS_ORIGINS` (default `http://localhost:5173`), and lets one address create `LOBBY_CREATE_LIMIT` lobbies a minute (default 5).
+The web app talks to `http://localhost:3001` unless `VITE_SERVER_URL` says otherwise. The server only accepts the web origins listed in `CORS_ORIGINS` (default `http://localhost:5173`). Other server settings are listed below.
 
 ### End-to-end test
 
 `npm run e2e` starts the built server on port 3101 and its own build of the web app on port 5174 (in `apps/web/dist-e2e`, so your `apps/web/dist` is left alone), and has two browsers create a lobby, join it and play a Bo1 to a win. Run `npm run build` first for the server, and `npx playwright install chromium` once (from `apps/e2e`) to download the browser. It is not part of `npm test`, because it needs the browser and the build. In CI it is its own workflow (`e2e.yml`): it runs on pull requests that touch the web app, server, shared package, game data or lockfile, and the deploy workflow will run it before deploying.
+
+### Server settings
+
+The server reads these environment variables:
+
+| Variable             | Default                 | What it does                                                                                                                                                  |
+| -------------------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `PORT`               | `3001`                  | Port to listen on                                                                                                                                             |
+| `HOST`               | `0.0.0.0`               | Address to bind                                                                                                                                               |
+| `CORS_ORIGINS`       | `http://localhost:5173` | Comma-separated web origins allowed to connect, or `*`                                                                                                        |
+| `TRUST_PROXY`        | off                     | Number of reverse proxies in front (`true` means 1). The client address for the lobby creation limit is read from `X-Forwarded-For`. Must match your hosting. |
+| `LOBBY_CREATE_LIMIT` | `20`                    | Lobbies one address can create in a minute                                                                                                                    |
+| `REDIS_URL`          | unset                   | Saves lobbies and games to Redis, so a restart or deploy doesn't end them                                                                                     |
+
+The server runs as a single instance: lobbies live in its memory (and in Redis when `REDIS_URL` is set), so two copies behind a load balancer would not see each other's lobbies. One instance holds a few thousand games at once.
+
+If `TRUST_PROXY` doesn't match the proxies in front, the server logs a warning on the first connection that shows it. Too low, and every player shares one creation limit; too high, and clients can fake their address.
+
+With `REDIS_URL` set, each change to a lobby is saved within about 100 ms, and everything is written on shutdown (`SIGTERM`). After a restart, a lobby is loaded when its first player comes back; the current turn starts over with its full time. Saved lobbies expire after an hour without changes. If Redis is down the game keeps running and saving resumes once it is back.
 
 ### Refreshing the datasets
 

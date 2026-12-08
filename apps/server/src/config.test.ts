@@ -8,26 +8,29 @@ describe("loadConfig", () => {
       port: DEFAULT_PORT,
       host: "0.0.0.0",
       corsOrigins: DEFAULT_CORS_ORIGINS,
-      trustProxy: false,
+      trustProxy: 0,
       createLimit: CREATE_LIMIT,
+      redisUrl: undefined,
     });
   });
 
-  it("reads PORT, HOST, CORS_ORIGINS, TRUST_PROXY and LOBBY_CREATE_LIMIT", () => {
+  it("reads every setting", () => {
     expect(
       loadConfig({
         PORT: "8080",
         HOST: "127.0.0.1",
         CORS_ORIGINS: "https://a.example, https://b.example ,",
         TRUST_PROXY: "true",
-        LOBBY_CREATE_LIMIT: "20",
+        LOBBY_CREATE_LIMIT: "50",
+        REDIS_URL: "redis://cache:6379",
       }),
     ).toEqual({
       port: 8080,
       host: "127.0.0.1",
       corsOrigins: ["https://a.example", "https://b.example"],
-      trustProxy: true,
-      createLimit: 20,
+      trustProxy: 1,
+      createLimit: 50,
+      redisUrl: "redis://cache:6379",
     });
   });
 
@@ -39,12 +42,25 @@ describe("loadConfig", () => {
     expect(() => loadConfig({ PORT: port })).toThrow(/PORT/);
   });
 
-  it("rejects a TRUST_PROXY that is not true or false", () => {
-    expect(() => loadConfig({ TRUST_PROXY: "yes" })).toThrow(/TRUST_PROXY/);
+  it.each([
+    ["false", 0],
+    ["TRUE", 1],
+    ["2", 2],
+  ])("reads TRUST_PROXY=%s as %i proxies", (value, proxies) => {
+    expect(loadConfig({ TRUST_PROXY: value }).trustProxy).toBe(proxies);
+  });
+
+  it.each(["yes", "-1", "1.5"])("rejects TRUST_PROXY=%s", (value) => {
+    expect(() => loadConfig({ TRUST_PROXY: value })).toThrow(/TRUST_PROXY/);
   });
 
   it.each(["0", "-1", "abc", "2.5"])("rejects LOBBY_CREATE_LIMIT=%s", (limit) => {
     expect(() => loadConfig({ LOBBY_CREATE_LIMIT: limit })).toThrow(/LOBBY_CREATE_LIMIT/);
+  });
+
+  it("rejects a REDIS_URL that isn't a redis:// address, without printing it", () => {
+    expect(() => loadConfig({ REDIS_URL: "cache:6379" })).toThrow(/REDIS_URL/);
+    expect(() => loadConfig({ REDIS_URL: "secret@cache" })).not.toThrow(/secret/);
   });
 
   it("rejects an empty origin list", () => {

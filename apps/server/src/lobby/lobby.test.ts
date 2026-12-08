@@ -6,11 +6,11 @@ import {
   type ServerToClientEvents,
 } from "@leaguetactoe/shared";
 import { io as connect, type Socket } from "socket.io-client";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createApp, type App } from "../app.js";
 import type { GameSocket } from "../handlers.js";
 import { CREATE_LIMIT, EVENT_LIMIT, forwardedAddress } from "./handlers.js";
-import { LOBBY_IDLE_MS, RECONNECT_GRACE_MS } from "./store.js";
+import { RECONNECT_GRACE_MS, WAITING_IDLE_MS } from "./store.js";
 
 type Client = Socket<ServerToClientEvents, ClientToServerEvents>;
 
@@ -22,13 +22,7 @@ const clients: Client[] = [];
 beforeEach(async () => {
   time = 1_000_000;
   app = createApp(
-    {
-      port: 0,
-      host: "127.0.0.1",
-      corsOrigins: ["*"],
-      trustProxy: false,
-      createLimit: CREATE_LIMIT,
-    },
+    { port: 0, host: "127.0.0.1", corsOrigins: ["*"], trustProxy: 0, createLimit: CREATE_LIMIT },
     { now: () => time },
   );
   port = await app.listen();
@@ -253,11 +247,11 @@ describe("leaving and disconnecting", () => {
 });
 
 describe("idle expiry", () => {
-  it("removes a lobby after 2 minutes and tells its players", async () => {
+  it("removes a waiting lobby after 10 minutes and tells its players", async () => {
     const host = await client();
     const { code } = await create(host);
     const closed = next(host, "lobby:closed");
-    time += LOBBY_IDLE_MS;
+    time += WAITING_IDLE_MS;
     app.sweep();
     expect(await closed).toEqual({ reason: "idle" });
     expect(app.store.get(code)).toBeUndefined();
@@ -270,19 +264,39 @@ describe("idle expiry", () => {
   it("keeps a lobby that players are still using", async () => {
     const host = await client();
     const { code } = await create(host);
-    time += LOBBY_IDLE_MS - 1000;
+    time += WAITING_IDLE_MS - 1000;
     await send(host, "lobby:settings", {
       settings: { format: "bo1", steals: false, turnSeconds: 30, families: ["lore", "kit"] },
     });
-    time += LOBBY_IDLE_MS - 1000;
+    time += WAITING_IDLE_MS - 1000;
     app.sweep();
     expect(app.store.get(code)).toBeDefined();
+  });
+
+  it("only unseats the closed lobby's players", async () => {
+    const quiet = await client();
+    const { code: quietCode } = await create(quiet, "Ana");
+    time += WAITING_IDLE_MS - 1000;
+    const busy = await client();
+    const { code: busyCode } = await create(busy, "Bo");
+    const guest = await client();
+    await send(guest, "lobby:join", { code: busyCode, playerName: "Cy" });
+    time += 1000;
+    app.sweep();
+    expect(app.store.get(quietCode)).toBeUndefined();
+    expect(app.store.get(busyCode)?.players).toHaveLength(2);
+    // Still seated: leaving works instead of answering not-in-lobby.
+    expect(await send(guest, "lobby:leave", {})).toEqual({ ok: true });
+    expect(await send(quiet, "lobby:leave", {})).toMatchObject({
+      ok: false,
+      error: { code: "not-in-lobby" },
+    });
   });
 
   it("lets the host start over after the lobby expired", async () => {
     const host = await client();
     await create(host);
-    time += LOBBY_IDLE_MS;
+    time += WAITING_IDLE_MS;
     app.sweep();
     await next(host, "lobby:closed");
     expect(await send(host, "lobby:create", { playerName: "Ana" })).toMatchObject({ ok: true });
@@ -310,6 +324,12 @@ describe("forwardedAddress", () => {
     expect(forwardedAddress(socketWith({ "x-forwarded-for": " , " }))).toBe("10.0.0.1");
     expect(forwardedAddress(socketWith({ "x-forwarded-for": "" }))).toBe("10.0.0.1");
   });
+
+  it("skips the entries added by the inner proxies when there are several", () => {
+    const socket = socketWith({ "x-forwarded-for": "6.6.6.6, 203.0.113.7, 172.16.0.2" });
+    expect(forwardedAddress(socket, 2)).toBe("203.0.113.7");
+    expect(forwardedAddress(socket, 4)).toBe("10.0.0.1");
+  });
 });
 
 describe("rate limits", () => {
@@ -327,34 +347,10 @@ describe("rate limits", () => {
     expect(await send(socket, "lobby:create", { playerName: "Late" })).toMatchObject({ ok: true });
   });
 
-  it("uses the configured lobby creation limit", async () => {
-    await app.close();
-    app = createApp(
-      { port: 0, host: "127.0.0.1", corsOrigins: ["*"], trustProxy: false, createLimit: 2 },
-      { now: () => time },
-    );
-    port = await app.listen();
-    for (let i = 0; i < 2; i++) {
-      const socket = await client();
-      await create(socket, `P${i}`);
-    }
-    const socket = await client();
-    expect(await send(socket, "lobby:create", { playerName: "Late" })).toMatchObject({
-      ok: false,
-      error: { code: "rate-limited" },
-    });
-  });
-
   it("can't be dodged by faking the start of X-Forwarded-For behind a proxy", async () => {
     await app.close();
     app = createApp(
-      {
-        port: 0,
-        host: "127.0.0.1",
-        corsOrigins: ["*"],
-        trustProxy: true,
-        createLimit: CREATE_LIMIT,
-      },
+      { port: 0, host: "127.0.0.1", corsOrigins: ["*"], trustProxy: 1, createLimit: CREATE_LIMIT },
       { now: () => time },
     );
     port = await app.listen();
@@ -370,6 +366,58 @@ describe("rate limits", () => {
     });
     const other = await client({ "x-forwarded-for": "6.6.6.1, 198.51.100.9" });
     expect(await send(other, "lobby:create", { playerName: "Fine" })).toMatchObject({ ok: true });
+  });
+
+  it("uses the configured lobby creation limit", async () => {
+    await app.close();
+    app = createApp(
+      { port: 0, host: "127.0.0.1", corsOrigins: ["*"], trustProxy: 0, createLimit: 2 },
+      { now: () => time },
+    );
+    port = await app.listen();
+    for (let i = 0; i < 2; i++) await create(await client(), `P${i}`);
+    expect(await send(await client(), "lobby:create", { playerName: "Late" })).toMatchObject({
+      ok: false,
+      error: { code: "rate-limited" },
+    });
+  });
+
+  it("gives each address its own limit behind two proxies", async () => {
+    await app.close();
+    app = createApp(
+      { port: 0, host: "127.0.0.1", corsOrigins: ["*"], trustProxy: 2, createLimit: 1 },
+      { now: () => time },
+    );
+    port = await app.listen();
+    // The last entry is the inner proxy, the same for everyone.
+    const a = await client({ "x-forwarded-for": "203.0.113.7, 172.16.0.2" });
+    const b = await client({ "x-forwarded-for": "198.51.100.9, 172.16.0.2" });
+    expect(await send(a, "lobby:create", { playerName: "Ana" })).toMatchObject({ ok: true });
+    expect(await send(b, "lobby:create", { playerName: "Bo" })).toMatchObject({ ok: true });
+  });
+
+  it("warns once when X-Forwarded-For arrives but TRUST_PROXY is off", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    await client();
+    expect(warn).not.toHaveBeenCalled();
+    await client({ "x-forwarded-for": "203.0.113.7" });
+    await client({ "x-forwarded-for": "203.0.113.8" });
+    expect(warn).toHaveBeenCalledTimes(1);
+    expect(warn.mock.calls[0]?.[0]).toMatch(/TRUST_PROXY is off/);
+    warn.mockRestore();
+  });
+
+  it("warns when X-Forwarded-For has fewer entries than TRUST_PROXY", async () => {
+    await app.close();
+    app = createApp(
+      { port: 0, host: "127.0.0.1", corsOrigins: ["*"], trustProxy: 2, createLimit: 5 },
+      { now: () => time },
+    );
+    port = await app.listen();
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    await client({ "x-forwarded-for": "203.0.113.7" });
+    expect(warn.mock.calls[0]?.[0]).toMatch(/TRUST_PROXY is 2/);
+    warn.mockRestore();
   });
 
   it("limits how many events one socket can send", async () => {
