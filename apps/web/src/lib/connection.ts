@@ -8,6 +8,7 @@ import type {
   ServerToClientEvents,
 } from "@leaguetactoe/shared";
 import { io, type Socket } from "socket.io-client";
+import { gameStore } from "./gameStore.js";
 import { lobbyStore } from "./lobbyStore.js";
 import { clearSession, loadSession } from "./session.js";
 
@@ -45,6 +46,7 @@ export function getSocket(): GameSocket {
   if (socket) return socket;
   const created: GameSocket = io(SERVER_URL, { transports: ["websocket", "polling"] });
   lobbyStore.attach(created);
+  gameStore.attach(created);
   created.on("connect", () => void resumeOnConnect(created));
   socket = created;
   return created;
@@ -74,6 +76,7 @@ async function resumeOnConnect(connected: GameSocket): Promise<void> {
       // if the lobby is on screen; otherwise just forget the seat.
       if (lobbyStore.getSnapshot().lobby) lobbyStore.close("gone");
       else clearSession();
+      gameStore.reset();
       return;
     }
     // No answer in time. Ask again while connected; a new connect starts over.
@@ -152,6 +155,7 @@ export async function leaveLobby(): Promise<Ack | NetworkFailure> {
   if (response.ok || response.error.code === "not-in-lobby") {
     clearSession();
     lobbyStore.reset();
+    gameStore.reset();
   }
   return response;
 }

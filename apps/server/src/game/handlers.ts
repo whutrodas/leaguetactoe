@@ -5,7 +5,7 @@ import { fail, type GameSocket, type Handlers } from "../handlers.js";
 import { roomOf } from "../lobby/handlers.js";
 import type { LobbyStore } from "../lobby/store.js";
 import type { IndexedData } from "./dataset.js";
-import { Game, type GameOutcome } from "./game.js";
+import { Game, illegal, type GameOutcome } from "./game.js";
 
 /** Runs `fn` after `ms`. Replace in tests to fire timers by hand. */
 export interface Scheduler {
@@ -136,7 +136,7 @@ export function createGameModule(
     }
     const running = games.get(code);
     if (!running) {
-      return { error: { code: "illegal-action", message: "The game has not started yet" } };
+      return { error: illegal("game-not-started") };
     }
     return { code, seat, game: running.game };
   };
@@ -204,7 +204,7 @@ export function createGameModule(
       // start a series against an empty seat.
       const lobby = socket.data.code === undefined ? undefined : store.get(socket.data.code);
       if (lobby && (lobby.players.length < 2 || lobby.players.some((p) => !p.connected))) {
-        return fail("illegal-action", "Your opponent is not here for a rematch");
+        return { ok: false, error: illegal("opponent-away") };
       }
       return act((game, seat) => game.voteRematch(seat, now(), random))(socket);
     },

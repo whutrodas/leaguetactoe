@@ -322,3 +322,277 @@ button.link {
   text-decoration: underline;
   text-transform: none;
 }
+
+/* Game */
+.game {
+  display: grid;
+  gap: 1rem;
+  width: min(36rem, 100%);
+}
+
+.scorebar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  color: var(--gold-bright);
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+}
+
+.scorebar .me {
+  color: var(--blue);
+}
+
+.scorebar .format {
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.turnbar {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.25rem 1rem;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--border);
+  background: var(--bg-raised);
+}
+
+.turnbar.mine {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.turnbar.theirs strong {
+  color: var(--text);
+}
+
+.turnbar .clock {
+  font-variant-numeric: tabular-nums;
+}
+
+.turnbar progress {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 0.4rem;
+  accent-color: currentColor;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: minmax(3.6rem, 0.8fr) repeat(3, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.board-row {
+  display: contents;
+}
+
+.board-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  padding: 0.25rem;
+  color: var(--gold);
+  font-size: 0.7rem;
+  line-height: 1.15;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.family-icon {
+  flex: none;
+  opacity: 0.85;
+}
+
+.cell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  aspect-ratio: 1;
+  min-width: 0;
+  padding: 0.2rem;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--gold-bright);
+  text-transform: none;
+  letter-spacing: 0;
+  overflow: hidden;
+}
+
+.cell:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+.cell.empty:not(:disabled):hover,
+.cell.theirs:not(:disabled):hover {
+  background: #14243b;
+  cursor: pointer;
+}
+
+.cell.selected {
+  outline: 2px solid var(--blue);
+  outline-offset: -2px;
+}
+
+.cell.mine {
+  border-color: var(--blue);
+  background: #06232b;
+}
+
+.cell.theirs {
+  border-color: var(--danger);
+  background: #2a0d14;
+}
+
+.cell.win {
+  box-shadow: 0 0 0 2px var(--gold) inset;
+}
+
+.cell.example {
+  opacity: 0.55;
+  border-style: dashed;
+}
+
+.cell img {
+  width: 55%;
+  max-width: 64px;
+  height: auto;
+  border-radius: 4px;
+}
+
+.cell-name {
+  max-width: 100%;
+  font-size: 0.65rem;
+  line-height: 1.1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mark {
+  position: absolute;
+  top: 2px;
+  left: 4px;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.cell.mine .mark {
+  color: var(--blue);
+}
+
+.cell.theirs .mark,
+.steal-tag {
+  color: var(--danger);
+}
+
+.steal-tag {
+  position: absolute;
+  right: 4px;
+  bottom: 2px;
+  font-size: 0.6rem;
+  text-transform: uppercase;
+}
+
+.picker {
+  position: sticky;
+  bottom: 0;
+  padding: 0.75rem;
+  border: 1px solid var(--blue);
+  background: var(--bg-raised);
+}
+
+.picker .field {
+  margin: 0 0 0.5rem;
+}
+
+.options {
+  max-height: 14rem;
+  margin: 0.25rem 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.option,
+.options .none {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  padding: 0.25rem 0.5rem;
+  color: var(--gold-bright);
+}
+
+.option {
+  cursor: pointer;
+}
+
+.option.active {
+  background: #1e2a3c;
+}
+
+.option.used {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.option em {
+  margin-left: auto;
+  font-size: 0.75rem;
+}
+
+.latest {
+  margin: 0;
+  color: var(--gold);
+}
+
+.draw,
+.forfeit,
+.result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.result,
+.draw p,
+.forfeit p {
+  width: 100%;
+}
+
+.result h2 {
+  width: 100%;
+  margin: 0;
+}
+
+@media (max-width: 480px) {
+  .main {
+    padding: 1rem 0.5rem;
+  }
+
+  .card,
+  .share {
+    padding: 1rem;
+  }
+
+  .board-head {
+    font-size: 0.62rem;
+  }
+
+  button {
+    min-height: 2.75rem;
+  }
+}

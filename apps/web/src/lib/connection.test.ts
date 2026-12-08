@@ -9,8 +9,19 @@ const fake = vi.hoisted(() => {
   const sent: string[] = [];
   const socket = {
     connected: false,
+    // Like socket.io, every listener of an event runs (the lobby and game
+    // stores both listen to "lobby:closed").
     on(event: string, listener: Listener) {
-      listeners.set(event, listener);
+      const before = listeners.get(event);
+      listeners.set(
+        event,
+        before
+          ? (...args) => {
+              before(...args);
+              listener(...args);
+            }
+          : listener,
+      );
       return socket;
     },
     timeout() {
