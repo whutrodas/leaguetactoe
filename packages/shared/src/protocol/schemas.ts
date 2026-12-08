@@ -187,8 +187,10 @@ export const ErrorCodeSchema = z.enum(ERROR_CODES);
 export type ErrorCode = z.infer<typeof ErrorCodeSchema>;
 
 /**
- * Why a game action was refused, so clients can show it in the player's
- * language. Sent with `illegal-action` errors from game events.
+ * Why an action was refused, so clients can show it in the player's
+ * language. Sent with `illegal-action` errors from game events, from starting
+ * a game, from joining with a taken name, from entering a lobby while in
+ * another one or after disconnecting, and from changing settings mid-game.
  */
 export const GAME_ERROR_REASONS = [
   // Answers and steals
@@ -212,6 +214,15 @@ export const GAME_ERROR_REASONS = [
   "series-not-over",
   "rematch-unavailable",
   "opponent-away",
+  // Starting and joining
+  "already-started",
+  "waiting-for-opponent",
+  "opponent-offline",
+  "no-grid",
+  "name-taken",
+  "in-another-lobby",
+  "disconnected",
+  "settings-locked",
 ] as const;
 export const GameErrorReasonSchema = z.enum(GAME_ERROR_REASONS);
 export type GameErrorReason = z.infer<typeof GameErrorReasonSchema>;

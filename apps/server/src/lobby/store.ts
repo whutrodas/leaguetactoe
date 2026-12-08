@@ -7,6 +7,7 @@ import {
   type LobbyState,
   type Seat,
 } from "@leaguetactoe/shared";
+import { illegal } from "../game/game.js";
 
 /** A lobby with no activity for this long is removed. */
 export const LOBBY_IDLE_MS = 2 * 60 * 1000;
@@ -139,7 +140,7 @@ export class LobbyStore {
       return fail("lobby-full", "This lobby is full");
     }
     if (lobby.players.some((p) => p.name.toLowerCase() === name.toLowerCase())) {
-      return fail("illegal-action", "The other player already uses that name");
+      return { ok: false, error: illegal("name-taken") };
     }
     const player: LobbyPlayer = {
       seat: 1,
@@ -174,7 +175,7 @@ export class LobbyStore {
     if (!lobby || !lobby.players[seat]) return fail("not-in-lobby", "You are not in a lobby");
     if (seat !== 0) return fail("not-host", "Only the host can change the settings");
     if (lobby.status !== "waiting") {
-      return fail("illegal-action", "Settings can't change once the game has started");
+      return { ok: false, error: illegal("settings-locked") };
     }
     const parsed = LobbySettingsSchema.safeParse(settings);
     if (!parsed.success) {

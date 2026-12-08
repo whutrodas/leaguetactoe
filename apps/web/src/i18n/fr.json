@@ -1,0 +1,290 @@
+{
+  "app": {
+    "name": "League Tac Toe",
+    "tagline": "Citez un champion pour chaque case. Alignez-en trois avant votre ami."
+  },
+  "nav": {
+    "home": "Accueil",
+    "language": "Langue"
+  },
+  "home": {
+    "nickname": "Pseudo",
+    "nicknamePlaceholder": "Nom d'invocateur",
+    "create": "Créer un salon",
+    "creating": "Création…",
+    "joinTitle": "Vous avez un code ?",
+    "code": "Code du salon",
+    "codePlaceholder": "ABC123",
+    "join": "Rejoindre",
+    "joining": "Connexion…",
+    "nicknameSaved": "Pseudo enregistré.",
+    "inLobby": "Vous êtes dans le salon {{code}}. Quittez-le pour en créer ou en rejoindre un autre.",
+    "backToLobby": "Retour au salon",
+    "leave": "Quitter le salon",
+    "leaving": "Départ…"
+  },
+  "lobby": {
+    "title": "Salon {{code}}",
+    "back": "Retour à l'accueil",
+    "leave": "Quitter le salon",
+    "connecting": "Connexion…",
+    "closed": {
+      "idle": "Ce salon a été fermé faute d'activité.",
+      "host-left": "L'hôte est parti, le salon a donc été fermé.",
+      "server-shutdown": "Le serveur redémarre. Veuillez créer un nouveau salon.",
+      "gone": "Ce salon n'est plus disponible."
+    },
+    "retry": "Réessayer",
+    "elsewhere": "Vous êtes déjà dans le salon {{code}}.",
+    "goThere": "Aller au salon {{code}}",
+    "joinTitle": "Rejoindre le salon {{code}}",
+    "players": "Joueurs",
+    "host": "Hôte",
+    "you": "vous",
+    "away": "déconnecté",
+    "waitingOpponent": "En attente d'un adversaire…",
+    "start": "Lancer la partie",
+    "starting": "Lancement…",
+    "startNeedsOpponent": "Il faut un adversaire pour commencer.",
+    "startNeedsConnected": "Les deux joueurs doivent être connectés pour commencer.",
+    "hostStarts": "L'hôte lancera la partie."
+  },
+  "notFound": {
+    "title": "Page introuvable",
+    "back": "Retour à l'accueil"
+  },
+  "validation": {
+    "nickname": "Saisissez un pseudo (de 1 à 24 caractères).",
+    "code": "Saisissez le code du salon à 6 caractères."
+  },
+  "errors": {
+    "generic": "Une erreur s'est produite. Veuillez réessayer.",
+    "offline": "Impossible de joindre le serveur. Veuillez réessayer.",
+    "lobby-not-found": "Aucun salon avec ce code.",
+    "lobby-full": "Ce salon est complet.",
+    "rate-limited": "Trop de requêtes. Patientez un instant avant de réessayer.",
+    "illegal-action": "Ce n'est pas possible pour le moment.",
+    "invalid-payload": "Vérifiez le pseudo et le code, puis réessayez.",
+    "not-in-lobby": "Vous n'êtes dans aucun salon.",
+    "not-host": "Seul l'hôte peut faire cela.",
+    "not-implemented": "Pas encore disponible.",
+    "game": {
+      "round-over": "Cette manche est déjà terminée.",
+      "not-your-turn": "Ce n'est pas votre tour.",
+      "invalid-cell": "Cette case n'existe pas.",
+      "cell-taken": "Cette case est déjà prise.",
+      "steals-disabled": "Les vols sont désactivés dans ce salon.",
+      "no-steals-left": "Vous n'avez plus de vols.",
+      "not-stealable": "Vous ne pouvez voler qu'une case détenue par votre adversaire.",
+      "unknown-champion": "Ce champion n'est pas dans le jeu.",
+      "not-available": "Impossible de proposer une égalité pour l'instant.",
+      "offer-pending": "Une proposition d'égalité est déjà en cours.",
+      "already-offered": "Vous avez déjà proposé une égalité ce tour-ci.",
+      "no-offer": "Aucune proposition d'égalité à laquelle répondre.",
+      "own-offer": "Vous ne pouvez pas répondre à votre propre proposition d'égalité.",
+      "game-not-started": "La partie n'a pas encore commencé.",
+      "game-over": "La partie est terminée.",
+      "series-not-over": "La série n'est pas encore terminée.",
+      "rematch-unavailable": "Une revanche n'est pas possible après cette partie.",
+      "opponent-away": "Votre adversaire n'est pas là pour une revanche.",
+      "already-started": "La partie a déjà commencé.",
+      "waiting-for-opponent": "Attendez qu'un autre joueur rejoigne.",
+      "opponent-offline": "Les deux joueurs doivent être connectés.",
+      "no-grid": "Impossible de créer une grille avec ces réglages. Activez plus de familles de catégories ou désactivez les vols.",
+      "name-taken": "L'autre joueur utilise déjà ce nom.",
+      "in-another-lobby": "Quittez d'abord votre salon actuel.",
+      "disconnected": "Vous avez été déconnecté. Veuillez réessayer.",
+      "settings-locked": "Les paramètres ne peuvent plus changer une fois la partie lancée."
+    }
+  },
+  "footer": {
+    "disclaimer": "League Tac Toe n'est pas approuvé par Riot Games et ne reflète pas les opinions de Riot Games ni de toute personne impliquée officiellement dans la production ou la gestion des propriétés de Riot Games. Riot Games et toutes les propriétés associées sont des marques ou des marques déposées de Riot Games, Inc."
+  },
+  "share": {
+    "title": "Inviter un ami",
+    "link": "Lien du salon",
+    "copy": "Copier le lien",
+    "copied": "Copié !",
+    "qr": "QR code du lien du salon",
+    "code": "Code du salon"
+  },
+  "settings": {
+    "title": "Paramètres de la partie",
+    "readOnly": "Seul l'hôte peut les modifier.",
+    "turnSeconds": "Temps par tour",
+    "seconds": "{{count}} s",
+    "steals": "Vols",
+    "stealsHint": "Prenez une case détenue par votre adversaire, jusqu'à 3 fois par manche.",
+    "format": "Format de la série",
+    "formats": {
+      "bo1": "Au meilleur des 1",
+      "bo3": "Au meilleur des 3",
+      "bo5": "Au meilleur des 5",
+      "endless": "Sans fin"
+    },
+    "families": "Familles de catégories",
+    "familiesHint": "Au moins {{count}} familles doivent rester activées : vous ne pouvez donc pas désactiver celle-ci.",
+    "familyNames": {
+      "attributes": "Attributs",
+      "lore": "Histoire",
+      "cosmetics": "Skins et cosmétiques",
+      "pro-play": "Scène pro",
+      "kit": "Capacités"
+    }
+  },
+  "category": {
+    "class": {
+      "assassin": "Assassin",
+      "fighter": "Combattant",
+      "mage": "Mage",
+      "marksman": "Tireur",
+      "support": "Support",
+      "tank": "Tank"
+    },
+    "range": {
+      "melee": "Mêlée",
+      "ranged": "Distance"
+    },
+    "position": {
+      "top": "Top",
+      "jungle": "Jungle",
+      "mid": "Mid",
+      "bot": "Bot",
+      "support": "Rôle de soutien"
+    },
+    "region": {
+      "bandle-city": "Bandle",
+      "bilgewater": "Port Bilgewater",
+      "demacia": "Demacia",
+      "freljord": "Freljord",
+      "ionia": "Ionia",
+      "ixtal": "Ixtal",
+      "noxus": "Noxus",
+      "piltover": "Piltover",
+      "runeterra": "Runeterra",
+      "shadow-isles": "Îles obscures",
+      "shurima": "Shurima",
+      "targon": "Targon",
+      "void": "Le Néant",
+      "zaun": "Zaun"
+    },
+    "lore": {
+      "yordle": "Yordle",
+      "darkin": "Darkin",
+      "vastayan": "Vastaya",
+      "undead": "Mort-vivant",
+      "golem": "Golem",
+      "spirit-god": "Esprit ou dieu"
+    },
+    "kit": {
+      "dash-leap": "A une ruée ou un saut",
+      "blink": "A une téléportation",
+      "global-ult": "Ultime global",
+      "stealth": "A de la furtivité",
+      "untargetable": "Peut devenir impossible à cibler",
+      "shield": "A un bouclier",
+      "heal": "A un soin",
+      "revive": "Peut ressusciter"
+    },
+    "skin": {
+      "prestige": "Skin Prestige",
+      "worlds-winner": "Skin des vainqueurs des Worlds",
+      "high-noon": "Skin Ouest",
+      "spirit-blossom": "Skin Fleur spirituelle",
+      "day-job": "Skin Gagne-pain",
+      "project": "Skin PROJET",
+      "pool-party": "Skin Fête à la piscine",
+      "infernal": "Skin Infernaux",
+      "coven": "Skin Assemblée",
+      "blood-moon": "Skin Lune de sang",
+      "nightbringer-and-dawnbringer": "Skin Hérauts de la nuit et hérauts de l'aube",
+      "victorious": "Skin Héros de guerre"
+    },
+    "pro": {
+      "worlds-final": {
+        "2024": "Choisi lors de la finale des Worlds 2024",
+        "2025": "Choisi lors de la finale des Worlds 2025",
+        "2026": "Choisi lors de la finale des Worlds 2026"
+      },
+      "player": {
+        "bin": "Joué par Bin",
+        "impact": "Joué par Impact",
+        "kiin": "Joué par Kiin",
+        "theshy": "Joué par TheShy",
+        "zeus": "Joué par Zeus",
+        "canyon": "Joué par Canyon",
+        "clearlove": "Joué par Clearlove",
+        "jankos": "Joué par Jankos",
+        "oner": "Joué par Oner",
+        "peanut": "Joué par Peanut",
+        "bjergsen": "Joué par Bjergsen",
+        "caps": "Joué par Caps",
+        "chovy": "Joué par Chovy",
+        "faker": "Joué par Faker",
+        "knight": "Joué par Knight",
+        "perkz": "Joué par Perkz",
+        "scout": "Joué par Scout",
+        "showmaker": "Joué par ShowMaker",
+        "deft": "Joué par Deft",
+        "doublelift": "Joué par Doublelift",
+        "gumayusi": "Joué par Gumayusi",
+        "jackeylove": "Joué par JackeyLove",
+        "rekkles": "Joué par Rekkles",
+        "ruler": "Joué par Ruler",
+        "uzi": "Joué par Uzi",
+        "viper": "Joué par Viper",
+        "delight": "Joué par Delight",
+        "keria": "Joué par Keria",
+        "mata": "Joué par Mata",
+        "mikyx": "Joué par Mikyx",
+        "on": "Joué par On"
+      }
+    }
+  },
+  "game": {
+    "loading": "Chargement de la partie…",
+    "board": "Plateau de jeu",
+    "searchPlaceholder": "Saisissez un nom de champion",
+    "noMatch": "Aucun champion trouvé",
+    "used": "utilisé",
+    "cancelPick": "Annuler",
+    "cellEmpty": "vide",
+    "cellMine": "à vous",
+    "cellTheirs": "à l'adversaire",
+    "steal": "Voler",
+    "yourTurn": "À vous de jouer",
+    "theirTurn": "Tour de {{name}}",
+    "timeLeft": "Temps restant pour ce tour",
+    "pickACell": "Choisissez une case, puis citez un champion qui correspond à ses deux catégories.",
+    "pickClaim": "Prendre la case « {{row}} » et « {{col}} »",
+    "pickSteal": "Voler la case « {{row}} » et « {{col}} »",
+    "stealsLeft": "Vols restants : vous {{mine}}, adversaire {{theirs}}",
+    "turn": {
+      "claimed": "{{name}} a pris une case avec {{champion}}.",
+      "stolen": "{{name}} a volé une case avec {{champion}}.",
+      "wrong": "{{name}} s'est trompé et perd son tour.",
+      "already-used": "{{name}} a choisi un champion déjà utilisé et perd son tour.",
+      "timeout": "{{name}} a manqué de temps."
+    },
+    "offerDraw": "Proposer une égalité",
+    "drawOffered": "{{name}} propose une égalité.",
+    "drawWaiting": "Égalité proposée. En attente d'une réponse.",
+    "accept": "Accepter",
+    "decline": "Refuser",
+    "roundWon": "Vous avez gagné la manche !",
+    "roundLost": "{{name}} a gagné la manche.",
+    "roundDraw": "La manche est nulle.",
+    "nextRound": "Prochaine manche dans {{count}} s",
+    "seriesWon": "Vous avez gagné la série !",
+    "seriesLost": "Vous avez perdu la série.",
+    "youForfeited": "Vous avez abandonné. Votre adversaire gagne.",
+    "opponentForfeited": "Votre adversaire a abandonné. Vous gagnez !",
+    "rematch": "Revanche",
+    "rematchWaiting": "En attente de votre adversaire…",
+    "rematchAsked": "{{name}} veut une revanche.",
+    "forfeit": "Abandonner",
+    "forfeitConfirm": "Abandonner et laisser votre adversaire gagner la série ?",
+    "forfeitYes": "Oui, abandonner",
+    "forfeitNo": "Continuer à jouer"
+  }
+}

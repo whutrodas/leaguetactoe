@@ -1,0 +1,290 @@
+{
+  "app": {
+    "name": "League Tac Toe",
+    "tagline": "为每个格子说出一位英雄，抢在好友之前连成三格。"
+  },
+  "nav": {
+    "home": "首页",
+    "language": "语言"
+  },
+  "home": {
+    "nickname": "昵称",
+    "nicknamePlaceholder": "召唤师名称",
+    "create": "创建房间",
+    "creating": "创建中…",
+    "joinTitle": "有房间代码？",
+    "code": "房间代码",
+    "codePlaceholder": "ABC123",
+    "join": "加入",
+    "joining": "加入中…",
+    "nicknameSaved": "昵称已保存。",
+    "inLobby": "你已在房间 {{code}} 中。请先离开，再创建或加入其他房间。",
+    "backToLobby": "返回房间",
+    "leave": "离开房间",
+    "leaving": "离开中…"
+  },
+  "lobby": {
+    "title": "房间 {{code}}",
+    "back": "返回首页",
+    "leave": "离开房间",
+    "connecting": "连接中…",
+    "closed": {
+      "idle": "房间因无人活动而关闭。",
+      "host-left": "房主已离开，房间已关闭。",
+      "server-shutdown": "服务器正在重启，请重新创建房间。",
+      "gone": "该房间已不可用。"
+    },
+    "retry": "重试",
+    "elsewhere": "你已在房间 {{code}} 中。",
+    "goThere": "前往房间 {{code}}",
+    "joinTitle": "加入房间 {{code}}",
+    "players": "玩家",
+    "host": "房主",
+    "you": "你",
+    "away": "已断线",
+    "waitingOpponent": "等待对手…",
+    "start": "开始游戏",
+    "starting": "开始中…",
+    "startNeedsOpponent": "需要有对手才能开始。",
+    "startNeedsConnected": "两位玩家都在线才能开始。",
+    "hostStarts": "房主将开始游戏。"
+  },
+  "notFound": {
+    "title": "找不到页面",
+    "back": "返回首页"
+  },
+  "validation": {
+    "nickname": "请输入昵称（1 到 24 个字符）。",
+    "code": "请输入 6 位房间代码。"
+  },
+  "errors": {
+    "generic": "出错了，请重试。",
+    "offline": "无法连接服务器，请重试。",
+    "lobby-not-found": "没有该代码的房间。",
+    "lobby-full": "该房间已满。",
+    "rate-limited": "请求过多，请稍等片刻再试。",
+    "illegal-action": "现在无法进行该操作。",
+    "invalid-payload": "请检查昵称和代码后重试。",
+    "not-in-lobby": "你不在任何房间中。",
+    "not-host": "只有房主可以这样做。",
+    "not-implemented": "该功能暂未开放。",
+    "game": {
+      "round-over": "本回合已结束。",
+      "not-your-turn": "还没轮到你。",
+      "invalid-cell": "该格子不存在。",
+      "cell-taken": "该格子已被占领。",
+      "steals-disabled": "本房间未开启抢夺。",
+      "no-steals-left": "你没有剩余的抢夺次数。",
+      "not-stealable": "只能抢夺对手占领的格子。",
+      "unknown-champion": "游戏中没有这位英雄。",
+      "not-available": "现在还不能提出和棋。",
+      "offer-pending": "已有一个和棋提议在等待回应。",
+      "already-offered": "你在本回合已提出过和棋。",
+      "no-offer": "没有需要回应的和棋提议。",
+      "own-offer": "不能回应自己的和棋提议。",
+      "game-not-started": "游戏尚未开始。",
+      "game-over": "游戏已结束。",
+      "series-not-over": "系列赛尚未结束。",
+      "rematch-unavailable": "本局之后无法再来一局。",
+      "opponent-away": "对手不在，无法再来一局。",
+      "already-started": "游戏已经开始。",
+      "waiting-for-opponent": "请等待另一位玩家加入。",
+      "opponent-offline": "双方玩家都必须保持连接。",
+      "no-grid": "无法用这些设置生成棋盘。请开启更多分类类型，或关闭抢夺。",
+      "name-taken": "另一位玩家已在使用这个名字。",
+      "in-another-lobby": "请先离开当前房间。",
+      "disconnected": "连接已断开，请重试。",
+      "settings-locked": "游戏开始后无法更改设置。"
+    }
+  },
+  "footer": {
+    "disclaimer": "League Tac Toe 未获 Riot Games 认可，也不代表 Riot Games 或任何正式参与制作或管理 Riot Games 相关产品的人员的观点或意见。Riot Games 及所有相关产品均为 Riot Games, Inc. 的商标或注册商标。"
+  },
+  "share": {
+    "title": "邀请好友",
+    "link": "房间链接",
+    "copy": "复制链接",
+    "copied": "已复制！",
+    "qr": "房间链接二维码",
+    "code": "房间代码"
+  },
+  "settings": {
+    "title": "游戏设置",
+    "readOnly": "只有房主可以修改。",
+    "turnSeconds": "每回合时间",
+    "seconds": "{{count}} 秒",
+    "steals": "抢夺",
+    "stealsHint": "夺取对手占领的格子，每局最多 3 次。",
+    "format": "赛制",
+    "formats": {
+      "bo1": "一局定胜负",
+      "bo3": "三局两胜",
+      "bo5": "五局三胜",
+      "endless": "无限"
+    },
+    "families": "分类类型",
+    "familiesHint": "至少需要保持开启 {{count}} 种类型，因此无法关闭此项。",
+    "familyNames": {
+      "attributes": "属性",
+      "lore": "背景故事",
+      "cosmetics": "皮肤与外观",
+      "pro-play": "职业赛场",
+      "kit": "技能"
+    }
+  },
+  "category": {
+    "class": {
+      "assassin": "刺客",
+      "fighter": "战士",
+      "mage": "法师",
+      "marksman": "射手",
+      "support": "辅助",
+      "tank": "坦克"
+    },
+    "range": {
+      "melee": "近战",
+      "ranged": "远程"
+    },
+    "position": {
+      "top": "上路",
+      "jungle": "打野",
+      "mid": "中路",
+      "bot": "下路",
+      "support": "辅助位"
+    },
+    "region": {
+      "bandle-city": "班德尔城",
+      "bilgewater": "比尔吉沃特",
+      "demacia": "德玛西亚",
+      "freljord": "弗雷尔卓德",
+      "ionia": "艾欧尼亚",
+      "ixtal": "伊克塔尔",
+      "noxus": "诺克萨斯",
+      "piltover": "皮尔特沃夫",
+      "runeterra": "符文之地",
+      "shadow-isles": "暗影岛",
+      "shurima": "恕瑞玛",
+      "targon": "巨神峰",
+      "void": "虚空",
+      "zaun": "祖安"
+    },
+    "lore": {
+      "yordle": "约德尔人",
+      "darkin": "暗裔",
+      "vastayan": "瓦斯塔亚",
+      "undead": "亡灵",
+      "golem": "魔像",
+      "spirit-god": "精灵或神明"
+    },
+    "kit": {
+      "dash-leap": "拥有冲刺或跳跃",
+      "blink": "拥有闪现",
+      "global-ult": "全球大招",
+      "stealth": "拥有隐身",
+      "untargetable": "可变为不可选取",
+      "shield": "拥有护盾",
+      "heal": "拥有治疗",
+      "revive": "可以复活"
+    },
+    "skin": {
+      "prestige": "至臻皮肤",
+      "worlds-winner": "全球总决赛冠军皮肤",
+      "high-noon": "西部风云皮肤",
+      "spirit-blossom": "灵魂莲华皮肤",
+      "day-job": "职场精英皮肤",
+      "project": "源计划皮肤",
+      "pool-party": "泳池派对皮肤",
+      "infernal": "地狱火皮肤",
+      "coven": "魔女皮肤",
+      "blood-moon": "腥红之月皮肤",
+      "nightbringer-and-dawnbringer": "黑夜使者和黎明使者皮肤",
+      "victorious": "胜利诸神皮肤"
+    },
+    "pro": {
+      "worlds-final": {
+        "2024": "在 2024 全球总决赛决赛中被选用",
+        "2025": "在 2025 全球总决赛决赛中被选用",
+        "2026": "在 2026 全球总决赛决赛中被选用"
+      },
+      "player": {
+        "bin": "Bin 使用过",
+        "impact": "Impact 使用过",
+        "kiin": "Kiin 使用过",
+        "theshy": "TheShy 使用过",
+        "zeus": "Zeus 使用过",
+        "canyon": "Canyon 使用过",
+        "clearlove": "Clearlove 使用过",
+        "jankos": "Jankos 使用过",
+        "oner": "Oner 使用过",
+        "peanut": "Peanut 使用过",
+        "bjergsen": "Bjergsen 使用过",
+        "caps": "Caps 使用过",
+        "chovy": "Chovy 使用过",
+        "faker": "Faker 使用过",
+        "knight": "Knight 使用过",
+        "perkz": "Perkz 使用过",
+        "scout": "Scout 使用过",
+        "showmaker": "ShowMaker 使用过",
+        "deft": "Deft 使用过",
+        "doublelift": "Doublelift 使用过",
+        "gumayusi": "Gumayusi 使用过",
+        "jackeylove": "JackeyLove 使用过",
+        "rekkles": "Rekkles 使用过",
+        "ruler": "Ruler 使用过",
+        "uzi": "Uzi 使用过",
+        "viper": "Viper 使用过",
+        "delight": "Delight 使用过",
+        "keria": "Keria 使用过",
+        "mata": "Mata 使用过",
+        "mikyx": "Mikyx 使用过",
+        "on": "On 使用过"
+      }
+    }
+  },
+  "game": {
+    "loading": "正在加载游戏…",
+    "board": "游戏棋盘",
+    "searchPlaceholder": "输入英雄名称",
+    "noMatch": "找不到英雄",
+    "used": "已使用",
+    "cancelPick": "取消",
+    "cellEmpty": "空",
+    "cellMine": "你的",
+    "cellTheirs": "对手的",
+    "steal": "抢夺",
+    "yourTurn": "轮到你了",
+    "theirTurn": "轮到 {{name}}",
+    "timeLeft": "本回合剩余时间",
+    "pickACell": "选择一个格子，然后说出同时符合其两个分类的英雄。",
+    "pickClaim": "占领「{{row}}」与「{{col}}」的格子",
+    "pickSteal": "抢夺「{{row}}」与「{{col}}」的格子",
+    "stealsLeft": "剩余抢夺：你 {{mine}}，对手 {{theirs}}",
+    "turn": {
+      "claimed": "{{name}} 用 {{champion}} 占领了一个格子。",
+      "stolen": "{{name}} 用 {{champion}} 抢夺了一个格子。",
+      "wrong": "{{name}} 答错了，失去了本回合。",
+      "already-used": "{{name}} 选了已被使用的英雄，失去了本回合。",
+      "timeout": "{{name}} 超时了。"
+    },
+    "offerDraw": "提议和棋",
+    "drawOffered": "{{name}} 提议和棋。",
+    "drawWaiting": "已提议和棋，等待回应。",
+    "accept": "接受",
+    "decline": "拒绝",
+    "roundWon": "你赢得了本回合！",
+    "roundLost": "{{name}} 赢得了本回合。",
+    "roundDraw": "本回合为平局。",
+    "nextRound": "{{count}} 秒后开始下一回合",
+    "seriesWon": "你赢得了系列赛！",
+    "seriesLost": "你输掉了系列赛。",
+    "youForfeited": "你已认输，对手获胜。",
+    "opponentForfeited": "对手已认输，你获胜！",
+    "rematch": "再来一局",
+    "rematchWaiting": "等待对手…",
+    "rematchAsked": "{{name}} 想再来一局。",
+    "forfeit": "认输",
+    "forfeitConfirm": "确定放弃，让对手赢得系列赛吗？",
+    "forfeitYes": "是的，认输",
+    "forfeitNo": "继续游戏"
+  }
+}

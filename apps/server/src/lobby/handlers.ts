@@ -1,4 +1,5 @@
 import type { LobbyState, Seat } from "@leaguetactoe/shared";
+import { illegal } from "../game/game.js";
 import { fail, type GameSocket, type Handlers } from "../handlers.js";
 import type { GameServer } from "../app.js";
 import { RateLimiter } from "./rate-limit.js";
@@ -117,7 +118,7 @@ export function createLobbyModule(
 
   const handlers: Handlers = {
     "lobby:create": async (socket, { playerName, settings }) => {
-      if (socket.data.code) return fail("illegal-action", "Leave your current lobby first");
+      if (socket.data.code) return { ok: false, error: illegal("in-another-lobby") };
       if (!createLimiter.allow(addressOf(socket), now())) {
         return fail("rate-limited", "You are creating lobbies too fast, wait a moment");
       }
@@ -132,8 +133,8 @@ export function createLobbyModule(
         }
         // Same as when joining: a socket that dropped meanwhile gets no lobby.
         // Its reserved code expires on its own.
-        if (socket.disconnected) return fail("illegal-action", "Disconnected");
-        if (socket.data.code) return fail("illegal-action", "Leave your current lobby first");
+        if (socket.disconnected) return { ok: false, error: illegal("disconnected") };
+        if (socket.data.code) return { ok: false, error: illegal("in-another-lobby") };
       }
       const created = store.create(playerName, settings, code);
       if (!created.ok) return created;
@@ -146,15 +147,15 @@ export function createLobbyModule(
     },
 
     "lobby:join": async (socket, { code, playerName }) => {
-      if (socket.data.code) return fail("illegal-action", "Leave your current lobby first");
+      if (socket.data.code) return { ok: false, error: illegal("in-another-lobby") };
       if (!store.get(code)) {
         await options.load?.(code);
         // The socket can drop while the lobby loads. Its disconnect found no
         // lobby to mark it away in, so taking the seat now would leave the
         // player counted as connected for good.
-        if (socket.disconnected) return fail("illegal-action", "Disconnected");
+        if (socket.disconnected) return { ok: false, error: illegal("disconnected") };
       }
-      if (socket.data.code) return fail("illegal-action", "Leave your current lobby first");
+      if (socket.data.code) return { ok: false, error: illegal("in-another-lobby") };
       const joined = store.join(code, playerName);
       if (!joined.ok) return joined;
       enter(socket, joined.lobby, joined.player.seat);
@@ -194,15 +195,15 @@ export function createLobbyModule(
     },
 
     "session:resume": async (socket, { code, token }) => {
-      if (socket.data.code) return fail("illegal-action", "Leave your current lobby first");
+      if (socket.data.code) return { ok: false, error: illegal("in-another-lobby") };
       if (!store.get(code)) {
         await options.load?.(code);
         // The socket can drop while the lobby loads. Its disconnect found no
         // lobby to mark it away in, so taking the seat now would leave the
         // player counted as connected for good.
-        if (socket.disconnected) return fail("illegal-action", "Disconnected");
+        if (socket.disconnected) return { ok: false, error: illegal("disconnected") };
       }
-      if (socket.data.code) return fail("illegal-action", "Leave your current lobby first");
+      if (socket.data.code) return { ok: false, error: illegal("in-another-lobby") };
       const resumed = store.resume(code, token);
       if (!resumed.ok) return resumed;
       const { lobby, player } = resumed;

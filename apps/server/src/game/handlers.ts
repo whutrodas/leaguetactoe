@@ -162,12 +162,11 @@ export function createGameModule(
       }
       if (seat !== 0) return fail("not-host", "Only the host can start the game");
       if (lobby.status !== "waiting" || games.has(code)) {
-        return fail("illegal-action", "The game has already started");
+        return { ok: false, error: illegal("already-started") };
       }
-      if (lobby.players.length < 2)
-        return fail("illegal-action", "Wait for another player to join");
+      if (lobby.players.length < 2) return { ok: false, error: illegal("waiting-for-opponent") };
       if (lobby.players.some((p) => !p.connected)) {
-        return fail("illegal-action", "Both players must be connected");
+        return { ok: false, error: illegal("opponent-offline") };
       }
 
       let game: Game;
@@ -175,10 +174,7 @@ export function createGameModule(
         game = Game.start(lobby.settings, indexed, now(), random);
       } catch (error) {
         if (error instanceof GridGenerationError) {
-          return fail(
-            "illegal-action",
-            "Couldn't build a grid with these settings. Turn on more category families or turn off steals.",
-          );
+          return { ok: false, error: illegal("no-grid") };
         }
         throw error;
       }

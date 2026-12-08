@@ -1,0 +1,290 @@
+{
+  "app": {
+    "name": "League Tac Toe",
+    "tagline": "Diga um campeão para cada casa. Faça três em linha antes do seu amigo."
+  },
+  "nav": {
+    "home": "Início",
+    "language": "Idioma"
+  },
+  "home": {
+    "nickname": "Apelido",
+    "nicknamePlaceholder": "Nome de invocador",
+    "create": "Criar sala",
+    "creating": "Criando…",
+    "joinTitle": "Tem um código?",
+    "code": "Código da sala",
+    "codePlaceholder": "ABC123",
+    "join": "Entrar",
+    "joining": "Entrando…",
+    "nicknameSaved": "Apelido salvo.",
+    "inLobby": "Você está na sala {{code}}. Saia dela para criar ou entrar em outra.",
+    "backToLobby": "Voltar à sala",
+    "leave": "Sair da sala",
+    "leaving": "Saindo…"
+  },
+  "lobby": {
+    "title": "Sala {{code}}",
+    "back": "Voltar ao início",
+    "leave": "Sair da sala",
+    "connecting": "Conectando…",
+    "closed": {
+      "idle": "Esta sala foi fechada por inatividade.",
+      "host-left": "O anfitrião saiu, então a sala foi fechada.",
+      "server-shutdown": "O servidor está reiniciando. Crie uma nova sala.",
+      "gone": "Esta sala não está mais disponível."
+    },
+    "retry": "Tentar de novo",
+    "elsewhere": "Você já está na sala {{code}}.",
+    "goThere": "Ir para a sala {{code}}",
+    "joinTitle": "Entrar na sala {{code}}",
+    "players": "Jogadores",
+    "host": "Anfitrião",
+    "you": "você",
+    "away": "desconectado",
+    "waitingOpponent": "Aguardando um oponente…",
+    "start": "Iniciar partida",
+    "starting": "Iniciando…",
+    "startNeedsOpponent": "Você precisa de um oponente para começar.",
+    "startNeedsConnected": "Os dois jogadores precisam estar conectados para começar.",
+    "hostStarts": "O anfitrião vai iniciar a partida."
+  },
+  "notFound": {
+    "title": "Página não encontrada",
+    "back": "Voltar ao início"
+  },
+  "validation": {
+    "nickname": "Digite um apelido (de 1 a 24 caracteres).",
+    "code": "Digite o código da sala de 6 caracteres."
+  },
+  "errors": {
+    "generic": "Algo deu errado. Tente novamente.",
+    "offline": "Não foi possível conectar ao servidor. Tente novamente.",
+    "lobby-not-found": "Não há sala com esse código.",
+    "lobby-full": "Essa sala está cheia.",
+    "rate-limited": "Solicitações demais. Aguarde um instante e tente novamente.",
+    "illegal-action": "Isso não é possível agora.",
+    "invalid-payload": "Confira o apelido e o código e tente novamente.",
+    "not-in-lobby": "Você não está em uma sala.",
+    "not-host": "Só o anfitrião pode fazer isso.",
+    "not-implemented": "Ainda não está disponível.",
+    "game": {
+      "round-over": "Esta rodada já terminou.",
+      "not-your-turn": "Não é a sua vez.",
+      "invalid-cell": "Essa casa não existe.",
+      "cell-taken": "Essa casa já está ocupada.",
+      "steals-disabled": "Os roubos estão desativados nesta sala.",
+      "no-steals-left": "Você não tem mais roubos.",
+      "not-stealable": "Você só pode roubar uma casa que seu oponente ocupa.",
+      "unknown-champion": "Esse campeão não está no jogo.",
+      "not-available": "Ainda não é possível oferecer empate.",
+      "offer-pending": "Já há uma oferta de empate aberta.",
+      "already-offered": "Você já ofereceu empate neste turno.",
+      "no-offer": "Não há oferta de empate para responder.",
+      "own-offer": "Você não pode responder à sua própria oferta de empate.",
+      "game-not-started": "A partida ainda não começou.",
+      "game-over": "A partida terminou.",
+      "series-not-over": "A série ainda não terminou.",
+      "rematch-unavailable": "Não é possível pedir revanche depois desta partida.",
+      "opponent-away": "Seu oponente não está aqui para a revanche.",
+      "already-started": "A partida já começou.",
+      "waiting-for-opponent": "Espere outro jogador entrar.",
+      "opponent-offline": "Os dois jogadores precisam estar conectados.",
+      "no-grid": "Não foi possível montar uma grade com essas configurações. Ative mais famílias de categorias ou desative os roubos.",
+      "name-taken": "O outro jogador já usa esse nome.",
+      "in-another-lobby": "Saia da sua sala atual primeiro.",
+      "disconnected": "A conexão caiu. Tente novamente.",
+      "settings-locked": "As configurações não podem mudar depois que a partida começa."
+    }
+  },
+  "footer": {
+    "disclaimer": "O League Tac Toe não é endossado pela Riot Games e não reflete as opiniões da Riot Games nem de qualquer pessoa oficialmente envolvida na produção ou no gerenciamento das propriedades da Riot Games. Riot Games e todas as propriedades associadas são marcas comerciais ou marcas registradas da Riot Games, Inc."
+  },
+  "share": {
+    "title": "Convidar um amigo",
+    "link": "Link da sala",
+    "copy": "Copiar link",
+    "copied": "Copiado!",
+    "qr": "QR code do link da sala",
+    "code": "Código da sala"
+  },
+  "settings": {
+    "title": "Configurações da partida",
+    "readOnly": "Só o anfitrião pode alterar.",
+    "turnSeconds": "Tempo por turno",
+    "seconds": "{{count}} s",
+    "steals": "Roubos",
+    "stealsHint": "Tome uma casa que seu oponente ocupa, até 3 vezes por rodada.",
+    "format": "Formato da série",
+    "formats": {
+      "bo1": "Melhor de 1",
+      "bo3": "Melhor de 3",
+      "bo5": "Melhor de 5",
+      "endless": "Sem fim"
+    },
+    "families": "Famílias de categorias",
+    "familiesHint": "Pelo menos {{count}} famílias precisam ficar ativadas, então você não pode desativar esta.",
+    "familyNames": {
+      "attributes": "Atributos",
+      "lore": "História",
+      "cosmetics": "Skins e cosméticos",
+      "pro-play": "Cena profissional",
+      "kit": "Habilidades"
+    }
+  },
+  "category": {
+    "class": {
+      "assassin": "Assassino",
+      "fighter": "Lutador",
+      "mage": "Mago",
+      "marksman": "Atirador",
+      "support": "Suporte",
+      "tank": "Tanque"
+    },
+    "range": {
+      "melee": "Corpo a corpo",
+      "ranged": "À distância"
+    },
+    "position": {
+      "top": "Rota superior",
+      "jungle": "Selva",
+      "mid": "Rota do meio",
+      "bot": "Rota inferior",
+      "support": "Função de suporte"
+    },
+    "region": {
+      "bandle-city": "Cidade de Bandópolis",
+      "bilgewater": "Água Hedionda",
+      "demacia": "Demacia",
+      "freljord": "Freljord",
+      "ionia": "Íonia",
+      "ixtal": "Ixtal",
+      "noxus": "Noxus",
+      "piltover": "Piltover",
+      "runeterra": "Runeterra",
+      "shadow-isles": "Ilhas das Sombras",
+      "shurima": "Shurima",
+      "targon": "Targon",
+      "void": "O Vazio",
+      "zaun": "Zaun"
+    },
+    "lore": {
+      "yordle": "Yordle",
+      "darkin": "Darkin",
+      "vastayan": "Vastaya",
+      "undead": "Morto-vivo",
+      "golem": "Golem",
+      "spirit-god": "Espírito ou deus"
+    },
+    "kit": {
+      "dash-leap": "Tem uma investida ou salto",
+      "blink": "Tem um blink",
+      "global-ult": "Ultimate global",
+      "stealth": "Tem furtividade",
+      "untargetable": "Pode ficar inalvejável",
+      "shield": "Tem um escudo",
+      "heal": "Tem uma cura",
+      "revive": "Pode reviver"
+    },
+    "skin": {
+      "prestige": "Skin Prestígio",
+      "worlds-winner": "Skin de campeão mundial",
+      "high-noon": "Skin Velho Oeste",
+      "spirit-blossom": "Skin Florescer Espiritual",
+      "day-job": "Skin Emprego Fixo",
+      "project": "Skin PROJETO",
+      "pool-party": "Skin Curtindo o Verão",
+      "infernal": "Skin Infernal",
+      "coven": "Skin Congregação das Bruxas",
+      "blood-moon": "Skin Lua Sangrenta",
+      "nightbringer-and-dawnbringer": "Skin Emissários da Escuridão e Emissários da Luz",
+      "victorious": "Skin Vitória"
+    },
+    "pro": {
+      "worlds-final": {
+        "2024": "Escolhido na final do Mundial de 2024",
+        "2025": "Escolhido na final do Mundial de 2025",
+        "2026": "Escolhido na final do Mundial de 2026"
+      },
+      "player": {
+        "bin": "Jogado por Bin",
+        "impact": "Jogado por Impact",
+        "kiin": "Jogado por Kiin",
+        "theshy": "Jogado por TheShy",
+        "zeus": "Jogado por Zeus",
+        "canyon": "Jogado por Canyon",
+        "clearlove": "Jogado por Clearlove",
+        "jankos": "Jogado por Jankos",
+        "oner": "Jogado por Oner",
+        "peanut": "Jogado por Peanut",
+        "bjergsen": "Jogado por Bjergsen",
+        "caps": "Jogado por Caps",
+        "chovy": "Jogado por Chovy",
+        "faker": "Jogado por Faker",
+        "knight": "Jogado por Knight",
+        "perkz": "Jogado por Perkz",
+        "scout": "Jogado por Scout",
+        "showmaker": "Jogado por ShowMaker",
+        "deft": "Jogado por Deft",
+        "doublelift": "Jogado por Doublelift",
+        "gumayusi": "Jogado por Gumayusi",
+        "jackeylove": "Jogado por JackeyLove",
+        "rekkles": "Jogado por Rekkles",
+        "ruler": "Jogado por Ruler",
+        "uzi": "Jogado por Uzi",
+        "viper": "Jogado por Viper",
+        "delight": "Jogado por Delight",
+        "keria": "Jogado por Keria",
+        "mata": "Jogado por Mata",
+        "mikyx": "Jogado por Mikyx",
+        "on": "Jogado por On"
+      }
+    }
+  },
+  "game": {
+    "loading": "Carregando a partida…",
+    "board": "Tabuleiro",
+    "searchPlaceholder": "Digite o nome de um campeão",
+    "noMatch": "Nenhum campeão encontrado",
+    "used": "usado",
+    "cancelPick": "Cancelar",
+    "cellEmpty": "vazia",
+    "cellMine": "sua",
+    "cellTheirs": "do oponente",
+    "steal": "Roubar",
+    "yourTurn": "Sua vez",
+    "theirTurn": "Vez de {{name}}",
+    "timeLeft": "Tempo restante neste turno",
+    "pickACell": "Escolha uma casa e diga um campeão que se encaixe nas duas categorias dela.",
+    "pickClaim": "Ocupar a casa de «{{row}}» e «{{col}}»",
+    "pickSteal": "Roubar a casa de «{{row}}» e «{{col}}»",
+    "stealsLeft": "Roubos restantes: você {{mine}}, oponente {{theirs}}",
+    "turn": {
+      "claimed": "{{name}} ocupou uma casa com {{champion}}.",
+      "stolen": "{{name}} roubou uma casa com {{champion}}.",
+      "wrong": "{{name}} errou e perdeu a vez.",
+      "already-used": "{{name}} escolheu um campeão já usado e perdeu a vez.",
+      "timeout": "O tempo de {{name}} acabou."
+    },
+    "offerDraw": "Oferecer empate",
+    "drawOffered": "{{name}} oferece empate.",
+    "drawWaiting": "Empate oferecido. Aguardando resposta.",
+    "accept": "Aceitar",
+    "decline": "Recusar",
+    "roundWon": "Você venceu a rodada!",
+    "roundLost": "{{name}} venceu a rodada.",
+    "roundDraw": "A rodada terminou empatada.",
+    "nextRound": "Próxima rodada em {{count}} s",
+    "seriesWon": "Você venceu a série!",
+    "seriesLost": "Você perdeu a série.",
+    "youForfeited": "Você desistiu. Seu oponente vence.",
+    "opponentForfeited": "Seu oponente desistiu. Você vence!",
+    "rematch": "Revanche",
+    "rematchWaiting": "Aguardando seu oponente…",
+    "rematchAsked": "{{name}} quer uma revanche.",
+    "forfeit": "Desistir",
+    "forfeitConfirm": "Desistir e deixar seu oponente vencer a série?",
+    "forfeitYes": "Sim, desistir",
+    "forfeitNo": "Continuar jogando"
+  }
+}

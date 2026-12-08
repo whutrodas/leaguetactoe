@@ -112,6 +112,22 @@ describe("Home", () => {
     await waitFor(() => expect(screen.getByRole("alert").textContent).toContain("Can't reach"));
   });
 
+  it("says when the other player already uses the nickname", async () => {
+    enterLobby.mockResolvedValueOnce({
+      ok: false,
+      error: { code: "illegal-action", message: "x", reason: "name-taken" },
+    });
+    renderHome();
+    type("Nickname", "Ana");
+    type("Lobby code", "ABC234");
+    fireEvent.click(screen.getByRole("button", { name: "Join" }));
+    await waitFor(() =>
+      expect(screen.getByRole("alert").textContent).toBe(
+        "The other player already uses that name.",
+      ),
+    );
+  });
+
   it("saves the nickname when Enter is pressed in its field", () => {
     renderHome();
     type("Nickname", " Cy ");

@@ -84,6 +84,10 @@ If `TRUST_PROXY` doesn't match the proxies in front, the server logs a warning o
 
 With `REDIS_URL` set, each change to a lobby is saved within about 100 ms, and everything is written on shutdown (`SIGTERM`). After a restart, a lobby is loaded when its first player comes back; the current turn starts over with its full time. Saved lobbies expire after an hour without changes. If Redis is down the game keeps running and saving resumes once it is back.
 
+### Translations
+
+The web app's texts are in `apps/web/src/i18n`, one file per language; `en.json` is the source and a test fails when another language is missing a key. Champion names come from Riot's Data Dragon with the dataset. The class names and skin line names in the other languages are Riot's own words: `npm run fetch:terms -w @leaguetactoe/data` fetches them from Data Dragon (classes) and Community Dragon (skin lines, mirrored from the game client) and writes them into the language files. Run it after the data refresh adds a skin line. The rest of the texts (the interface, regions, positions and ability labels) have no Riot source and are written by hand, so they should be reviewed by native speakers.
+
 ### Refreshing the datasets
 
 The datasets in `packages/data/data` are generated. A scheduled workflow refreshes them every Wednesday and opens a pull request when something changed. To run it yourself:

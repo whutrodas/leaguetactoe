@@ -162,7 +162,7 @@ describe("waiting room as host", () => {
     expect((screen.getByLabelText("Series format") as HTMLSelectElement).value).toBe("bo3");
   });
 
-  it("shows the server's reason when the game can't start", async () => {
+  it("shows why the game can't start in the player's language", async () => {
     request.mockImplementation(
       (event) =>
         Promise.resolve(
@@ -171,7 +171,8 @@ describe("waiting room as host", () => {
                 ok: false,
                 error: {
                   code: "illegal-action",
-                  message: "Couldn't build a grid with these settings.",
+                  message: "Server text",
+                  reason: "no-grid",
                 },
               }
             : { ok: true },
@@ -182,7 +183,7 @@ describe("waiting room as host", () => {
     fireEvent.click(screen.getByRole("button", { name: "Start game" }));
     await waitFor(() =>
       expect(screen.getByRole("alert").textContent).toBe(
-        "Couldn't build a grid with these settings.",
+        "Couldn't build a grid with these settings. Turn on more category families or turn off steals.",
       ),
     );
   });

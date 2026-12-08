@@ -86,7 +86,15 @@
       "game-over": "The game is over.",
       "series-not-over": "The series isn't over yet.",
       "rematch-unavailable": "A rematch isn't possible after this game.",
-      "opponent-away": "Your opponent isn't here for a rematch."
+      "opponent-away": "Your opponent isn't here for a rematch.",
+      "already-started": "The game has already started.",
+      "waiting-for-opponent": "Wait for another player to join.",
+      "opponent-offline": "Both players must be connected.",
+      "no-grid": "Couldn't build a grid with these settings. Turn on more category families or turn off steals.",
+      "name-taken": "The other player already uses that name.",
+      "in-another-lobby": "Leave your current lobby first.",
+      "disconnected": "You were disconnected. Please try again.",
+      "settings-locked": "Settings can't change once the game has started."
     }
   },
   "footer": {

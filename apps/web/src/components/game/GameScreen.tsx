@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
 import { leaveLobby } from "../../lib/connection.js";
-import { errorKey } from "../../lib/errors.js";
+import { errorText } from "../../lib/errors.js";
 import {
   forfeitGame,
   offerDraw,
@@ -79,12 +79,7 @@ export function GameScreen({ lobby }: { lobby: LobbyState }) {
 
   const report = (response: Response) => {
     if (response.ok) return setError(null);
-    const { code, message, reason } = response.error;
-    // Translated text first, like the lobby screens: the reason's own text,
-    // then the code's. The server's (English) words only for a code the app
-    // has no text for.
-    const general = t(errorKey(code), { defaultValue: message ?? t("errors.generic") });
-    setError(reason ? t(`errors.game.${reason}`, { defaultValue: general }) : general);
+    setError(errorText(t, response.error));
   };
   const act = async (run: () => Promise<Response>) => {
     setBusy(true);
