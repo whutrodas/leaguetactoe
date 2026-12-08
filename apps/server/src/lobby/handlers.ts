@@ -41,6 +41,8 @@ export interface LobbyModuleOptions {
   onResumed?: (socket: GameSocket) => void;
   /** Called when a player in a running game stayed away past the grace period. */
   onAbandoned?: (code: string, seat: Seat) => void;
+  /** Lobbies one address can create in a minute. Default `CREATE_LIMIT`. */
+  createLimit?: number;
 }
 
 /**
@@ -55,7 +57,7 @@ export function createLobbyModule(
   const now = options.now ?? Date.now;
   const addressOf = options.addressOf ?? ((socket: GameSocket) => socket.handshake.address);
   const eventLimiter = new RateLimiter(EVENT_LIMIT, EVENT_WINDOW_MS);
-  const createLimiter = new RateLimiter(CREATE_LIMIT, CREATE_WINDOW_MS);
+  const createLimiter = new RateLimiter(options.createLimit ?? CREATE_LIMIT, CREATE_WINDOW_MS);
 
   const broadcastState = (lobby: Lobby) => {
     io.to(roomOf(lobby.code)).emit("lobby:state", store.toState(lobby) satisfies LobbyState);

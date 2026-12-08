@@ -1,5 +1,6 @@
 node_modules
 dist
+dist-e2e
 coverage
 package-lock.json
 packages/data/data

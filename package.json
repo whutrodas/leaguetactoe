@@ -10,7 +10,8 @@
     "packages/shared",
     "packages/data",
     "apps/server",
-    "apps/web"
+    "apps/web",
+    "apps/e2e"
   ],
   "scripts": {
     "build": "npm run build --workspaces --if-present",
@@ -20,7 +21,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "npm run test --workspaces --if-present",
-    "check:esm": "node scripts/check-esm.mjs"
+    "check:esm": "node scripts/check-esm.mjs",
+    "e2e": "npm run e2e -w @leaguetactoe/e2e"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

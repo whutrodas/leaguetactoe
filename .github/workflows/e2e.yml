@@ -1,0 +1,54 @@
+name: E2E
+
+# Two real browsers play a game against the built server and web app.
+#
+# On pull requests it only runs when something the game depends on changed, so
+# docs and data refreshes skip it. The deploy workflow calls it too
+# (`uses: ./.github/workflows/e2e.yml`) and deploys only when it passes.
+on:
+  pull_request:
+    paths:
+      - "apps/web/**"
+      - "apps/server/**"
+      - "apps/e2e/**"
+      - "packages/shared/**"
+      - "packages/data/src/**"
+      - "package-lock.json"
+      - ".github/workflows/e2e.yml"
+  workflow_call:
+  workflow_dispatch:
+
+concurrency:
+  group: e2e-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      # The test builds the web app itself, pointing at the test server.
+      - run: npm run build -w @leaguetactoe/shared -w @leaguetactoe/data -w @leaguetactoe/server
+      - run: npx playwright install --with-deps chromium
+        working-directory: apps/e2e
+      - run: npm run e2e
+
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: playwright-report
+          path: |
+            apps/e2e/playwright-report/
+            apps/e2e/test-results/
+          retention-days: 7

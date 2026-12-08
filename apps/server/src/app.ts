@@ -102,6 +102,7 @@ export function createApp(config: ServerConfig, options: AppOptions = {}): App {
     onResumed: game.sendState,
     onAbandoned: game.abandon,
     addressOf: config.trustProxy ? forwardedAddress : undefined,
+    createLimit: config.createLimit,
   });
   const handlers: Handlers = { ...lobby.handlers, ...game.handlers, ...options.handlers };
 
