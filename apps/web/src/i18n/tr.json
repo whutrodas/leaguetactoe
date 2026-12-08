@@ -1,0 +1,290 @@
+{
+  "app": {
+    "name": "League Tac Toe",
+    "tagline": "Her kare için bir şampiyon söyle. Arkadaşından önce üçünü yan yana getir."
+  },
+  "nav": {
+    "home": "Ana sayfa",
+    "language": "Dil"
+  },
+  "home": {
+    "nickname": "Takma ad",
+    "nicknamePlaceholder": "Çağırıcı adı",
+    "create": "Oda oluştur",
+    "creating": "Oluşturuluyor…",
+    "joinTitle": "Kodun var mı?",
+    "code": "Oda kodu",
+    "codePlaceholder": "ABC123",
+    "join": "Katıl",
+    "joining": "Katılınıyor…",
+    "nicknameSaved": "Takma ad kaydedildi.",
+    "inLobby": "{{code}} odasındasın. Başka bir oda oluşturmak veya katılmak için önce ayrıl.",
+    "backToLobby": "Odaya dön",
+    "leave": "Odadan ayrıl",
+    "leaving": "Ayrılınıyor…"
+  },
+  "lobby": {
+    "title": "Oda {{code}}",
+    "back": "Ana sayfaya dön",
+    "leave": "Odadan ayrıl",
+    "connecting": "Bağlanılıyor…",
+    "closed": {
+      "idle": "Kimse etkin olmadığı için bu oda kapandı.",
+      "host-left": "Kurucu ayrıldığı için oda kapandı.",
+      "server-shutdown": "Sunucu yeniden başlatılıyor. Lütfen yeni bir oda oluştur.",
+      "gone": "Bu oda artık mevcut değil."
+    },
+    "retry": "Tekrar dene",
+    "elsewhere": "Zaten {{code}} odasındasın.",
+    "goThere": "{{code}} odasına git",
+    "joinTitle": "{{code}} odasına katıl",
+    "players": "Oyuncular",
+    "host": "Kurucu",
+    "you": "sen",
+    "away": "bağlantısı koptu",
+    "waitingOpponent": "Rakip bekleniyor…",
+    "start": "Oyunu başlat",
+    "starting": "Başlatılıyor…",
+    "startNeedsOpponent": "Başlamak için bir rakip gerekli.",
+    "startNeedsConnected": "Başlamak için iki oyuncunun da bağlı olması gerekir.",
+    "hostStarts": "Oyunu kurucu başlatacak."
+  },
+  "notFound": {
+    "title": "Sayfa bulunamadı",
+    "back": "Ana sayfaya dön"
+  },
+  "validation": {
+    "nickname": "Bir takma ad gir (1 ila 24 karakter).",
+    "code": "6 karakterlik oda kodunu gir."
+  },
+  "errors": {
+    "generic": "Bir şeyler ters gitti. Lütfen tekrar dene.",
+    "offline": "Sunucuya ulaşılamıyor. Lütfen tekrar dene.",
+    "lobby-not-found": "Bu kodla bir oda yok.",
+    "lobby-full": "Bu oda dolu.",
+    "rate-limited": "Çok fazla istek. Biraz bekleyip tekrar dene.",
+    "illegal-action": "Bu şu anda mümkün değil.",
+    "invalid-payload": "Takma adı ve kodu kontrol edip tekrar dene.",
+    "not-in-lobby": "Bir odada değilsin.",
+    "not-host": "Bunu yalnızca kurucu yapabilir.",
+    "not-implemented": "Bu henüz kullanılamıyor.",
+    "game": {
+      "round-over": "Bu tur zaten bitti.",
+      "not-your-turn": "Sıra sende değil.",
+      "invalid-cell": "Böyle bir kare yok.",
+      "cell-taken": "Bu kare zaten alınmış.",
+      "steals-disabled": "Bu odada çalma kapalı.",
+      "no-steals-left": "Çalma hakkın kalmadı.",
+      "not-stealable": "Yalnızca rakibinin sahip olduğu bir kareyi çalabilirsin.",
+      "unknown-champion": "Bu şampiyon oyunda yok.",
+      "not-available": "Henüz beraberlik teklif edilemez.",
+      "offer-pending": "Zaten açık bir beraberlik teklifi var.",
+      "already-offered": "Bu turda zaten beraberlik teklif ettin.",
+      "no-offer": "Yanıtlanacak bir beraberlik teklifi yok.",
+      "own-offer": "Kendi beraberlik teklifini yanıtlayamazsın.",
+      "game-not-started": "Oyun henüz başlamadı.",
+      "game-over": "Oyun bitti.",
+      "series-not-over": "Seri henüz bitmedi.",
+      "rematch-unavailable": "Bu oyundan sonra rövanş mümkün değil.",
+      "opponent-away": "Rakibin rövanş için burada değil.",
+      "already-started": "Oyun zaten başladı.",
+      "waiting-for-opponent": "Başka bir oyuncunun katılmasını bekle.",
+      "opponent-offline": "İki oyuncunun da bağlı olması gerekiyor.",
+      "no-grid": "Bu ayarlarla bir tablo oluşturulamadı. Daha fazla kategori ailesi aç ya da çalmaları kapat.",
+      "name-taken": "Diğer oyuncu bu adı zaten kullanıyor.",
+      "in-another-lobby": "Önce mevcut lobinden çık.",
+      "disconnected": "Bağlantın koptu. Lütfen tekrar dene.",
+      "settings-locked": "Oyun başladıktan sonra ayarlar değiştirilemez."
+    }
+  },
+  "footer": {
+    "disclaimer": "League Tac Toe, Riot Games tarafından onaylanmamıştır ve Riot Games'in veya Riot Games ürünlerinin yapımında ya da yönetiminde resmen yer alan kişilerin görüş ve fikirlerini yansıtmaz. Riot Games ve ilgili tüm ürünler, Riot Games, Inc.'in ticari markaları veya tescilli ticari markalarıdır."
+  },
+  "share": {
+    "title": "Arkadaşını davet et",
+    "link": "Oda bağlantısı",
+    "copy": "Bağlantıyı kopyala",
+    "copied": "Kopyalandı!",
+    "qr": "Oda bağlantısının QR kodu",
+    "code": "Oda kodu"
+  },
+  "settings": {
+    "title": "Oyun ayarları",
+    "readOnly": "Bunları yalnızca kurucu değiştirebilir.",
+    "turnSeconds": "Tur başına süre",
+    "seconds": "{{count}} sn",
+    "steals": "Çalma",
+    "stealsHint": "Rakibinin sahip olduğu bir kareyi al; tur başına en fazla 3 kez.",
+    "format": "Seri biçimi",
+    "formats": {
+      "bo1": "Tek maç",
+      "bo3": "3 maçta en iyi",
+      "bo5": "5 maçta en iyi",
+      "endless": "Sonsuz"
+    },
+    "families": "Kategori aileleri",
+    "familiesHint": "En az {{count}} ailenin açık kalması gerekir, bu yüzden bunu kapatamazsın.",
+    "familyNames": {
+      "attributes": "Özellikler",
+      "lore": "Hikâye",
+      "cosmetics": "Görünümler ve kozmetikler",
+      "pro-play": "Profesyonel sahne",
+      "kit": "Yetenekler"
+    }
+  },
+  "category": {
+    "class": {
+      "assassin": "Suikastçı",
+      "fighter": "Dövüşçü",
+      "mage": "Büyücü",
+      "marksman": "Nişancı",
+      "support": "Destek",
+      "tank": "Tank"
+    },
+    "range": {
+      "melee": "Yakın dövüş",
+      "ranged": "Menzilli"
+    },
+    "position": {
+      "top": "Üst koridor",
+      "jungle": "Orman",
+      "mid": "Orta koridor",
+      "bot": "Alt koridor",
+      "support": "Destek rolü"
+    },
+    "region": {
+      "bandle-city": "Bandle Şehri",
+      "bilgewater": "Bilgewater",
+      "demacia": "Demacia",
+      "freljord": "Freljord",
+      "ionia": "Ionia",
+      "ixtal": "Ixtal",
+      "noxus": "Noxus",
+      "piltover": "Piltover",
+      "runeterra": "Runeterra",
+      "shadow-isles": "Gölge Adaları",
+      "shurima": "Shurima",
+      "targon": "Targon",
+      "void": "Boşluk",
+      "zaun": "Zaun"
+    },
+    "lore": {
+      "yordle": "Yordle",
+      "darkin": "Darkin",
+      "vastayan": "Vastaya",
+      "undead": "Ölümsüz",
+      "golem": "Golem",
+      "spirit-god": "Ruh veya tanrı"
+    },
+    "kit": {
+      "dash-leap": "Atılma veya sıçrama yeteneği var",
+      "blink": "Işınlanma yeteneği var",
+      "global-ult": "Küresel ulti",
+      "stealth": "Gizlilik yeteneği var",
+      "untargetable": "Hedef alınamaz olabilir",
+      "shield": "Kalkan yeteneği var",
+      "heal": "İyileştirme yeteneği var",
+      "revive": "Diriltebilir"
+    },
+    "skin": {
+      "prestige": "Prestij görünümü",
+      "worlds-winner": "Dünya Finalleri şampiyonu görünümü",
+      "high-noon": "Vahşi Batılı görünümü",
+      "spirit-blossom": "Ruh Çiçeği görünümü",
+      "day-job": "Meslek görünümü",
+      "project": "KOD ADI görünümü",
+      "pool-party": "Havuz Partisi görünümü",
+      "infernal": "Zebani görünümü",
+      "coven": "Cadılar Meclisi görünümü",
+      "blood-moon": "Kanlı Ay görünümü",
+      "nightbringer-and-dawnbringer": "Gecegetiren ve Şafakgetiren görünümü",
+      "victorious": "Şanlı görünümü"
+    },
+    "pro": {
+      "worlds-final": {
+        "2024": "2024 Dünya Finali'nde seçildi",
+        "2025": "2025 Dünya Finali'nde seçildi",
+        "2026": "2026 Dünya Finali'nde seçildi"
+      },
+      "player": {
+        "bin": "Bin oynadı",
+        "impact": "Impact oynadı",
+        "kiin": "Kiin oynadı",
+        "theshy": "TheShy oynadı",
+        "zeus": "Zeus oynadı",
+        "canyon": "Canyon oynadı",
+        "clearlove": "Clearlove oynadı",
+        "jankos": "Jankos oynadı",
+        "oner": "Oner oynadı",
+        "peanut": "Peanut oynadı",
+        "bjergsen": "Bjergsen oynadı",
+        "caps": "Caps oynadı",
+        "chovy": "Chovy oynadı",
+        "faker": "Faker oynadı",
+        "knight": "Knight oynadı",
+        "perkz": "Perkz oynadı",
+        "scout": "Scout oynadı",
+        "showmaker": "ShowMaker oynadı",
+        "deft": "Deft oynadı",
+        "doublelift": "Doublelift oynadı",
+        "gumayusi": "Gumayusi oynadı",
+        "jackeylove": "JackeyLove oynadı",
+        "rekkles": "Rekkles oynadı",
+        "ruler": "Ruler oynadı",
+        "uzi": "Uzi oynadı",
+        "viper": "Viper oynadı",
+        "delight": "Delight oynadı",
+        "keria": "Keria oynadı",
+        "mata": "Mata oynadı",
+        "mikyx": "Mikyx oynadı",
+        "on": "On oynadı"
+      }
+    }
+  },
+  "game": {
+    "loading": "Oyun yükleniyor…",
+    "board": "Oyun tahtası",
+    "searchPlaceholder": "Bir şampiyon adı yaz",
+    "noMatch": "Şampiyon bulunamadı",
+    "used": "kullanıldı",
+    "cancelPick": "İptal",
+    "cellEmpty": "boş",
+    "cellMine": "senin",
+    "cellTheirs": "rakibin",
+    "steal": "Çal",
+    "yourTurn": "Sıra sende",
+    "theirTurn": "Sıra {{name}} oyuncusunda",
+    "timeLeft": "Bu turda kalan süre",
+    "pickACell": "Bir kare seç, sonra her iki kategorisine de uyan bir şampiyon söyle.",
+    "pickClaim": "«{{row}}» ve «{{col}}» karesini al",
+    "pickSteal": "«{{row}}» ve «{{col}}» karesini çal",
+    "stealsLeft": "Kalan çalma: sen {{mine}}, rakip {{theirs}}",
+    "turn": {
+      "claimed": "{{name}}, {{champion}} ile bir kare aldı.",
+      "stolen": "{{name}}, {{champion}} ile bir kare çaldı.",
+      "wrong": "{{name}} yanlış bildi ve sırasını kaybetti.",
+      "already-used": "{{name}} daha önce kullanılmış bir şampiyon seçti ve sırasını kaybetti.",
+      "timeout": "{{name}} süresini doldurdu."
+    },
+    "offerDraw": "Beraberlik teklif et",
+    "drawOffered": "{{name}} beraberlik teklif ediyor.",
+    "drawWaiting": "Beraberlik teklif edildi. Yanıt bekleniyor.",
+    "accept": "Kabul et",
+    "decline": "Reddet",
+    "roundWon": "Turu kazandın!",
+    "roundLost": "{{name}} turu kazandı.",
+    "roundDraw": "Tur berabere bitti.",
+    "nextRound": "Sonraki tur {{count}} sn içinde",
+    "seriesWon": "Seriyi kazandın!",
+    "seriesLost": "Seriyi kaybettin.",
+    "youForfeited": "Pes ettin. Rakibin kazandı.",
+    "opponentForfeited": "Rakibin pes etti. Kazandın!",
+    "rematch": "Rövanş",
+    "rematchWaiting": "Rakibin bekleniyor…",
+    "rematchAsked": "{{name}} rövanş istiyor.",
+    "forfeit": "Pes et",
+    "forfeitConfirm": "Pes edip rakibinin seriyi kazanmasına izin vermek istiyor musun?",
+    "forfeitYes": "Evet, pes et",
+    "forfeitNo": "Oynamaya devam et"
+  }
+}

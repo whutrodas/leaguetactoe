@@ -1,0 +1,290 @@
+{
+  "app": {
+    "name": "League Tac Toe",
+    "tagline": "すべてのマスにチャンピオンの名前を答えよう。友達より先に3つ並べよう。"
+  },
+  "nav": {
+    "home": "ホーム",
+    "language": "言語"
+  },
+  "home": {
+    "nickname": "ニックネーム",
+    "nicknamePlaceholder": "サモナー名",
+    "create": "ロビーを作成",
+    "creating": "作成中…",
+    "joinTitle": "コードをお持ちですか？",
+    "code": "ロビーコード",
+    "codePlaceholder": "ABC123",
+    "join": "参加",
+    "joining": "参加中…",
+    "nicknameSaved": "ニックネームを保存しました。",
+    "inLobby": "ロビー {{code}} に参加中です。別のロビーを作成または参加するには、先に退出してください。",
+    "backToLobby": "ロビーに戻る",
+    "leave": "ロビーを退出",
+    "leaving": "退出中…"
+  },
+  "lobby": {
+    "title": "ロビー {{code}}",
+    "back": "ホームに戻る",
+    "leave": "ロビーを退出",
+    "connecting": "接続中…",
+    "closed": {
+      "idle": "誰も操作しなかったため、ロビーは閉じられました。",
+      "host-left": "ホストが退出したため、ロビーは閉じられました。",
+      "server-shutdown": "サーバーを再起動しています。新しいロビーを作成してください。",
+      "gone": "このロビーは利用できなくなりました。"
+    },
+    "retry": "再試行",
+    "elsewhere": "すでにロビー {{code}} に参加しています。",
+    "goThere": "ロビー {{code}} へ移動",
+    "joinTitle": "ロビー {{code}} に参加",
+    "players": "プレイヤー",
+    "host": "ホスト",
+    "you": "あなた",
+    "away": "切断中",
+    "waitingOpponent": "対戦相手を待っています…",
+    "start": "ゲーム開始",
+    "starting": "開始中…",
+    "startNeedsOpponent": "開始するには対戦相手が必要です。",
+    "startNeedsConnected": "開始するには両方のプレイヤーが接続している必要があります。",
+    "hostStarts": "ホストがゲームを開始します。"
+  },
+  "notFound": {
+    "title": "ページが見つかりません",
+    "back": "ホームに戻る"
+  },
+  "validation": {
+    "nickname": "ニックネームを入力してください（1〜24文字）。",
+    "code": "6文字のロビーコードを入力してください。"
+  },
+  "errors": {
+    "generic": "問題が発生しました。もう一度お試しください。",
+    "offline": "サーバーに接続できません。もう一度お試しください。",
+    "lobby-not-found": "そのコードのロビーはありません。",
+    "lobby-full": "そのロビーは満員です。",
+    "rate-limited": "リクエストが多すぎます。しばらく待ってからお試しください。",
+    "illegal-action": "今はできません。",
+    "invalid-payload": "ニックネームとコードを確認して、もう一度お試しください。",
+    "not-in-lobby": "ロビーに参加していません。",
+    "not-host": "ホストだけが行えます。",
+    "not-implemented": "まだ利用できません。",
+    "game": {
+      "round-over": "このラウンドはすでに終了しています。",
+      "not-your-turn": "あなたの番ではありません。",
+      "invalid-cell": "そのマスは存在しません。",
+      "cell-taken": "そのマスはすでに取られています。",
+      "steals-disabled": "このロビーでは奪取がオフです。",
+      "no-steals-left": "奪取の残り回数がありません。",
+      "not-stealable": "相手が持っているマスだけ奪えます。",
+      "unknown-champion": "そのチャンピオンはゲームにいません。",
+      "not-available": "まだ引き分けを提案できません。",
+      "offer-pending": "引き分けの提案がすでに出ています。",
+      "already-offered": "このターンはすでに引き分けを提案しました。",
+      "no-offer": "返答する引き分けの提案がありません。",
+      "own-offer": "自分の引き分け提案には返答できません。",
+      "game-not-started": "ゲームはまだ始まっていません。",
+      "game-over": "ゲームは終了しました。",
+      "series-not-over": "シリーズはまだ終わっていません。",
+      "rematch-unavailable": "このゲームの後は再戦できません。",
+      "opponent-away": "相手が再戦のために席にいません。",
+      "already-started": "ゲームはすでに始まっています。",
+      "waiting-for-opponent": "ほかのプレイヤーの参加を待ってください。",
+      "opponent-offline": "両方のプレイヤーが接続している必要があります。",
+      "no-grid": "この設定ではグリッドを作れません。カテゴリの種類を増やすか、奪取をオフにしてください。",
+      "name-taken": "相手のプレイヤーがすでにその名前を使っています。",
+      "in-another-lobby": "先に現在のロビーから退出してください。",
+      "disconnected": "接続が切れました。もう一度お試しください。",
+      "settings-locked": "ゲーム開始後は設定を変更できません。"
+    }
+  },
+  "footer": {
+    "disclaimer": "League Tac Toe は Riot Games の公認を受けておらず、Riot Games または Riot Games の関連作品の制作・管理に公式に携わる方々の見解や意見を反映するものではありません。Riot Games および関連するすべての作品は、Riot Games, Inc. の商標または登録商標です。"
+  },
+  "share": {
+    "title": "友達を招待",
+    "link": "ロビーのリンク",
+    "copy": "リンクをコピー",
+    "copied": "コピーしました！",
+    "qr": "ロビーリンクのQRコード",
+    "code": "ロビーコード"
+  },
+  "settings": {
+    "title": "ゲーム設定",
+    "readOnly": "ホストだけが変更できます。",
+    "turnSeconds": "1ターンの時間",
+    "seconds": "{{count}}秒",
+    "steals": "奪取",
+    "stealsHint": "相手が持っているマスを奪います。1ラウンドにつき最大3回。",
+    "format": "シリーズ形式",
+    "formats": {
+      "bo1": "1本勝負",
+      "bo3": "3本勝負",
+      "bo5": "5本勝負",
+      "endless": "エンドレス"
+    },
+    "families": "カテゴリの種類",
+    "familiesHint": "少なくとも {{count}} 種類をオンにしておく必要があるため、これはオフにできません。",
+    "familyNames": {
+      "attributes": "属性",
+      "lore": "世界観",
+      "cosmetics": "スキンと装飾",
+      "pro-play": "プロの試合",
+      "kit": "スキル"
+    }
+  },
+  "category": {
+    "class": {
+      "assassin": "アサシン",
+      "fighter": "ファイター",
+      "mage": "メイジ",
+      "marksman": "マークスマン",
+      "support": "サポート",
+      "tank": "タンク"
+    },
+    "range": {
+      "melee": "近接",
+      "ranged": "遠距離"
+    },
+    "position": {
+      "top": "トップ",
+      "jungle": "ジャングル",
+      "mid": "ミッド",
+      "bot": "ボット",
+      "support": "サポートのポジション"
+    },
+    "region": {
+      "bandle-city": "バンドルシティ",
+      "bilgewater": "ビルジウォーター",
+      "demacia": "デマーシア",
+      "freljord": "フレヨルド",
+      "ionia": "アイオニア",
+      "ixtal": "イクスタル",
+      "noxus": "ノクサス",
+      "piltover": "ピルトーヴァー",
+      "runeterra": "ルーンテラ",
+      "shadow-isles": "シャドウアイル",
+      "shurima": "シュリーマ",
+      "targon": "ターゴン",
+      "void": "ヴォイド",
+      "zaun": "ゾウン"
+    },
+    "lore": {
+      "yordle": "ヨードル",
+      "darkin": "ダーキン",
+      "vastayan": "ヴァスタヤ",
+      "undead": "アンデッド",
+      "golem": "ゴーレム",
+      "spirit-god": "精霊または神"
+    },
+    "kit": {
+      "dash-leap": "ダッシュまたはジャンプを持つ",
+      "blink": "ブリンクを持つ",
+      "global-ult": "グローバルウルト",
+      "stealth": "ステルスを持つ",
+      "untargetable": "ターゲット不可になれる",
+      "shield": "シールドを持つ",
+      "heal": "回復を持つ",
+      "revive": "蘇生できる"
+    },
+    "skin": {
+      "prestige": "プレステージスキン",
+      "worlds-winner": "ワールド優勝スキン",
+      "high-noon": "荒野スキン",
+      "spirit-blossom": "精霊の花祭りスキン",
+      "day-job": "アルバイトスキン",
+      "project": "PROJECTスキン",
+      "pool-party": "プールパーティースキン",
+      "infernal": "地獄の業火スキン",
+      "coven": "盟約の魔女スキン",
+      "blood-moon": "ブラッドムーンスキン",
+      "nightbringer-and-dawnbringer": "混沌の闇＆秩序の光スキン",
+      "victorious": "勝利の栄光スキン"
+    },
+    "pro": {
+      "worlds-final": {
+        "2024": "2024年ワールド決勝で選ばれた",
+        "2025": "2025年ワールド決勝で選ばれた",
+        "2026": "2026年ワールド決勝で選ばれた"
+      },
+      "player": {
+        "bin": "Binが使用",
+        "impact": "Impactが使用",
+        "kiin": "Kiinが使用",
+        "theshy": "TheShyが使用",
+        "zeus": "Zeusが使用",
+        "canyon": "Canyonが使用",
+        "clearlove": "Clearloveが使用",
+        "jankos": "Jankosが使用",
+        "oner": "Onerが使用",
+        "peanut": "Peanutが使用",
+        "bjergsen": "Bjergsenが使用",
+        "caps": "Capsが使用",
+        "chovy": "Chovyが使用",
+        "faker": "Fakerが使用",
+        "knight": "Knightが使用",
+        "perkz": "Perkzが使用",
+        "scout": "Scoutが使用",
+        "showmaker": "ShowMakerが使用",
+        "deft": "Deftが使用",
+        "doublelift": "Doubleliftが使用",
+        "gumayusi": "Gumayusiが使用",
+        "jackeylove": "JackeyLoveが使用",
+        "rekkles": "Rekklesが使用",
+        "ruler": "Rulerが使用",
+        "uzi": "Uziが使用",
+        "viper": "Viperが使用",
+        "delight": "Delightが使用",
+        "keria": "Keriaが使用",
+        "mata": "Mataが使用",
+        "mikyx": "Mikyxが使用",
+        "on": "Onが使用"
+      }
+    }
+  },
+  "game": {
+    "loading": "ゲームを読み込み中…",
+    "board": "ゲーム盤",
+    "searchPlaceholder": "チャンピオン名を入力",
+    "noMatch": "チャンピオンが見つかりません",
+    "used": "使用済み",
+    "cancelPick": "キャンセル",
+    "cellEmpty": "空き",
+    "cellMine": "自分のマス",
+    "cellTheirs": "相手のマス",
+    "steal": "奪取",
+    "yourTurn": "あなたの番",
+    "theirTurn": "{{name}}の番",
+    "timeLeft": "このターンの残り時間",
+    "pickACell": "マスを選び、その2つのカテゴリの両方に当てはまるチャンピオンを答えてください。",
+    "pickClaim": "「{{row}}」と「{{col}}」のマスを取る",
+    "pickSteal": "「{{row}}」と「{{col}}」のマスを奪う",
+    "stealsLeft": "奪取の残り：あなた {{mine}}、相手 {{theirs}}",
+    "turn": {
+      "claimed": "{{name}} が {{champion}} でマスを取りました。",
+      "stolen": "{{name}} が {{champion}} でマスを奪いました。",
+      "wrong": "{{name}} は不正解で、ターンを失いました。",
+      "already-used": "{{name}} は使用済みのチャンピオンを選び、ターンを失いました。",
+      "timeout": "{{name}} は時間切れです。"
+    },
+    "offerDraw": "引き分けを提案",
+    "drawOffered": "{{name}} が引き分けを提案しています。",
+    "drawWaiting": "引き分けを提案しました。返答を待っています。",
+    "accept": "受け入れる",
+    "decline": "断る",
+    "roundWon": "ラウンドに勝ちました！",
+    "roundLost": "{{name}} がラウンドに勝ちました。",
+    "roundDraw": "このラウンドは引き分けです。",
+    "nextRound": "{{count}}秒後に次のラウンド",
+    "seriesWon": "シリーズに勝ちました！",
+    "seriesLost": "シリーズに負けました。",
+    "youForfeited": "降参しました。相手の勝ちです。",
+    "opponentForfeited": "相手が降参しました。あなたの勝ちです！",
+    "rematch": "再戦",
+    "rematchWaiting": "相手を待っています…",
+    "rematchAsked": "{{name}} が再戦を希望しています。",
+    "forfeit": "降参",
+    "forfeitConfirm": "降参して、相手にシリーズの勝利を譲りますか？",
+    "forfeitYes": "はい、降参します",
+    "forfeitNo": "続ける"
+  }
+}

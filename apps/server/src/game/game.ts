@@ -67,7 +67,7 @@ export type GameOutcome =
   | { ok: true; changed: boolean; turn: TurnEvent | null }
   | { ok: false; error: ErrorInfo; changed: boolean; turn: TurnEvent | null };
 
-/** The English text for each reason a game action is refused. */
+/** The English text for each reason an action is refused. */
 const REJECTIONS: Record<GameErrorReason, string> = {
   "round-over": "The round is over",
   "not-your-turn": "It is not your turn",
@@ -87,6 +87,15 @@ const REJECTIONS: Record<GameErrorReason, string> = {
   "series-not-over": "The series is not over yet",
   "rematch-unavailable": "Nobody is left to play a rematch",
   "opponent-away": "Your opponent is not here for a rematch",
+  "already-started": "The game has already started",
+  "waiting-for-opponent": "Wait for another player to join",
+  "opponent-offline": "Both players must be connected",
+  "no-grid":
+    "Couldn't build a grid with these settings. Turn on more category families or turn off steals.",
+  "name-taken": "The other player already uses that name",
+  "in-another-lobby": "Leave your current lobby first",
+  disconnected: "Disconnected",
+  "settings-locked": "Settings can't change once the game has started",
 };
 
 /** An `illegal-action` error with its reason, so clients can translate it. */

@@ -16,9 +16,23 @@ const renderSwitcher = (languages?: Parameters<typeof LanguageSwitcher>[0]["lang
   );
 
 describe("LanguageSwitcher", () => {
-  it("is hidden while English is the only language", () => {
-    renderSwitcher();
+  it("is hidden when only one language is offered", () => {
+    renderSwitcher([{ code: "en", name: "English" }]);
     expect(screen.queryByLabelText("Language")).toBeNull();
+  });
+
+  it("offers all eight languages by default", () => {
+    renderSwitcher();
+    expect(screen.getAllByRole("option").map((o) => o.textContent)).toEqual([
+      "English",
+      "한국어",
+      "中文",
+      "日本語",
+      "Français",
+      "Español",
+      "Português",
+      "Türkçe",
+    ]);
   });
 
   it("lists the languages it is given", () => {

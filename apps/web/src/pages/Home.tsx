@@ -9,6 +9,7 @@ import {
   onCurrentLobbyChange,
   type JoinRequest,
 } from "../lib/connection.js";
+import { errorText, type RefusedRequest } from "../lib/errors.js";
 import { loadNickname, saveNickname, validNickname } from "../lib/nickname.js";
 import { saveSession } from "../lib/session.js";
 
@@ -26,10 +27,9 @@ export function Home() {
   // another waits until they leave the one they are in.
   const currentLobby = useSyncExternalStore(onCurrentLobbyChange, getCurrentLobby);
 
-  const showError = (code: string) => {
-    const key = code === "network" ? "offline" : code;
-    setError(t(`errors.${key}`, { defaultValue: t("errors.generic") }));
-  };
+  // Only translated texts here, never the server's words.
+  const showError = (error: RefusedRequest) =>
+    setError(errorText(t, { ...error, message: undefined }));
 
   const submit = async (kind: "create" | "join") => {
     setError(null);
@@ -49,7 +49,7 @@ export function Home() {
     setBusy(kind);
     const response = await enterLobby(request);
     setBusy(null);
-    if (!response.ok) return showError(response.error.code);
+    if (!response.ok) return showError(response.error);
     saveSession(response.data);
     void navigate(`/l/${response.data.code}`);
   };
@@ -71,7 +71,7 @@ export function Home() {
     setBusy("leave");
     const response = await leaveLobby();
     setBusy(null);
-    if (!response.ok && response.error.code !== "not-in-lobby") showError(response.error.code);
+    if (!response.ok && response.error.code !== "not-in-lobby") showError(response.error);
   };
 
   const onCreate = (event: FormEvent) => {

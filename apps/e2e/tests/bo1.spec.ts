@@ -7,7 +7,8 @@ const headers = async (page: Page, role: "rowheader" | "columnheader") =>
 /** Claims or misses a cell: click it, type the champion, pick it from the list. */
 async function play(page: Page, cell: number, championName: string) {
   await page.getByRole("gridcell").nth(cell).click();
-  await page.getByRole("combobox").fill(championName);
+  // By its label: the language switcher is a combobox too.
+  await page.getByRole("combobox", { name: /claim the cell/i }).fill(championName);
   await page.getByRole("option", { name: championName, exact: true }).click();
 }
 

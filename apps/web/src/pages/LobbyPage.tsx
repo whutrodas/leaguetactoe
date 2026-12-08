@@ -5,7 +5,7 @@ import { Link, useParams } from "react-router";
 import { GameScreen } from "../components/game/GameScreen.js";
 import { WaitingRoom } from "../components/WaitingRoom.js";
 import { enterLobby, leaveLobby } from "../lib/connection.js";
-import { errorKey } from "../lib/errors.js";
+import { errorText } from "../lib/errors.js";
 import { resumeSavedSession, useLobbySnapshot } from "../lib/lobby.js";
 import { loadNickname, saveNickname } from "../lib/nickname.js";
 import { clearSession, saveSession } from "../lib/session.js";
@@ -28,12 +28,7 @@ function JoinForm({ code }: { code: string }) {
       payload: { code, playerName: parsed.data },
     });
     setBusy(false);
-    if (!response.ok) {
-      const message = "message" in response.error ? response.error.message : undefined;
-      return setError(
-        t(errorKey(response.error.code), { defaultValue: message ?? t("errors.generic") }),
-      );
-    }
+    if (!response.ok) return setError(errorText(t, response.error));
     saveNickname(parsed.data);
     saveSession(response.data);
   };
@@ -81,8 +76,7 @@ function InOtherLobby({ current }: { current: string }) {
     setBusy(false);
     // On success the store forgets the lobby and this page offers to join.
     if (response.ok || response.error.code === "not-in-lobby") return;
-    const message = "message" in response.error ? response.error.message : undefined;
-    setError(t(errorKey(response.error.code), { defaultValue: message ?? t("errors.generic") }));
+    setError(errorText(t, response.error));
   };
 
   return (

@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
 import { leaveLobby } from "../lib/connection.js";
 import { startGame, updateSettings } from "../lib/lobby.js";
-import { errorKey } from "../lib/errors.js";
+import { errorText, type RefusedRequest } from "../lib/errors.js";
 import { SettingsForm } from "./SettingsForm.js";
 import { ShareLobby } from "./ShareLobby.js";
 
@@ -17,18 +17,11 @@ export function WaitingRoom({ lobby, seat }: { lobby: LobbyState; seat: number |
   const opponent = lobby.players.find((p) => p.seat === 1);
   const everyoneHere = lobby.players.length === 2 && lobby.players.every((p) => p.connected);
 
-  type Response = { ok: true } | { ok: false; error: { code: string; message?: string } };
+  type Response = { ok: true } | { ok: false; error: RefusedRequest };
 
-  /** Shows what went wrong, or clears the message. `preferServer` shows the server's own words. */
-  const report = (response: Response, preferServer = false) => {
-    if (response.ok) return setError(null);
-    const { code, message } = response.error;
-    setError(
-      preferServer && message
-        ? message
-        : t(errorKey(code), { defaultValue: message ?? t("errors.generic") }),
-    );
-  };
+  /** Shows what went wrong in the player's language, or clears the message. */
+  const report = (response: Response) =>
+    setError(response.ok ? null : errorText(t, response.error));
 
   // Changes the server hasn't confirmed yet. Each change builds on the last one
   // and they go out one at a time, so a quick second click can't undo the first.
@@ -59,7 +52,7 @@ export function WaitingRoom({ lobby, seat }: { lobby: LobbyState; seat: number |
     const response = await startGame();
     setStarting(false);
     // On success the lobby becomes "playing" and this screen is replaced.
-    report(response, true);
+    report(response);
   };
 
   const leave = async () => {

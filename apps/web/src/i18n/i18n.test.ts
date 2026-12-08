@@ -11,12 +11,22 @@ describe("i18n", () => {
     expect(Object.keys(LANGUAGE_NAMES)).toEqual(["en", "ko", "zh", "ja", "fr", "es", "pt", "tr"]);
   });
 
-  it("offers only the languages that have translations", () => {
-    expect(LANGUAGES).toEqual([{ code: "en", name: "English" }]);
+  it("offers all eight languages in the switcher", () => {
+    expect(LANGUAGES.map((l) => l.code)).toEqual(["en", "ko", "zh", "ja", "fr", "es", "pt", "tr"]);
+    expect(LANGUAGES.find((l) => l.code === "ko")?.name).toBe("한국어");
   });
 
-  it("uses English for a language without translations", async () => {
-    await i18n.changeLanguage("ko");
+  it("shows the texts of the chosen language", async () => {
+    await i18n.changeLanguage("fr");
+    expect(i18n.t("home.create")).toBe("Créer un salon");
+    expect(i18n.t("category.class.marksman")).toBe("Tireur");
+    expect(document.documentElement.lang).toBe("fr");
+    await i18n.changeLanguage("pt-BR");
+    expect(i18n.t("home.create")).toBe("Criar sala");
+  });
+
+  it("uses English for a language the game doesn't offer", async () => {
+    await i18n.changeLanguage("de");
     expect(i18n.resolvedLanguage).toBe("en");
     expect(i18n.t("home.create")).toBe("Create lobby");
     expect(document.documentElement.lang).toBe("en");
@@ -28,7 +38,7 @@ describe("i18n", () => {
   });
 
   it("doesn't store the English fallback as the player's choice", async () => {
-    await i18n.changeLanguage("ko");
+    await i18n.changeLanguage("de");
     expect(localStorage.getItem("ltt.language")).toBeNull();
   });
 });

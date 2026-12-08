@@ -10,5 +10,6 @@ export * from "./cosmetics/index.js";
 export * from "./pro-play/index.js";
 export * from "./grid/index.js";
 export * from "./dataset/index.js";
+export * from "./terms/index.js";
 
 export const name = GAME_NAME;

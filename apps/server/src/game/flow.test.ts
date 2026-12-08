@@ -181,7 +181,7 @@ describe("starting a game", () => {
     await send(alone, "lobby:create", { playerName: "Solo" });
     expect(await send(alone, "lobby:start", {})).toMatchObject({
       ok: false,
-      error: { message: "Wait for another player to join" },
+      error: { reason: "waiting-for-opponent", message: "Wait for another player to join" },
     });
 
     const t = await table();
@@ -192,7 +192,7 @@ describe("starting a game", () => {
     await start(t);
     expect(await send(t.host, "lobby:start", {})).toMatchObject({
       ok: false,
-      error: { message: "The game has already started" },
+      error: { reason: "already-started", message: "The game has already started" },
     });
   });
 
@@ -211,7 +211,7 @@ describe("starting a game", () => {
     const t = await table();
     expect(await send(t.host, "lobby:start", {})).toMatchObject({
       ok: false,
-      error: { message: expect.stringContaining("Couldn't build a grid") },
+      error: { reason: "no-grid", message: expect.stringContaining("Couldn't build a grid") },
     });
     expect(app.store.get(t.code)?.status).toBe("waiting");
     expect(liveTimers()).toHaveLength(0);

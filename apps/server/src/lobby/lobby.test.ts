@@ -117,11 +117,11 @@ describe("create and join", () => {
     const { code } = await create(host);
     expect(await send(host, "lobby:create", { playerName: "Ana" })).toMatchObject({
       ok: false,
-      error: { code: "illegal-action" },
+      error: { code: "illegal-action", reason: "in-another-lobby" },
     });
     expect(await send(host, "lobby:join", { code, playerName: "Ana2" })).toMatchObject({
       ok: false,
-      error: { code: "illegal-action" },
+      error: { code: "illegal-action", reason: "in-another-lobby" },
     });
   });
 });
@@ -493,7 +493,7 @@ describe("session:resume", () => {
     const { code, token } = await create(host);
     expect(await send(host, "session:resume", { code, token })).toMatchObject({
       ok: false,
-      error: { code: "illegal-action" },
+      error: { code: "illegal-action", reason: "in-another-lobby" },
     });
   });
 });

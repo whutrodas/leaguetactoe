@@ -85,7 +85,7 @@ describe("join", () => {
     if (!created.ok) throw new Error("rejected");
     expect(store.join(created.lobby.code, "ANA")).toMatchObject({
       ok: false,
-      error: { code: "illegal-action" },
+      error: { code: "illegal-action", reason: "name-taken" },
     });
   });
 
@@ -162,7 +162,7 @@ describe("settings", () => {
     if (lobby) lobby.status = "playing";
     expect(store.setSettings(code, 0, settings)).toMatchObject({
       ok: false,
-      error: { code: "illegal-action" },
+      error: { code: "illegal-action", reason: "settings-locked" },
     });
   });
 });
