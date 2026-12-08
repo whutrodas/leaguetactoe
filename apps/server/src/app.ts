@@ -4,11 +4,12 @@ import type { ClientToServerEvents, ServerToClientEvents } from "@leaguetactoe/s
 import { Server } from "socket.io";
 import type { ServerConfig } from "./config.js";
 import { registerHandlers, type Handlers, type SocketData } from "./handlers.js";
-import { createLobbyModule, forwardedAddress } from "./lobby/handlers.js";
+import { createLobbyModule, forwardedAddress, forwardedFor } from "./lobby/handlers.js";
 import { LobbyStore } from "./lobby/store.js";
 import { loadGameData } from "@leaguetactoe/data";
 import { clientChampionList, indexGameData, type IndexedData } from "./game/dataset.js";
 import { createGameModule, type Scheduler } from "./game/handlers.js";
+import { LobbySaver, SNAPSHOT_VERSION, type KeyValue } from "./persist/saver.js";
 
 export type GameServer = Server<
   ClientToServerEvents,
@@ -31,6 +32,11 @@ export interface AppOptions {
   random?: () => number;
   /** Runs the turn timers. Replace in tests to fire them by hand. */
   scheduler?: Scheduler;
+  /**
+   * Where lobbies are saved so they survive a restart (Redis in production).
+   * Left out, they only live in memory. `close()` closes it.
+   */
+  keyValue?: KeyValue;
 }
 
 export interface App {
@@ -43,8 +49,10 @@ export interface App {
   sweep(): void;
   /** Starts listening and resolves with the port in use. */
   listen(): Promise<number>;
-  /** Disconnects every client and stops listening. */
+  /** Disconnects every client, stops listening and writes unsaved changes. */
   close(): Promise<void>;
+  /** Writes unsaved changes now. For tests. */
+  flush(): Promise<void>;
 }
 
 /**
@@ -87,6 +95,17 @@ export function createApp(config: ServerConfig, options: AppOptions = {}): App {
   });
 
   const store = options.store ?? new LobbyStore({ now: options.now, random: options.random });
+  const saver = options.keyValue
+    ? new LobbySaver(options.keyValue, {
+        snapshot: (code) => {
+          const saved = store.get(code);
+          if (!saved) return undefined;
+          return { version: SNAPSHOT_VERSION, lobby: saved, game: game.snapshot(code) };
+        },
+      })
+    : undefined;
+  const markChanged = (code: string) => saver?.markChanged(code);
+
   const game = createGameModule(io, store, indexed, {
     now: options.now,
     random: options.random,
@@ -95,18 +114,70 @@ export function createApp(config: ServerConfig, options: AppOptions = {}): App {
       const changed = store.get(code);
       if (changed) lobby.broadcastState(changed);
     },
+    onChanged: markChanged,
   });
+
+  /** One load per code at a time, so two players coming back load it once. */
+  const loading = new Map<string, Promise<void>>();
+  const load = async (code: string) => {
+    if (!saver || store.get(code)) return;
+    const saved = await saver.load(code);
+    if (!saved || store.get(code)) return;
+    const restored = store.restore(saved.lobby);
+    if (!restored) return;
+    if (saved.game && !game.restore(code, saved.game)) {
+      // The game can't be rebuilt (the dataset changed): drop the lobby.
+      store.leave(code, 0);
+      markChanged(code);
+    }
+  };
+
   const lobby = createLobbyModule(io, store, {
     now: options.now,
-    onClosed: game.close,
+    onClosed: (code) => {
+      game.close(code);
+      markChanged(code);
+    },
     onResumed: game.sendState,
     onAbandoned: game.abandon,
-    addressOf: config.trustProxy ? forwardedAddress : undefined,
+    addressOf:
+      config.trustProxy > 0 ? (socket) => forwardedAddress(socket, config.trustProxy) : undefined,
     createLimit: config.createLimit,
+    onChanged: markChanged,
+    load: saver
+      ? (code) => {
+          let pending = loading.get(code);
+          if (!pending) {
+            pending = load(code).finally(() => loading.delete(code));
+            loading.set(code, pending);
+          }
+          return pending;
+        }
+      : undefined,
+    reserve: saver ? (code) => saver.reserve(code) : undefined,
   });
   const handlers: Handlers = { ...lobby.handlers, ...game.handlers, ...options.handlers };
 
+  // A wrong TRUST_PROXY makes every player share one lobby creation limit, or
+  // lets clients fake their address. Say so once, when the first request shows it.
+  let proxyWarned = false;
   io.on("connection", (socket) => {
+    if (!proxyWarned) {
+      const entries = forwardedFor(socket).length;
+      if (config.trustProxy === 0 && entries > 0) {
+        proxyWarned = true;
+        console.warn(
+          "Requests carry X-Forwarded-For but TRUST_PROXY is off, so every player behind the proxy " +
+            "shares one lobby creation limit. Set TRUST_PROXY to the number of proxies in front.",
+        );
+      } else if (config.trustProxy > 0 && entries < config.trustProxy) {
+        proxyWarned = true;
+        console.warn(
+          `TRUST_PROXY is ${config.trustProxy} but a request's X-Forwarded-For has ${entries} ` +
+            "entries. Check that the setting matches the number of proxies in front.",
+        );
+      }
+    }
     registerHandlers(socket, handlers, { allow: lobby.allow, onEvent: lobby.onEvent });
     socket.on("disconnect", () => lobby.onDisconnect(socket));
   });
@@ -128,11 +199,15 @@ export function createApp(config: ServerConfig, options: AppOptions = {}): App {
           resolve((httpServer.address() as AddressInfo).port);
         });
       }),
-    close: () =>
-      new Promise((resolve, reject) => {
-        clearInterval(timer);
-        // io.close() also closes the HTTP server it is attached to.
-        void io.close((error) => (error ? reject(error) : resolve()));
-      }),
+    close: async () => {
+      clearInterval(timer);
+      // io.close() also closes the HTTP server it is attached to.
+      await new Promise<void>((resolve, reject) =>
+        io.close((error) => (error ? reject(error) : resolve())),
+      );
+      // Saved after the disconnects, so the saved lobbies show nobody connected.
+      await saver?.close();
+    },
+    flush: () => saver?.flush() ?? Promise.resolve(),
   };
 }

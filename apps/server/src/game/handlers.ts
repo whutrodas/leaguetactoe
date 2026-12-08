@@ -2,10 +2,10 @@ import { GridGenerationError } from "@leaguetactoe/data";
 import type { ErrorInfo, RevealedCell, Seat } from "@leaguetactoe/shared";
 import type { GameServer } from "../app.js";
 import { fail, type GameSocket, type Handlers } from "../handlers.js";
-import { roomOf } from "../lobby/handlers.js";
+import { roomOf, socketsIn } from "../lobby/handlers.js";
 import type { LobbyStore } from "../lobby/store.js";
 import type { IndexedData } from "./dataset.js";
-import { Game, illegal, type GameOutcome } from "./game.js";
+import { Game, illegal, type GameOutcome, type GameSnapshot } from "./game.js";
 
 /** Runs `fn` after `ms`. Replace in tests to fire timers by hand. */
 export interface Scheduler {
@@ -24,6 +24,8 @@ export interface GameModuleOptions {
   scheduler?: Scheduler;
   /** Called after the lobby's status changed, so clients get a new `lobby:state`. */
   onLobbyChanged?: (code: string) => void;
+  /** Called after any change to a game, for example to save it. */
+  onChanged?: (code: string) => void;
 }
 
 interface Running {
@@ -52,12 +54,7 @@ export function createGameModule(
   const scheduler = options.scheduler ?? realScheduler;
   const games = new Map<string, Running>();
 
-  const socketsOf = (code: string): GameSocket[] => {
-    const ids = io.sockets.adapter.rooms.get(roomOf(code)) ?? new Set<string>();
-    return [...ids]
-      .map((id) => io.sockets.sockets.get(id))
-      .filter((socket): socket is GameSocket => socket !== undefined);
-  };
+  const socketsOf = (code: string): GameSocket[] => socketsIn(io, code);
 
   /** Each player gets their own `game:state`; none of it holds answer lists. */
   const broadcastState = (code: string) => {
@@ -104,6 +101,7 @@ export function createGameModule(
     }
     sendReveal(code);
     reschedule(code);
+    options.onChanged?.(code);
   };
 
   /** Once per ended round, tells everyone an example answer for each open cell. */
@@ -185,6 +183,7 @@ export function createGameModule(
         throw error;
       }
       games.set(code, { game, reveal: null });
+      options.onChanged?.(code);
       store.setStatus(code, "playing");
       options.onLobbyChanged?.(code);
       broadcastState(code);
@@ -226,6 +225,22 @@ export function createGameModule(
       if (!running) return;
       socket.emit("game:state", running.game.view(seat, now()));
       if (running.reveal) socket.emit("game:reveal", { cells: running.reveal });
+    },
+    /** The game as saved between restarts, or null when the lobby has none. */
+    snapshot: (code: string): { game: GameSnapshot; reveal: RevealedCell[] | null } | null => {
+      const running = games.get(code);
+      return running ? { game: running.game.toSnapshot(), reveal: running.reveal } : null;
+    },
+    /**
+     * Brings back a saved game and restarts its timer. Returns false when it
+     * can't be rebuilt, so the caller can drop the lobby.
+     */
+    restore: (code: string, saved: { game: GameSnapshot; reveal: RevealedCell[] | null }) => {
+      const game = Game.fromSnapshot(saved.game, indexed, now());
+      if (!game) return false;
+      games.set(code, { game, reveal: saved.reveal });
+      reschedule(code);
+      return true;
     },
     /** A player is gone for good (grace period over): they forfeit. */
     abandon: (code: string, seat: Seat) => {

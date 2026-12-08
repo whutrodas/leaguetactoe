@@ -59,7 +59,7 @@ beforeEach(async () => {
     return n / 2147483647;
   };
   app = createApp(
-    { port: 0, host: "127.0.0.1", corsOrigins: ["*"], trustProxy: false, createLimit: 5 },
+    { port: 0, host: "127.0.0.1", corsOrigins: ["*"], trustProxy: 0, createLimit: 20 },
     { now: () => time, random, scheduler, data: indexed },
   );
   port = await app.listen();
@@ -204,7 +204,7 @@ describe("starting a game", () => {
       categories: indexed.data.categories.slice(0, 12),
     });
     app = createApp(
-      { port: 0, host: "127.0.0.1", corsOrigins: ["*"], trustProxy: false, createLimit: 5 },
+      { port: 0, host: "127.0.0.1", corsOrigins: ["*"], trustProxy: 0, createLimit: 20 },
       { now: () => time, scheduler, data: tiny },
     );
     port = await app.listen();
@@ -416,11 +416,29 @@ describe("turn timers", () => {
     await start(t);
     expect(liveTimers()).toHaveLength(1);
     const closed = next(t.guest, "lobby:closed");
-    time += LOBBY_IDLE_MS;
-    app.sweep();
+    await send(t.host, "lobby:leave", {});
+    time += RECONNECT_GRACE_MS;
+    app.sweep(); // The host is gone for good: they forfeit and the game ends.
+    time += RECONNECT_GRACE_MS;
+    app.sweep(); // Gone after the game too: the lobby closes.
     await closed;
     expect(liveTimers()).toHaveLength(0);
     expect(app.gameFor(t.code)).toBeUndefined();
+  });
+
+  it("keeps a running game when its turns time out with nobody acting", async () => {
+    const t = await table(settingsOf({ turnSeconds: 120, format: "endless" }));
+    await start(t);
+    const closed: unknown[] = record(t.host, "lobby:closed");
+    for (let turn = 0; turn < 3; turn++) {
+      time += 120_000;
+      liveTimers()[0]?.fn();
+      app.sweep();
+    }
+    expect(time - 1_000_000).toBeGreaterThan(LOBBY_IDLE_MS);
+    await new Promise((r) => setTimeout(r, 20));
+    expect(closed).toEqual([]);
+    expect(app.gameFor(t.code)?.round.turnCount).toBe(3);
   });
 });
 

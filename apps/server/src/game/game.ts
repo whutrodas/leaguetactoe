@@ -32,6 +32,26 @@ import { matcherFor, type IndexedData } from "./dataset.js";
 /** Pause after a round ends, so players can see the result before the next grid. */
 export const NEXT_ROUND_DELAY_MS = 8000;
 
+/**
+ * A game as saved between restarts. Plain JSON: the grid's categories are kept
+ * as ids and looked up again on restore.
+ */
+export interface GameSnapshot {
+  settings: LobbySettings;
+  series: SeriesState;
+  round: RoundState;
+  grid: {
+    rowIds: [string, string, string];
+    colIds: [string, string, string];
+    cells: string[][][];
+    difficulty: number;
+    minAnswers: number;
+    seed: number | string;
+  };
+  rematchVotes: Seat[];
+  nextRoundAt: number | null;
+}
+
 /** Tries this many seeds before giving up on building a grid. */
 const GRID_ATTEMPTS = 3;
 
@@ -94,10 +114,59 @@ export class Game {
     private readonly indexed: IndexedData,
     series: SeriesState,
     now: number,
+    saved?: { grid: Grid; round: RoundState },
   ) {
     this.series = series;
-    this.grid = this.buildGrid();
-    this.round = this.newRound(now);
+    this.grid = saved?.grid ?? this.buildGrid();
+    this.round = saved?.round ?? this.newRound(now);
+  }
+
+  /** The game as plain JSON, to save it. Holds the answer lists: server only. */
+  toSnapshot(): GameSnapshot {
+    const ids = (categories: Grid["rows"]) =>
+      categories.map((c) => c.id) as [string, string, string];
+    return {
+      settings: this.settings,
+      series: this.series,
+      round: this.round,
+      grid: {
+        rowIds: ids(this.grid.rows),
+        colIds: ids(this.grid.cols),
+        cells: this.grid.cells,
+        difficulty: this.grid.difficulty,
+        minAnswers: this.grid.minAnswers,
+        seed: this.grid.seed,
+      },
+      rematchVotes: [...this.rematchVotes],
+      nextRoundAt: this.nextRoundAt,
+    };
+  }
+
+  /**
+   * Rebuilds a saved game. The clock restarts: the current turn gets its full
+   * time again and a pause between rounds starts over, so the time the server
+   * was down costs nobody a turn. Returns null when the grid's categories no
+   * longer exist (the dataset changed in between).
+   */
+  static fromSnapshot(snapshot: GameSnapshot, indexed: IndexedData, now: number): Game | null {
+    const byId = new Map(indexed.data.categories.map((c) => [c.id, c]));
+    const lookup = (ids: readonly [string, string, string]): Grid["rows"] | null => {
+      const [a, b, c] = ids.map((id) => byId.get(id));
+      return a && b && c ? [a, b, c] : null;
+    };
+    const rows = lookup(snapshot.grid.rowIds);
+    const cols = lookup(snapshot.grid.colIds);
+    if (!rows || !cols) return null;
+    const { cells, difficulty, minAnswers, seed } = snapshot.grid;
+    const grid: Grid = { rows, cols, cells, difficulty, minAnswers, seed };
+    const round: RoundState =
+      snapshot.round.status === "playing" && snapshot.series.status === "playing"
+        ? { ...snapshot.round, deadline: now + snapshot.round.turnMs }
+        : snapshot.round;
+    const game = new Game(snapshot.settings, indexed, snapshot.series, now, { grid, round });
+    for (const seat of snapshot.rematchVotes) game.rematchVotes.add(seat);
+    game.nextRoundAt = snapshot.nextRoundAt === null ? null : now + NEXT_ROUND_DELAY_MS;
+    return game;
   }
 
   /**

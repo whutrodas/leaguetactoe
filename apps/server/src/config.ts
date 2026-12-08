@@ -8,19 +8,24 @@ import { CREATE_LIMIT } from "./lobby/handlers.js";
  * - `HOST`: address to bind. Default 0.0.0.0.
  * - `CORS_ORIGINS`: comma-separated list of web origins allowed to connect.
  *   Default http://localhost:5173 (the Vite dev server). `*` allows any.
- * - `TRUST_PROXY`: `true` when exactly one reverse proxy sits in front, so the
- *   client address is the last `X-Forwarded-For` entry, the one that proxy added
- *   (used for the lobby creation limit). Leave it off otherwise: clients write
- *   the rest of the header and can fake it. More than one proxy needs a change.
- * - `LOBBY_CREATE_LIMIT`: lobbies one address can create in a minute. Default 5.
- *   The E2E test raises it so repeated runs against one server don't hit it.
+ * - `TRUST_PROXY`: how many reverse proxies sit in front, so the client address
+ *   (used for the lobby creation limit) is read from `X-Forwarded-For`: that
+ *   many entries from the end, the one the outermost proxy added. `true` means
+ *   1, `false` or unset means none. Too low and players share one limit; too
+ *   high and clients can fake their address. The server logs a warning when the
+ *   header doesn't fit the setting.
+ * - `LOBBY_CREATE_LIMIT`: lobbies one address can create in a minute. Default 20.
+ * - `REDIS_URL`: when set, lobbies and games are saved to this Redis and come
+ *   back after a restart or deploy. Unset, they only live in memory.
  */
 const ConfigSchema = z.object({
   port: z.number().int().min(0).max(65535),
   host: z.string().min(1),
   corsOrigins: z.array(z.string().min(1)).min(1),
-  trustProxy: z.boolean(),
+  /** Number of trusted proxies in front; 0 reads the socket's own address. */
+  trustProxy: z.number().int().min(0),
   createLimit: z.number().int().min(1),
+  redisUrl: z.string().min(1).optional(),
 });
 export type ServerConfig = z.infer<typeof ConfigSchema>;
 
@@ -47,8 +52,13 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): ServerConfig {
         .filter(Boolean)
     : DEFAULT_CORS_ORIGINS;
   const rawProxy = env.TRUST_PROXY?.trim().toLowerCase();
-  if (rawProxy && !["true", "false"].includes(rawProxy)) {
-    problems.push(`TRUST_PROXY must be true or false, got "${rawProxy}"`);
+  let trustProxy = 0;
+  if (rawProxy === "true") trustProxy = 1;
+  else if (rawProxy && rawProxy !== "false") {
+    trustProxy = Number(rawProxy);
+    if (!/^\d+$/.test(rawProxy)) {
+      problems.push(`TRUST_PROXY must be true, false or a number of proxies, got "${rawProxy}"`);
+    }
   }
 
   const rawCreateLimit = env.LOBBY_CREATE_LIMIT?.trim();
@@ -61,6 +71,11 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): ServerConfig {
       );
   }
 
+  const redisUrl = env.REDIS_URL?.trim() || undefined;
+  if (redisUrl && !/^rediss?:\/\//.test(redisUrl)) {
+    problems.push("REDIS_URL must start with redis:// or rediss://");
+  }
+
   if (corsOrigins.length === 0) problems.push("CORS_ORIGINS has no origins");
 
   if (problems.length > 0) throw new Error(`Invalid server config: ${problems.join("; ")}`);
@@ -68,7 +83,8 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): ServerConfig {
     port,
     host: env.HOST?.trim() || "0.0.0.0",
     corsOrigins,
-    trustProxy: rawProxy === "true",
+    trustProxy,
     createLimit,
+    redisUrl,
   });
 }

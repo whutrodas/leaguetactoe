@@ -11,6 +11,20 @@ import {
 /** A lobby with no activity for this long is removed. */
 export const LOBBY_IDLE_MS = 2 * 60 * 1000;
 
+/**
+ * A lobby still waiting for its second player gets longer, so a friend has time
+ * to open the shared link. The host leaving or dropping still closes it sooner.
+ */
+export const WAITING_IDLE_MS = 10 * 60 * 1000;
+
+/**
+ * A running game with a player still connected gets much longer: turn timeouts
+ * keep it moving while nobody answers, so short pauses must not end it. A game
+ * left open in a forgotten tab still ends after this long without any player
+ * event.
+ */
+export const PLAYING_IDLE_MS = 30 * 60 * 1000;
+
 /** A player who dropped has this long to come back before they count as gone. */
 export const RECONNECT_GRACE_MS = 30 * 1000;
 
@@ -50,6 +64,8 @@ export interface StoreOptions {
   /** Returns a number in [0, 1). Replace in tests for predictable codes. */
   random?: () => number;
   idleMs?: number;
+  waitingIdleMs?: number;
+  playingIdleMs?: number;
   graceMs?: number;
 }
 
@@ -59,12 +75,16 @@ export class LobbyStore {
   private readonly now: () => number;
   private readonly random: () => number;
   private readonly idleMs: number;
+  private readonly waitingIdleMs: number;
+  private readonly playingIdleMs: number;
   private readonly graceMs: number;
 
   constructor(options: StoreOptions = {}) {
     this.now = options.now ?? Date.now;
     this.random = options.random ?? Math.random;
     this.idleMs = options.idleMs ?? LOBBY_IDLE_MS;
+    this.waitingIdleMs = options.waitingIdleMs ?? WAITING_IDLE_MS;
+    this.playingIdleMs = options.playingIdleMs ?? PLAYING_IDLE_MS;
     this.graceMs = options.graceMs ?? RECONNECT_GRACE_MS;
   }
 
@@ -76,7 +96,8 @@ export class LobbyStore {
     return this.lobbies.get(code);
   }
 
-  private newCode(): string | null {
+  /** A random code no lobby on this server uses, or null after a few tries. */
+  newCode(): string | null {
     for (let tries = 0; tries < MAX_CODE_TRIES; tries++) {
       let code = "";
       for (let i = 0; i < CODE_LENGTH; i++) {
@@ -87,8 +108,12 @@ export class LobbyStore {
     return null;
   }
 
-  create(name: string, settings: LobbySettings = DEFAULT_LOBBY_SETTINGS) {
-    const code = this.newCode();
+  /**
+   * Opens a lobby. `code` is one picked earlier with `newCode` (and reserved
+   * elsewhere); a new one is picked when it is missing or got taken meanwhile.
+   */
+  create(name: string, settings: LobbySettings = DEFAULT_LOBBY_SETTINGS, code?: string) {
+    if (code === undefined || this.lobbies.has(code)) code = this.newCode() ?? undefined;
     if (!code) return fail("rate-limited", "Too many lobbies right now, try again shortly");
     const player: LobbyPlayer = {
       seat: 0,
@@ -218,18 +243,46 @@ export class LobbyStore {
     return result;
   }
 
+  /**
+   * Puts back a lobby saved before a restart. Nobody is connected yet: every
+   * player gets a fresh grace period to come back, and the idle timer restarts.
+   * Refused when a lobby with that code already exists.
+   */
+  restore(lobby: Lobby): Lobby | undefined {
+    if (this.lobbies.has(lobby.code)) return undefined;
+    const now = this.now();
+    const restored: Lobby = {
+      ...lobby,
+      players: lobby.players.map((p) => ({ ...p, connected: false, disconnectedAt: now })),
+      lastActivity: now,
+    };
+    this.lobbies.set(restored.code, restored);
+    return restored;
+  }
+
   /** Marks the lobby as active, which restarts its idle timer. */
   touch(code: string): void {
     const lobby = this.lobbies.get(code);
     if (lobby) lobby.lastActivity = this.now();
   }
 
-  /** Removes every lobby idle for longer than the limit and returns them. */
+  /**
+   * Removes every lobby idle for longer than its limit and returns them. A
+   * running game with a player still connected gets `PLAYING_IDLE_MS`: turn
+   * timeouts keep it moving even when nobody sends anything, and a player who
+   * stays away ends it sooner through the grace period instead.
+   */
   expireIdle(): Lobby[] {
     const now = this.now();
     const expired: Lobby[] = [];
     for (const lobby of this.lobbies.values()) {
-      if (now - lobby.lastActivity >= this.idleMs) expired.push(lobby);
+      const limit =
+        lobby.status === "waiting"
+          ? this.waitingIdleMs
+          : lobby.status === "playing" && lobby.players.some((p) => p.connected)
+            ? this.playingIdleMs
+            : this.idleMs;
+      if (now - lobby.lastActivity >= limit) expired.push(lobby);
     }
     for (const lobby of expired) this.lobbies.delete(lobby.code);
     return expired;
