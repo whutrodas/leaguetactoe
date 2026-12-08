@@ -2,6 +2,7 @@ import { PlayerNameSchema } from "@leaguetactoe/shared";
 import { useEffect, useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useParams } from "react-router";
+import { GameScreen } from "../components/game/GameScreen.js";
 import { WaitingRoom } from "../components/WaitingRoom.js";
 import { enterLobby, leaveLobby } from "../lib/connection.js";
 import { errorKey } from "../lib/errors.js";
@@ -143,14 +144,7 @@ export function LobbyPage() {
   if (lobby && !inThisLobby) return <InOtherLobby current={lobby.code} />;
 
   if (lobby && inThisLobby) {
-    if (lobby.status !== "waiting") {
-      return (
-        <section className="card">
-          <h1>{t("lobby.title", { code })}</h1>
-          <p>{t("lobby.gameSoon")}</p>
-        </section>
-      );
-    }
+    if (lobby.status !== "waiting") return <GameScreen lobby={lobby} />;
     // The seat comes from the server's answer for this lobby, never from a
     // saved session that may belong to another one.
     return <WaitingRoom lobby={lobby} seat={seated?.code === code ? seated.seat : null} />;

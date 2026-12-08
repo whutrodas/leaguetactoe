@@ -28,7 +28,6 @@
     "back": "Back to home",
     "leave": "Leave lobby",
     "connecting": "Connecting…",
-    "gameSoon": "The game screen is coming soon.",
     "closed": {
       "idle": "This lobby closed because nobody was active.",
       "host-left": "The host left, so the lobby closed.",
@@ -68,7 +67,27 @@
     "invalid-payload": "Check the nickname and code and try again.",
     "not-in-lobby": "You are not in a lobby.",
     "not-host": "Only the host can do that.",
-    "not-implemented": "That isn't available yet."
+    "not-implemented": "That isn't available yet.",
+    "game": {
+      "round-over": "This round is already over.",
+      "not-your-turn": "It's not your turn.",
+      "invalid-cell": "That cell doesn't exist.",
+      "cell-taken": "That cell is already taken.",
+      "steals-disabled": "Steals are off in this lobby.",
+      "no-steals-left": "You have no steals left.",
+      "not-stealable": "You can only steal a cell your opponent holds.",
+      "unknown-champion": "That champion isn't in the game.",
+      "not-available": "A draw can't be offered yet.",
+      "offer-pending": "A draw offer is already open.",
+      "already-offered": "You already offered a draw this turn.",
+      "no-offer": "There is no draw offer to answer.",
+      "own-offer": "You can't answer your own draw offer.",
+      "game-not-started": "The game hasn't started yet.",
+      "game-over": "The game is over.",
+      "series-not-over": "The series isn't over yet.",
+      "rematch-unavailable": "A rematch isn't possible after this game.",
+      "opponent-away": "Your opponent isn't here for a rematch."
+    }
   },
   "footer": {
     "disclaimer": "League Tac Toe isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc."
@@ -104,5 +123,160 @@
       "pro-play": "Pro play",
       "kit": "Abilities"
     }
+  },
+  "category": {
+    "class": {
+      "assassin": "Assassin",
+      "fighter": "Fighter",
+      "mage": "Mage",
+      "marksman": "Marksman",
+      "support": "Support",
+      "tank": "Tank"
+    },
+    "range": {
+      "melee": "Melee",
+      "ranged": "Ranged"
+    },
+    "position": {
+      "top": "Top lane",
+      "jungle": "Jungle",
+      "mid": "Mid lane",
+      "bot": "Bot lane",
+      "support": "Support role"
+    },
+    "region": {
+      "bandle-city": "Bandle City",
+      "bilgewater": "Bilgewater",
+      "demacia": "Demacia",
+      "freljord": "Freljord",
+      "ionia": "Ionia",
+      "ixtal": "Ixtal",
+      "noxus": "Noxus",
+      "piltover": "Piltover",
+      "runeterra": "Runeterra",
+      "shadow-isles": "Shadow Isles",
+      "shurima": "Shurima",
+      "targon": "Targon",
+      "void": "The Void",
+      "zaun": "Zaun"
+    },
+    "lore": {
+      "yordle": "Yordle",
+      "darkin": "Darkin",
+      "vastayan": "Vastayan",
+      "undead": "Undead",
+      "golem": "Golem",
+      "spirit-god": "Spirit or god"
+    },
+    "kit": {
+      "dash-leap": "Has a dash or leap",
+      "blink": "Has a blink",
+      "global-ult": "Global ultimate",
+      "stealth": "Has stealth",
+      "untargetable": "Can be untargetable",
+      "shield": "Has a shield",
+      "heal": "Has a heal",
+      "revive": "Can revive"
+    },
+    "skin": {
+      "prestige": "Prestige skin",
+      "worlds-winner": "Worlds winner skin",
+      "high-noon": "High Noon skin",
+      "spirit-blossom": "Spirit Blossom skin",
+      "day-job": "Day Job skin",
+      "project": "PROJECT skin",
+      "pool-party": "Pool Party skin",
+      "infernal": "Infernal skin",
+      "coven": "Coven skin",
+      "blood-moon": "Blood Moon skin",
+      "nightbringer-and-dawnbringer": "Nightbringer or Dawnbringer skin",
+      "victorious": "Victorious skin"
+    },
+    "pro": {
+      "worlds-final": {
+        "2024": "Picked in the 2024 Worlds final",
+        "2025": "Picked in the 2025 Worlds final",
+        "2026": "Picked in the 2026 Worlds final"
+      },
+      "player": {
+        "bin": "Played by Bin",
+        "impact": "Played by Impact",
+        "kiin": "Played by Kiin",
+        "theshy": "Played by TheShy",
+        "zeus": "Played by Zeus",
+        "canyon": "Played by Canyon",
+        "clearlove": "Played by Clearlove",
+        "jankos": "Played by Jankos",
+        "oner": "Played by Oner",
+        "peanut": "Played by Peanut",
+        "bjergsen": "Played by Bjergsen",
+        "caps": "Played by Caps",
+        "chovy": "Played by Chovy",
+        "faker": "Played by Faker",
+        "knight": "Played by Knight",
+        "perkz": "Played by Perkz",
+        "scout": "Played by Scout",
+        "showmaker": "Played by ShowMaker",
+        "deft": "Played by Deft",
+        "doublelift": "Played by Doublelift",
+        "gumayusi": "Played by Gumayusi",
+        "jackeylove": "Played by JackeyLove",
+        "rekkles": "Played by Rekkles",
+        "ruler": "Played by Ruler",
+        "uzi": "Played by Uzi",
+        "viper": "Played by Viper",
+        "delight": "Played by Delight",
+        "keria": "Played by Keria",
+        "mata": "Played by Mata",
+        "mikyx": "Played by Mikyx",
+        "on": "Played by On"
+      }
+    }
+  },
+  "game": {
+    "loading": "Loading the game…",
+    "board": "Game board",
+    "searchPlaceholder": "Type a champion name",
+    "noMatch": "No champion found",
+    "used": "used",
+    "cancelPick": "Cancel",
+    "cellEmpty": "empty",
+    "cellMine": "yours",
+    "cellTheirs": "opponent's",
+    "steal": "Steal",
+    "yourTurn": "Your turn",
+    "theirTurn": "{{name}}'s turn",
+    "timeLeft": "Time left this turn",
+    "pickACell": "Pick a cell, then name a champion that fits both of its categories.",
+    "pickClaim": "Claim the cell for {{row}} and {{col}}",
+    "pickSteal": "Steal the cell for {{row}} and {{col}}",
+    "stealsLeft": "Steals left: you {{mine}}, opponent {{theirs}}",
+    "turn": {
+      "claimed": "{{name}} claimed a cell with {{champion}}.",
+      "stolen": "{{name}} stole a cell with {{champion}}.",
+      "wrong": "{{name}} guessed wrong and lost the turn.",
+      "already-used": "{{name}} picked a champion that was already used and lost the turn.",
+      "timeout": "{{name}} ran out of time."
+    },
+    "offerDraw": "Offer a draw",
+    "drawOffered": "{{name}} offers a draw.",
+    "drawWaiting": "Draw offered. Waiting for an answer.",
+    "accept": "Accept",
+    "decline": "Decline",
+    "roundWon": "You won the round!",
+    "roundLost": "{{name}} won the round.",
+    "roundDraw": "The round is a draw.",
+    "nextRound": "Next round in {{count}} s",
+    "seriesWon": "You won the series!",
+    "seriesLost": "You lost the series.",
+    "youForfeited": "You forfeited. Your opponent wins.",
+    "opponentForfeited": "Your opponent forfeited. You win!",
+    "rematch": "Rematch",
+    "rematchWaiting": "Waiting for your opponent…",
+    "rematchAsked": "{{name}} wants a rematch.",
+    "forfeit": "Forfeit",
+    "forfeitConfirm": "Give up and let your opponent win the series?",
+    "forfeitYes": "Yes, forfeit",
+    "forfeitNo": "Keep playing"
   }
 }

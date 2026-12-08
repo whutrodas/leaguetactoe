@@ -109,11 +109,18 @@ export const RoundViewSchema = z.strictObject({
   rows: Triple(CategoryViewSchema),
   cols: Triple(CategoryViewSchema),
   cells: z.array(CellViewSchema).length(9),
+  /**
+   * Every champion that claimed a cell this round, including ones a steal
+   * replaced since. None of them can be played again this round.
+   */
+  usedChampionIds: z.array(ChampionIdSchema),
   turn: SeatSchema,
   /** When the turn times out, in server time (ms). Null once the round is over. */
   deadline: z.number().int().nullable(),
   stealsLeft: z.tuple([z.number().int().min(0), z.number().int().min(0)]),
   drawOffer: SeatSchema.nullable(),
+  /** Whether the player whose turn it is may offer a draw right now. */
+  canOfferDraw: z.boolean(),
   status: z.enum(["playing", "won", "draw"]),
   winner: SeatSchema.nullable(),
   winLine: Triple(CellIndexSchema).nullable(),
@@ -179,8 +186,40 @@ export const ERROR_CODES = [
 export const ErrorCodeSchema = z.enum(ERROR_CODES);
 export type ErrorCode = z.infer<typeof ErrorCodeSchema>;
 
+/**
+ * Why a game action was refused, so clients can show it in the player's
+ * language. Sent with `illegal-action` errors from game events.
+ */
+export const GAME_ERROR_REASONS = [
+  // Answers and steals
+  "round-over",
+  "not-your-turn",
+  "invalid-cell",
+  "cell-taken",
+  "steals-disabled",
+  "no-steals-left",
+  "not-stealable",
+  "unknown-champion",
+  // Draw offers
+  "not-available",
+  "offer-pending",
+  "already-offered",
+  "no-offer",
+  "own-offer",
+  // The series
+  "game-not-started",
+  "game-over",
+  "series-not-over",
+  "rematch-unavailable",
+  "opponent-away",
+] as const;
+export const GameErrorReasonSchema = z.enum(GAME_ERROR_REASONS);
+export type GameErrorReason = z.infer<typeof GameErrorReasonSchema>;
+
 export const ErrorInfoSchema = z.strictObject({
   code: ErrorCodeSchema,
+  /** The English explanation, for logs and for clients without a translation. */
   message: z.string(),
+  reason: GameErrorReasonSchema.optional(),
 });
 export type ErrorInfo = z.infer<typeof ErrorInfoSchema>;

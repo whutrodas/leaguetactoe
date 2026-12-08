@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+import { GAME_ERROR_REASONS } from "@leaguetactoe/shared";
 import { beforeEach, describe, expect, it } from "vitest";
 import i18n, { LANGUAGES } from "./index.js";
 import { LANGUAGE_NAMES } from "./locales.js";
@@ -19,6 +20,11 @@ describe("i18n", () => {
     expect(i18n.resolvedLanguage).toBe("en");
     expect(i18n.t("home.create")).toBe("Create lobby");
     expect(document.documentElement.lang).toBe("en");
+  });
+
+  it("has a text for every reason the server refuses a game action", () => {
+    const missing = GAME_ERROR_REASONS.filter((reason) => !i18n.exists(`errors.game.${reason}`));
+    expect(missing).toEqual([]);
   });
 
   it("doesn't store the English fallback as the player's choice", async () => {

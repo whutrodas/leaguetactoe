@@ -1,5 +1,6 @@
 import { GridGenerationError, generateGrid, toCategoryMeta, type Grid } from "@leaguetactoe/data";
 import {
+  canOfferDraw,
   canRematch,
   expireTurn,
   forfeit,
@@ -16,6 +17,7 @@ import {
   offerDraw,
   respondToDraw,
   type ErrorInfo,
+  type GameErrorReason,
   type GameState,
   type LobbySettings,
   type RoundState,
@@ -45,9 +47,8 @@ export type GameOutcome =
   | { ok: true; changed: boolean; turn: TurnEvent | null }
   | { ok: false; error: ErrorInfo; changed: boolean; turn: TurnEvent | null };
 
-const illegal = (message: string): ErrorInfo => ({ code: "illegal-action", message });
-
-const REJECTIONS: Record<string, string> = {
+/** The English text for each reason a game action is refused. */
+const REJECTIONS: Record<GameErrorReason, string> = {
   "round-over": "The round is over",
   "not-your-turn": "It is not your turn",
   "invalid-cell": "That cell does not exist",
@@ -55,14 +56,25 @@ const REJECTIONS: Record<string, string> = {
   "steals-disabled": "Steals are not enabled in this lobby",
   "no-steals-left": "You have no steals left",
   "not-stealable": "You can only steal a cell your opponent holds",
+  "unknown-champion": "Unknown champion",
   "not-available": "A draw can't be offered yet",
   "offer-pending": "A draw offer is already open",
   "already-offered": "You already offered a draw this turn",
   "no-offer": "There is no draw offer to answer",
   "own-offer": "You can't answer your own draw offer",
+  "game-not-started": "The game has not started yet",
+  "game-over": "The game is over",
+  "series-not-over": "The series is not over yet",
+  "rematch-unavailable": "Nobody is left to play a rematch",
+  "opponent-away": "Your opponent is not here for a rematch",
 };
 
-const OVER = "The game is over";
+/** An `illegal-action` error with its reason, so clients can translate it. */
+export const illegal = (reason: GameErrorReason): ErrorInfo => ({
+  code: "illegal-action",
+  message: REJECTIONS[reason],
+  reason,
+});
 
 /**
  * One lobby's game: the series, the current round and its grid. The grid's
@@ -181,7 +193,7 @@ export class Game {
   }
 
   private checkChampion(championId: string): ErrorInfo | null {
-    return this.indexed.championIds.has(championId) ? null : illegal("Unknown champion");
+    return this.indexed.championIds.has(championId) ? null : illegal("unknown-champion");
   }
 
   private play(
@@ -192,7 +204,7 @@ export class Game {
     steal: boolean,
   ): GameOutcome {
     if (this.series.status === "finished") {
-      return { ok: false, error: illegal(OVER), changed: false, turn: null };
+      return { ok: false, error: illegal("game-over"), changed: false, turn: null };
     }
     const unknown = this.checkChampion(championId);
     if (unknown) return { ok: false, error: unknown, changed: false, turn: null };
@@ -210,7 +222,7 @@ export class Game {
       const timedOut = changed && result.state.turnCount > before.turnCount;
       return {
         ok: false,
-        error: illegal(REJECTIONS[result.reason] ?? "Not allowed"),
+        error: illegal(result.reason),
         changed,
         turn: timedOut
           ? { seat: before.turn, cell: null, championId: null, outcome: "timeout" }
@@ -242,7 +254,7 @@ export class Game {
     if (!result.ok) {
       return {
         ok: false,
-        error: illegal(REJECTIONS[result.reason] ?? "Not allowed"),
+        error: illegal(result.reason),
         changed,
         turn,
       };
@@ -251,23 +263,23 @@ export class Game {
   }
 
   offerDraw(seat: Seat, now: number): GameOutcome {
-    if (this.series.status === "finished") return this.refuse(OVER);
+    if (this.series.status === "finished") return this.refuse("game-over");
     return this.draw(offerDraw(this.round, seat, now), now);
   }
 
   respondToDraw(seat: Seat, accept: boolean, now: number): GameOutcome {
-    if (this.series.status === "finished") return this.refuse(OVER);
+    if (this.series.status === "finished") return this.refuse("game-over");
     return this.draw(respondToDraw(this.round, seat, accept, now), now);
   }
 
-  private refuse(message: string): GameOutcome {
-    return { ok: false, error: illegal(message), changed: false, turn: null };
+  private refuse(reason: GameErrorReason): GameOutcome {
+    return { ok: false, error: illegal(reason), changed: false, turn: null };
   }
 
   /** A player gives up. The opponent wins the series. */
   forfeit(seat: Seat): GameOutcome {
     const result = forfeit(this.series, seat);
-    if (!result.ok) return this.refuse(OVER);
+    if (!result.ok) return this.refuse("game-over");
     this.series = result.state;
     this.nextRoundAt = null;
     this.rematchVotes.clear();
@@ -281,15 +293,13 @@ export class Game {
   voteRematch(seat: Seat, now: number, random: () => number): GameOutcome {
     if (!canRematch(this.series)) {
       return this.refuse(
-        this.series.status === "finished"
-          ? "Nobody is left to play a rematch"
-          : "The series is not over yet",
+        this.series.status === "finished" ? "rematch-unavailable" : "series-not-over",
       );
     }
     this.rematchVotes.add(seat);
     if (this.rematchVotes.size === 2) {
       const next = rematch(this.series, Math.floor(random() * 2 ** 32).toString(36));
-      if (!next) return this.refuse(OVER);
+      if (!next) return this.refuse("game-over");
       this.series = next;
       this.rematchVotes.clear();
       this.grid = this.nextGrid();
@@ -332,11 +342,18 @@ export class Game {
       rows: this.grid.rows.map(toCategoryMeta) as RoundView["rows"],
       cols: this.grid.cols.map(toCategoryMeta) as RoundView["cols"],
       cells: r.cells.map(({ owner, championId }) => ({ owner, championId })),
+      usedChampionIds: [...r.usedChampionIds],
       turn: r.turn,
       // After a forfeit the round is stopped where it was: no clock is running.
       deadline: this.series.status === "finished" ? null : r.deadline,
       stealsLeft: [r.stealsLeft[0], r.stealsLeft[1]],
       drawOffer: r.drawOffer,
+      // Mirrors the engine's checks, so the offer button only shows when it works.
+      canOfferDraw:
+        this.series.status === "playing" &&
+        canOfferDraw(r) &&
+        r.drawOffer === null &&
+        r.lastDrawOfferTurn !== r.turnCount,
       status: r.status,
       winner: r.winner,
       winLine: r.winLine ? [r.winLine[0], r.winLine[1], r.winLine[2]] : null,

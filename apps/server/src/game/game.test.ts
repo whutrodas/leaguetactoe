@@ -223,6 +223,8 @@ describe("steals", () => {
     });
     expect(game.round.cells[4]?.owner).toBe(second);
     expect(game.round.stealsLeft[second]).toBe(2);
+    // The replaced champion is off the board but still can't be played.
+    expect(game.view(first, 2000).round?.usedChampionIds).toEqual([champion, stolen]);
   });
 
   it("is refused when the lobby has steals off", () => {
@@ -241,7 +243,7 @@ describe("draw offers", () => {
     const game = start();
     expect(game.offerDraw(game.round.turn, 2000)).toMatchObject({
       ok: false,
-      error: { message: "A draw can't be offered yet" },
+      error: { message: "A draw can't be offered yet", reason: "not-available" },
     });
     // Burn 8 turns with wrong answers.
     for (let i = 0; i < 8; i++) game.answer(game.round.turn, 0, wrongFor(game, 0), 2000);
@@ -251,6 +253,20 @@ describe("draw offers", () => {
     expect(game.respondToDraw(responder, true, 2000)).toMatchObject({ ok: true, changed: true });
     expect(game.round.status).toBe("draw");
     expect(game.series.draws).toBe(1);
+  });
+
+  it("tell the client when an offer would be accepted", () => {
+    const game = start();
+    expect(game.view(0, 2000).round?.canOfferDraw).toBe(false);
+    for (let i = 0; i < 8; i++) game.answer(game.round.turn, 0, wrongFor(game, 0), 2000);
+    const offerer = game.round.turn;
+    const responder = offerer === 0 ? 1 : 0;
+    expect(game.view(offerer, 2000).round?.canOfferDraw).toBe(true);
+    game.offerDraw(offerer, 2000);
+    expect(game.view(offerer, 2000).round?.canOfferDraw).toBe(false);
+    // Declined: no second offer in the same turn.
+    game.respondToDraw(responder, false, 2000);
+    expect(game.view(offerer, 2000).round?.canOfferDraw).toBe(false);
   });
 
   it("can only be offered by the player whose turn it is", () => {
