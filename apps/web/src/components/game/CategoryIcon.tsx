@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { proFaceUrl } from "../../lib/proFaces.js";
 
 interface Glyph {
   /** SVG path data, drawn as a 1.8px outline on a 24px grid. */
@@ -140,13 +141,32 @@ export function officialIconUrl(labelKey: string): string | null {
   return null;
 }
 
+/** A pro player's photo for "category.pro.player.<slug>", when Leaguepedia has one. */
+export function playerFaceUrl(labelKey: string): string | null {
+  const [group, kind, slug = ""] = labelKey.replace(/^category\./, "").split(".");
+  return group === "pro" && kind === "player" ? proFaceUrl(slug) : null;
+}
+
 /**
- * One icon per category: the game's own where it has one (classes, positions),
- * otherwise an outline drawn in the current text color. A failed image load
+ * One icon per category: a pro player's photo, the game's own icon where it has
+ * one (classes, positions), otherwise an outline drawn in the current text color. A failed image load
  * falls back to the drawn one.
  */
 export function CategoryIcon({ labelKey }: { labelKey: string }) {
   const [failed, setFailed] = useState(false);
+  const face = failed ? null : playerFaceUrl(labelKey);
+  if (face) {
+    return (
+      <img
+        className="category-icon face"
+        src={face}
+        alt=""
+        width={96}
+        height={96}
+        onError={() => setFailed(true)}
+      />
+    );
+  }
   const official = failed ? null : officialIconUrl(labelKey);
   if (official) {
     return (

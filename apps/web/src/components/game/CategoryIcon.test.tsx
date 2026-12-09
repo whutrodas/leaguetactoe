@@ -2,7 +2,13 @@
 import { cleanup, fireEvent, render } from "@testing-library/react";
 import en from "../../i18n/en.json";
 import { afterEach, describe, expect, it } from "vitest";
-import { CategoryIcon, FALLBACK, glyphFor, officialIconUrl } from "./CategoryIcon.js";
+import {
+  CategoryIcon,
+  FALLBACK,
+  glyphFor,
+  officialIconUrl,
+  playerFaceUrl,
+} from "./CategoryIcon.js";
 
 afterEach(cleanup);
 
@@ -23,6 +29,16 @@ describe("CategoryIcon", () => {
     expect(officialIconUrl("category.position.mid")).toMatch(/position-middle\.svg$/);
     expect(officialIconUrl("category.position.support")).toMatch(/position-utility\.svg$/);
     expect(officialIconUrl("category.region.demacia")).toBeNull();
+  });
+
+  it("shows a pro player's photo, and the person icon when there is none", () => {
+    const { container, rerender } = render(<CategoryIcon labelKey="category.pro.player.faker" />);
+    expect(container.querySelector("img")?.getAttribute("src")).toContain("/revision/latest/");
+    expect(playerFaceUrl("category.pro.player.nobody")).toBeNull();
+    expect(playerFaceUrl("category.class.mage")).toBeNull();
+    rerender(<CategoryIcon labelKey="category.pro.player.nobody" />);
+    expect(container.querySelector("img")).toBeNull();
+    expect(container.querySelector("path")).not.toBeNull();
   });
 
   it("falls back to a drawn icon when the image does not load", () => {

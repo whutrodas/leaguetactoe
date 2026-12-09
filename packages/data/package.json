@@ -18,6 +18,7 @@
     "fetch:ddragon": "npm run build -w @leaguetactoe/shared -w @leaguetactoe/data && node dist/cli/fetch-ddragon.js",
     "refresh:data": "npm run fetch:ddragon && npm run fetch:skins && npm run fetch:pro-play",
     "fetch:pro-play": "npm run build -w @leaguetactoe/shared -w @leaguetactoe/data && node dist/cli/fetch-pro-play.js",
+    "fetch:pro-faces": "npm run build -w @leaguetactoe/shared -w @leaguetactoe/data && node dist/cli/fetch-pro-faces.js",
     "fetch:skins": "npm run build -w @leaguetactoe/shared -w @leaguetactoe/data && node dist/cli/fetch-skins.js",
     "fetch:terms": "npm run build -w @leaguetactoe/shared -w @leaguetactoe/data && node dist/cli/fetch-terms.js"
   },

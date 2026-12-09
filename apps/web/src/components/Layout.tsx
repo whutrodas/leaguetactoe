@@ -23,6 +23,12 @@ export function Layout() {
       </main>
       <footer className="footer">
         <p>{t("footer.disclaimer")}</p>
+        <p>
+          {t("footer.credits")}{" "}
+          <a href="https://lol.fandom.com" rel="noreferrer">
+            lol.fandom.com
+          </a>
+        </p>
       </footer>
     </div>
   );
