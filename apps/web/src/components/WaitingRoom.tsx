@@ -14,7 +14,6 @@ export function WaitingRoom({ lobby, seat }: { lobby: LobbyState; seat: number |
   const [error, setError] = useState<string | null>(null);
   const [starting, setStarting] = useState(false);
   const isHost = seat === 0;
-  const opponent = lobby.players.find((p) => p.seat === 1);
   const everyoneHere = lobby.players.length === 2 && lobby.players.every((p) => p.connected);
 
   type Response = { ok: true } | { ok: false; error: RefusedRequest };
@@ -76,17 +75,37 @@ export function WaitingRoom({ lobby, seat }: { lobby: LobbyState; seat: number |
         <h1>{t("lobby.title", { code: lobby.code })}</h1>
 
         <h2>{t("lobby.players")}</h2>
-        <ul className="players" aria-live="polite">
-          {lobby.players.map((p) => (
-            <li key={p.seat} className={p.connected ? "" : "away"}>
-              <span className="dot" aria-hidden="true" />
-              {p.name}
-              {p.host && <em> · {t("lobby.host")}</em>}
-              {p.seat === seat && <em> · {t("lobby.you")}</em>}
-              {!p.connected && <em> · {t("lobby.away")}</em>}
-            </li>
-          ))}
-          {!opponent && <li className="empty">{t("lobby.waitingOpponent")}</li>}
+        <ul className="slots" aria-live="polite">
+          {[0, 1].map((slot) => {
+            const player = lobby.players.find((p) => p.seat === slot);
+            if (!player) {
+              return (
+                <li key={slot} className="slot empty">
+                  <span className="avatar" aria-hidden="true">
+                    ?
+                  </span>
+                  <span className="slot-name">{t("lobby.waitingOpponent")}</span>
+                </li>
+              );
+            }
+            const mine = player.seat === seat;
+            return (
+              <li
+                key={slot}
+                className={`slot ${mine ? "mine" : "theirs"}${player.connected ? "" : " away"}`}
+              >
+                <span className="avatar" aria-hidden="true">
+                  {[...player.name][0]?.toUpperCase() ?? ""}
+                </span>
+                <span className="slot-name">{player.name}</span>
+                <span className="tags">
+                  {player.host && <em>{t("lobby.host")}</em>}
+                  {mine && <em>{t("lobby.you")}</em>}
+                  {!player.connected && <em className="away-tag">{t("lobby.away")}</em>}
+                </span>
+              </li>
+            );
+          })}
         </ul>
 
         <SettingsForm

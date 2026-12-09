@@ -7,7 +7,7 @@ export function QrCode({ value, label }: { value: string; label: string }) {
 
   useEffect(() => {
     let current = true;
-    QRCode.toString(value, { type: "svg", margin: 1, color: { dark: "#010a13", light: "#f0e6d2" } })
+    QRCode.toString(value, { type: "svg", margin: 1, color: { dark: "#010a13", light: "#ffffff" } })
       .then((svg) => {
         if (current) setSrc(`data:image/svg+xml;utf8,${encodeURIComponent(svg)}`);
       })

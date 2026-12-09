@@ -8,6 +8,16 @@ import {
   type LobbySettings,
 } from "@leaguetactoe/shared";
 import { useTranslation } from "react-i18next";
+import { CategoryIcon } from "./game/CategoryIcon.js";
+
+/** A representative category for each family, to borrow its icon (lore has its own). */
+const FAMILY_ICON: Record<CategoryFamily, string> = {
+  attributes: "category.class.marksman",
+  lore: "family.lore",
+  cosmetics: "category.skin",
+  "pro-play": "category.pro.worlds-final",
+  kit: "category.kit.dash-leap",
+};
 
 const TURN_PRESETS = [15, 20, 30, 45, 60, 90, 120].filter(
   (s) => s >= MIN_TURN_SECONDS && s <= MAX_TURN_SECONDS,
@@ -91,13 +101,16 @@ export function SettingsForm({ settings, editable, onChange }: Props) {
           const on = settings.families.includes(family);
           const locked = on && atMinimum;
           return (
-            <label key={family} className="check">
+            <label key={family} className="check family">
               <input
                 type="checkbox"
                 checked={on}
                 disabled={locked}
                 onChange={(event) => toggleFamily(family, event.target.checked)}
               />
+              <span className={`badge ${family}`} aria-hidden="true">
+                <CategoryIcon labelKey={FAMILY_ICON[family]} />
+              </span>
               <span>{t(`settings.familyNames.${family}`)}</span>
             </label>
           );
