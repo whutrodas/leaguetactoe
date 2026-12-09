@@ -1,6 +1,7 @@
 import type { RoundView, Seat } from "@leaguetactoe/shared";
 import { useTranslation } from "react-i18next";
 import { championName, loadingArtUrl, type Champion } from "../../lib/champions.js";
+import { BrushDefs, BrushMark } from "./BrushMark.js";
 import { CategoryIcon } from "./CategoryIcon.js";
 
 interface Props {
@@ -36,6 +37,7 @@ export function Board({ round, seat, champions, selected, pickable, onSelect, ex
 
   return (
     <div className="board" role="grid" aria-label={t("game.board")}>
+      <BrushDefs />
       <div className="board-row" role="row">
         <div className="board-corner" aria-hidden="true" />
         {round.cols.map((category) => (
@@ -91,11 +93,7 @@ export function Board({ round, seat, champions, selected, pickable, onSelect, ex
                   />
                 )}
                 {shown && <span className="cell-name">{nameOf(shown)}</span>}
-                {cell.owner !== null && (
-                  <span className="mark" aria-hidden="true">
-                    {MARK[cell.owner]}
-                  </span>
-                )}
+                {cell.owner !== null && <BrushMark kind={MARK[cell.owner] ?? "X"} />}
                 {theirs && canPick && <span className="steal-tag">{t("game.steal")}</span>}
               </button>
             );

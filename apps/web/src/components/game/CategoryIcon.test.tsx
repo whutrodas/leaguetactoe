@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
-import { cleanup, render } from "@testing-library/react";
+import { cleanup, fireEvent, render } from "@testing-library/react";
 import en from "../../i18n/en.json";
 import { afterEach, describe, expect, it } from "vitest";
-import { CategoryIcon, FALLBACK, glyphFor } from "./CategoryIcon.js";
+import { CategoryIcon, FALLBACK, glyphFor, officialIconUrl } from "./CategoryIcon.js";
 
 afterEach(cleanup);
 
@@ -17,10 +17,26 @@ const labelKeys = (): string[] => {
 };
 
 describe("CategoryIcon", () => {
-  it("draws a path for a class", () => {
+  it("uses the game's own icon for classes and positions", () => {
     const { container } = render(<CategoryIcon labelKey="category.class.mage" />);
+    expect(container.querySelector("img")?.getAttribute("src")).toMatch(/class-icon-mage\.png$/);
+    expect(officialIconUrl("category.position.mid")).toMatch(/position-middle\.svg$/);
+    expect(officialIconUrl("category.position.support")).toMatch(/position-utility\.svg$/);
+    expect(officialIconUrl("category.region.demacia")).toBeNull();
+  });
+
+  it("falls back to a drawn icon when the image does not load", () => {
+    const { container } = render(<CategoryIcon labelKey="category.class.mage" />);
+    fireEvent.error(container.querySelector("img") as Element);
     expect(container.querySelector("path")?.getAttribute("d")).toBe(
       glyphFor("category.class.mage").d,
+    );
+  });
+
+  it("draws a path for a category without an official icon", () => {
+    const { container } = render(<CategoryIcon labelKey="category.region.demacia" />);
+    expect(container.querySelector("path")?.getAttribute("d")).toBe(
+      glyphFor("category.region.demacia").d,
     );
   });
 

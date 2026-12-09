@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 interface Glyph {
   /** SVG path data, drawn as a 1.8px outline on a 24px grid. */
   d: string;
@@ -115,8 +117,49 @@ export function glyphFor(labelKey: string): Glyph {
   return GLYPHS[parts.slice(0, 2).join(".")] ?? GLYPHS[parts[0] ?? ""] ?? FALLBACK;
 }
 
-/** One outline icon per category, drawn in the current text color. */
+const CDRAGON = "https://raw.communitydragon.org/latest/plugins";
+const CLASSES = new Set(["assassin", "fighter", "mage", "marksman", "support", "tank"]);
+const POSITION_FILES: Record<string, string> = {
+  top: "top",
+  jungle: "jungle",
+  mid: "middle",
+  bot: "bottom",
+  support: "utility",
+};
+
+/** The game client's own icon for a class or a position, from Community Dragon. */
+export function officialIconUrl(labelKey: string): string | null {
+  const [group, id = ""] = labelKey.replace(/^category\./, "").split(".");
+  if (group === "class" && CLASSES.has(id)) {
+    return `${CDRAGON}/rcp-fe-lol-champ-select/global/default/class-icon-${id}.png`;
+  }
+  const file = POSITION_FILES[id];
+  if (group === "position" && file) {
+    return `${CDRAGON}/rcp-fe-lol-static-assets/global/default/svg/position-${file}.svg`;
+  }
+  return null;
+}
+
+/**
+ * One icon per category: the game's own where it has one (classes, positions),
+ * otherwise an outline drawn in the current text color. A failed image load
+ * falls back to the drawn one.
+ */
 export function CategoryIcon({ labelKey }: { labelKey: string }) {
+  const [failed, setFailed] = useState(false);
+  const official = failed ? null : officialIconUrl(labelKey);
+  if (official) {
+    return (
+      <img
+        className="category-icon official"
+        src={official}
+        alt=""
+        width={24}
+        height={24}
+        onError={() => setFailed(true)}
+      />
+    );
+  }
   const glyph = glyphFor(labelKey);
   return (
     <svg className="category-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
