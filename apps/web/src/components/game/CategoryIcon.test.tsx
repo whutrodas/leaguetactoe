@@ -28,7 +28,10 @@ describe("CategoryIcon", () => {
     expect(container.querySelector("img")?.getAttribute("src")).toMatch(/class-icon-mage\.png$/);
     expect(officialIconUrl("category.position.mid")).toMatch(/position-middle\.svg$/);
     expect(officialIconUrl("category.position.support")).toMatch(/position-utility\.svg$/);
-    expect(officialIconUrl("category.region.demacia")).toBeNull();
+    expect(officialIconUrl("category.region.demacia")).toMatch(/regions\/icon-demacia\.png$/);
+    expect(officialIconUrl("category.region.zaun")).toMatch(/icon-piltoverzaun\.png$/);
+    expect(officialIconUrl("category.region.void")).toBeNull();
+    expect(officialIconUrl("category.region.ixtal")).toBeNull();
   });
 
   it("shows a pro player's photo, and the person icon when there is none", () => {
@@ -50,9 +53,9 @@ describe("CategoryIcon", () => {
   });
 
   it("draws a path for a category without an official icon", () => {
-    const { container } = render(<CategoryIcon labelKey="category.region.demacia" />);
+    const { container } = render(<CategoryIcon labelKey="category.region.void" />);
     expect(container.querySelector("path")?.getAttribute("d")).toBe(
-      glyphFor("category.region.demacia").d,
+      glyphFor("category.region.void").d,
     );
   });
 

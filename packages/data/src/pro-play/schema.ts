@@ -11,6 +11,8 @@ export const ProPlayerConfigSchema = z.strictObject({
   slug: z.string().regex(SLUG),
   /** Display name. */
   name: z.string().min(1),
+  /** Leaguepedia page, when it isn't the display name (several players share one: "Bin (Chen Ze-Bin)"). */
+  page: z.string().min(1).optional(),
   /** Champion names as players write them ("Kai'Sa", "Nunu & Willump") or Data Dragon ids. */
   champions: z.array(z.string().min(1)).min(1),
 });

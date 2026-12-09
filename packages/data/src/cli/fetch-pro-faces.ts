@@ -24,7 +24,9 @@ try {
     parse(readFileSync(resolve(packageDir, "data/pro-players.yaml"), "utf8")),
   );
   const client = createCargoClient({ log: (line) => console.log(line) });
-  const quoted = players.map(({ name }) => `'${name.replace(/'/g, "\\'")}'`).join(",");
+  const pageOf = (player: { name: string; page?: string | undefined }) =>
+    player.page ?? player.name;
+  const quoted = players.map((p) => `'${pageOf(p).replace(/'/g, "\\'")}'`).join(",");
   const rows = await client.query({
     tables: "PlayerImages",
     fields: "FileName,Link,Tournament",
@@ -34,8 +36,8 @@ try {
   const files = latestImageFiles(rows);
 
   // File titles to image URLs, 50 at a time (the API's limit).
-  const titles = players.flatMap(({ name }) => {
-    const file = files.get(name);
+  const titles = players.flatMap((p) => {
+    const file = files.get(pageOf(p));
     return file ? [`File:${file}`] : [];
   });
   const paths = new Map<string, string>();
@@ -67,8 +69,9 @@ try {
 
   const faces: Record<string, string> = {};
   const missing: string[] = [];
-  for (const { slug, name } of players) {
-    const file = files.get(name);
+  for (const player of players) {
+    const { slug, name } = player;
+    const file = files.get(pageOf(player));
     const path = file ? paths.get(`File:${file.replace(/_/g, " ")}`) : undefined;
     if (path) faces[slug] = path;
     else missing.push(name);

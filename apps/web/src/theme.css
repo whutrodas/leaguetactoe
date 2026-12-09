@@ -739,8 +739,26 @@ button.link {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1px;
+  container-type: inline-size;
   border: 1px solid var(--border);
   background: var(--border);
+}
+
+@container (max-width: 440px) {
+  .board-head {
+    gap: 0.25rem;
+    font-size: 0.64rem;
+  }
+
+  .badge {
+    width: 2.1rem;
+    height: 2.1rem;
+  }
+
+  .category-icon.official {
+    width: 1.4rem;
+    height: 1.4rem;
+  }
 }
 
 .board-row {
@@ -761,6 +779,7 @@ button.link {
   aspect-ratio: 1;
   min-width: 0;
   padding: 0.35rem;
+  overflow: hidden;
   background: color-mix(in srgb, var(--gold) 6%, var(--bg-raised));
   color: var(--gold-bright);
   font-size: 0.78rem;
@@ -820,12 +839,12 @@ button.link {
   object-fit: contain;
 }
 
-:root[data-theme="light"] .category-icon.official {
+:root[data-theme="light"] .category-icon.official:not(.colored) {
   filter: brightness(0.62) saturate(1.3);
 }
 
 @media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) .category-icon.official {
+  :root:not([data-theme="dark"]) .category-icon.official:not(.colored) {
     filter: brightness(0.62) saturate(1.3);
   }
 }

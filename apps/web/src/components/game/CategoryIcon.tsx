@@ -128,12 +128,31 @@ const POSITION_FILES: Record<string, string> = {
   support: "utility",
 };
 
-/** The game client's own icon for a class or a position, from Community Dragon. */
+/** Riot's Legends of Runeterra icons for the regions it has (Piltover and Zaun share one). */
+const LOR_REGIONS = "https://dd.b.pvp.net/latest/core/en_us/img/regions";
+const REGION_FILES: Record<string, string> = {
+  "bandle-city": "bandlecity",
+  bilgewater: "bilgewater",
+  demacia: "demacia",
+  freljord: "freljord",
+  ionia: "ionia",
+  noxus: "noxus",
+  piltover: "piltoverzaun",
+  runeterra: "runeterra",
+  "shadow-isles": "shadowisles",
+  shurima: "shurima",
+  targon: "targon",
+  zaun: "piltoverzaun",
+};
+
+/** Riot's own icon for a class, a position or a region, where it has one. */
 export function officialIconUrl(labelKey: string): string | null {
   const [group, id = ""] = labelKey.replace(/^category\./, "").split(".");
   if (group === "class" && CLASSES.has(id)) {
     return `${CDRAGON}/rcp-fe-lol-champ-select/global/default/class-icon-${id}.png`;
   }
+  const region = REGION_FILES[id];
+  if (group === "region" && region) return `${LOR_REGIONS}/icon-${region}.png`;
   const file = POSITION_FILES[id];
   if (group === "position" && file) {
     return `${CDRAGON}/rcp-fe-lol-static-assets/global/default/svg/position-${file}.svg`;
@@ -148,8 +167,8 @@ export function playerFaceUrl(labelKey: string): string | null {
 }
 
 /**
- * One icon per category: a pro player's photo, the game's own icon where it has
- * one (classes, positions), otherwise an outline drawn in the current text color. A failed image load
+ * One icon per category: a pro player's photo, Riot's own icon where it has one
+ * (classes, positions, most regions), otherwise an outline drawn in the current text color. A failed image load
  * falls back to the drawn one.
  */
 export function CategoryIcon({ labelKey }: { labelKey: string }) {
@@ -171,7 +190,7 @@ export function CategoryIcon({ labelKey }: { labelKey: string }) {
   if (official) {
     return (
       <img
-        className="category-icon official"
+        className={`category-icon official${official.includes("/regions/") ? " colored" : ""}`}
         src={official}
         alt=""
         width={24}
