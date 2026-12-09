@@ -168,7 +168,6 @@ export function GameScreen({ lobby }: { lobby: LobbyState }) {
         <Board
           round={round}
           seat={seat}
-          version={list.version}
           champions={champions}
           selected={selected}
           pickable={pickable}
