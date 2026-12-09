@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { Link, Outlet } from "react-router";
 import { LanguageSwitcher } from "./LanguageSwitcher.js";
+import { Logo } from "./Logo.js";
 import { ThemeToggle } from "./ThemeToggle.js";
 
 export function Layout() {
@@ -9,6 +10,7 @@ export function Layout() {
     <div className="shell">
       <header className="header">
         <Link to="/" className="brand">
+          <Logo size={26} />
           {t("app.name")}
         </Link>
         <div className="header-tools">

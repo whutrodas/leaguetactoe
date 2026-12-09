@@ -2,6 +2,7 @@ import { LobbyCodeSchema } from "@leaguetactoe/shared";
 import { useState, useSyncExternalStore, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate } from "react-router";
+import { Logo } from "../components/Logo.js";
 import {
   enterLobby,
   getCurrentLobby,
@@ -85,16 +86,7 @@ export function Home() {
 
   return (
     <section className="card home">
-      <svg className="logo" viewBox="0 0 48 52" width="56" height="60" aria-hidden="true">
-        <path
-          d="M24 2l20 12v24L24 50 4 38V14z M17 17v18M31 17v18M12 24h24M12 30h24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2.2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
+      <Logo className="logo" size={64} />
       <h1>{t("app.name")}</h1>
       <p className="tagline">{t("app.tagline")}</p>
 

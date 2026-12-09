@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- Same drawing as src/components/Logo.tsx, with the dark-theme colors on its own tile. -->
+  <rect width="64" height="64" rx="12" fill="#0a1322"/>
+  <rect x="8" y="8" width="48" height="48" rx="4" stroke="#c8aa6e" stroke-width="3.2"/>
+  <path d="M24 11v42M40 11v42M11 24h42M11 40h42" stroke="#c8aa6e" stroke-width="1.8" opacity=".55"/>
+  <path d="M12.5 51.5L51.5 12.5" stroke="#f0e6d2" stroke-width="2" stroke-linecap="round" opacity=".3"/>
+  <path d="M12.2 44.2l7.6 7.6m0-7.6l-7.6 7.6M28.2 28.2l7.6 7.6m0-7.6l-7.6 7.6M44.2 12.2l7.6 7.6m0-7.6l-7.6 7.6" stroke="#f0e6d2" stroke-width="3" stroke-linecap="round"/>
+</svg>
