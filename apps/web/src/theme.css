@@ -1,17 +1,42 @@
-/* Base theme: deep navy and hextech gold, in the spirit of the game's client.
-   No Riot logos or artwork. Fonts are system fonts, so nothing loads from a CDN. */
+/* Base theme: deep navy and hextech gold in the dark theme, cool paper and
+   darker gold in the light one. Colors are tokens; components use only these.
+   Fonts are bundled with the app (@fontsource), so nothing loads from a CDN.
+   No Riot logos or artwork.
+
+   Token names: --gold-bright is the strong text color (cream on dark, ink on
+   light). --blue is the player's own side and --danger the opponent's.
+   Light-theme text colors keep at least 4.5:1 contrast on --bg.
+
+   The light theme applies through data-theme only: index.html sets it before
+   the first paint, from the saved choice or the system setting. */
 :root {
-  --bg: #010a13;
-  --bg-raised: #0a1428;
-  --border: #463714;
+  --bg: #050b14;
+  --bg-raised: #0a1322;
+  --border: #2a3652;
   --gold: #c8aa6e;
   --gold-bright: #f0e6d2;
-  --blue: #0ac8b9;
-  --text: #a09b8c;
-  --danger: #e84057;
-  --font-display: "Palatino Linotype", Palatino, Georgia, serif;
-  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --blue: #3da5ff;
+  --text: #a8b0c0;
+  --danger: #ff5a6e;
+  --glow: #0a1f3a;
+  --radius-card: 20px;
+  --radius-control: 12px;
+  --font-display: "Marcellus", Georgia, "Times New Roman", serif;
+  --font-body: "Manrope Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --bg: #eef1f6;
+  --bg-raised: #ffffff;
+  --border: #d3dae8;
+  --gold: #7d5f1c;
+  --gold-bright: #10192b;
+  --blue: #1769b8;
+  --text: #4d5973;
+  --danger: #bd2c45;
+  --glow: #dde6f4;
+  color-scheme: light;
 }
 
 * {
@@ -20,7 +45,7 @@
 
 body {
   margin: 0;
-  background: radial-gradient(ellipse at top, #0a1f3a 0%, var(--bg) 60%) fixed;
+  background: radial-gradient(ellipse at top, var(--glow) 0%, var(--bg) 60%) fixed;
   color: var(--text);
   font-family: var(--font-body);
   line-height: 1.5;
@@ -31,7 +56,8 @@ h2 {
   margin: 0 0 0.5rem;
   color: var(--gold-bright);
   font-family: var(--font-display);
-  letter-spacing: 0.04em;
+  font-weight: 400;
+  letter-spacing: 0.03em;
 }
 
 a {
@@ -56,10 +82,9 @@ a {
 .brand {
   color: var(--gold);
   font-family: var(--font-display);
-  font-size: 1.25rem;
-  letter-spacing: 0.08em;
+  font-size: 1.35rem;
+  letter-spacing: 0.03em;
   text-decoration: none;
-  text-transform: uppercase;
 }
 
 .main {
@@ -72,9 +97,9 @@ a {
 .card {
   width: min(28rem, 100%);
   padding: 1.5rem;
-  border: 1px solid var(--border);
+  border: 1px solid color-mix(in srgb, var(--gold) 28%, var(--border));
+  border-radius: var(--radius-card);
   background: var(--bg-raised);
-  box-shadow: 0 0 0 1px #000 inset;
 }
 
 .tagline {
@@ -91,8 +116,7 @@ a {
   margin-bottom: 0.25rem;
   color: var(--gold);
   font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  font-weight: 600;
 }
 
 input,
@@ -100,6 +124,7 @@ select {
   width: 100%;
   padding: 0.6rem 0.75rem;
   border: 1px solid var(--border);
+  border-radius: var(--radius-control);
   background: var(--bg);
   color: var(--gold-bright);
   font: inherit;
@@ -108,23 +133,23 @@ select {
 input:focus-visible,
 select:focus-visible,
 button:focus-visible {
-  outline: 2px solid var(--blue);
+  outline: 2px solid var(--gold);
   outline-offset: 2px;
 }
 
 button {
   padding: 0.6rem 1.25rem;
   border: 1px solid var(--gold);
+  border-radius: var(--radius-control);
   background: transparent;
   color: var(--gold-bright);
   font: inherit;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-weight: 600;
   cursor: pointer;
 }
 
 button:hover:not(:disabled) {
-  background: #1e2a3c;
+  background: color-mix(in srgb, var(--gold) 14%, var(--bg-raised));
 }
 
 button:disabled {
@@ -136,7 +161,7 @@ button.primary {
   width: 100%;
   background: var(--gold);
   color: var(--bg);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 button.primary:hover:not(:disabled) {
@@ -152,6 +177,22 @@ hr {
 .error {
   margin: 1rem 0 0;
   color: var(--danger);
+}
+
+.header-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+button.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border-color: var(--border);
+  color: var(--gold);
 }
 
 .language select {
@@ -276,6 +317,7 @@ hr {
   margin: 1rem 0;
   padding: 1rem;
   border: 1px solid var(--border);
+  border-radius: var(--radius-control);
 }
 
 .settings legend {
@@ -311,8 +353,7 @@ hr {
   margin-top: 1rem;
   color: var(--gold);
   font-size: 0.85rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-weight: 600;
 }
 
 button.link {
@@ -320,7 +361,6 @@ button.link {
   border: 0;
   color: var(--text);
   text-decoration: underline;
-  text-transform: none;
 }
 
 /* Game */
@@ -348,8 +388,6 @@ button.link {
   color: var(--text);
   font-family: var(--font-body);
   font-size: 0.8rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
 }
 
 .turnbar {
@@ -358,6 +396,7 @@ button.link {
   gap: 0.25rem 1rem;
   padding: 0.6rem 0.9rem;
   border: 1px solid var(--border);
+  border-radius: var(--radius-control);
   background: var(--bg-raised);
 }
 
@@ -422,9 +461,8 @@ button.link {
   padding: 0.2rem;
   border: 1px solid var(--border);
   background: var(--bg);
+  border-radius: 10px;
   color: var(--gold-bright);
-  text-transform: none;
-  letter-spacing: 0;
   overflow: hidden;
 }
 
@@ -435,7 +473,7 @@ button.link {
 
 .cell.empty:not(:disabled):hover,
 .cell.theirs:not(:disabled):hover {
-  background: #14243b;
+  background: color-mix(in srgb, var(--gold) 14%, var(--bg-raised));
   cursor: pointer;
 }
 
@@ -446,12 +484,12 @@ button.link {
 
 .cell.mine {
   border-color: var(--blue);
-  background: #06232b;
+  background: color-mix(in srgb, var(--blue) 16%, var(--bg));
 }
 
 .cell.theirs {
   border-color: var(--danger);
-  background: #2a0d14;
+  background: color-mix(in srgb, var(--danger) 16%, var(--bg));
 }
 
 .cell.win {
@@ -467,7 +505,7 @@ button.link {
   width: 55%;
   max-width: 64px;
   height: auto;
-  border-radius: 4px;
+  border-radius: 6px;
 }
 
 .cell-name {
@@ -502,14 +540,14 @@ button.link {
   right: 4px;
   bottom: 2px;
   font-size: 0.6rem;
-  text-transform: uppercase;
 }
 
 .picker {
   position: sticky;
   bottom: 0;
   padding: 0.75rem;
-  border: 1px solid var(--blue);
+  border: 1px solid var(--gold);
+  border-radius: var(--radius-control);
   background: var(--bg-raised);
 }
 
@@ -540,7 +578,7 @@ button.link {
 }
 
 .option.active {
-  background: #1e2a3c;
+  background: color-mix(in srgb, var(--gold) 14%, var(--bg-raised));
 }
 
 .option.used {

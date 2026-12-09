@@ -5,7 +5,9 @@
   },
   "nav": {
     "home": "ホーム",
-    "language": "言語"
+    "language": "言語",
+    "themeToLight": "ライトテーマに切り替え",
+    "themeToDark": "ダークテーマに切り替え"
   },
   "home": {
     "nickname": "ニックネーム",

@@ -5,7 +5,9 @@
   },
   "nav": {
     "home": "홈",
-    "language": "언어"
+    "language": "언어",
+    "themeToLight": "라이트 테마로 전환",
+    "themeToDark": "다크 테마로 전환"
   },
   "home": {
     "nickname": "닉네임",

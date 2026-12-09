@@ -5,7 +5,9 @@
   },
   "nav": {
     "home": "Ana sayfa",
-    "language": "Dil"
+    "language": "Dil",
+    "themeToLight": "Açık temaya geç",
+    "themeToDark": "Koyu temaya geç"
   },
   "home": {
     "nickname": "Takma ad",
