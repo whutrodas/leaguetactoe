@@ -5,7 +5,9 @@
   },
   "nav": {
     "home": "Inicio",
-    "language": "Idioma"
+    "language": "Idioma",
+    "themeToLight": "Cambiar a tema claro",
+    "themeToDark": "Cambiar a tema oscuro"
   },
   "home": {
     "nickname": "Apodo",

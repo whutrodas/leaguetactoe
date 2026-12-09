@@ -12,6 +12,8 @@
     "test": "vitest run --passWithNoTests"
   },
   "dependencies": {
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@fontsource/marcellus": "^5.3.1",
     "@leaguetactoe/shared": "*",
     "i18next": "^27.2.11",
     "i18next-browser-languagedetector": "^8.3.1",

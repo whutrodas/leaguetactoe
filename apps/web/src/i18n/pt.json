@@ -5,7 +5,9 @@
   },
   "nav": {
     "home": "Início",
-    "language": "Idioma"
+    "language": "Idioma",
+    "themeToLight": "Mudar para o tema claro",
+    "themeToDark": "Mudar para o tema escuro"
   },
   "home": {
     "nickname": "Apelido",

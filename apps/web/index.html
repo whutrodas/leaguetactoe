@@ -3,7 +3,18 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0a1428" />
+    <meta name="theme-color" content="#0a1322" />
+    <script>
+      // Set the theme before the first paint so a light-theme visitor sees no dark flash.
+      // Same rule as currentTheme() in src/lib/theme.ts: saved choice, else the system setting.
+      try {
+        var t = localStorage.getItem("ltt.theme");
+        if (t !== "light" && t !== "dark") {
+          t = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        }
+        document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
     <title>League Tac Toe</title>
   </head>
   <body>

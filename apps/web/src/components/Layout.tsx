@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { Link, Outlet } from "react-router";
 import { LanguageSwitcher } from "./LanguageSwitcher.js";
+import { ThemeToggle } from "./ThemeToggle.js";
 
 export function Layout() {
   const { t } = useTranslation();
@@ -10,7 +11,10 @@ export function Layout() {
         <Link to="/" className="brand">
           {t("app.name")}
         </Link>
-        <LanguageSwitcher />
+        <div className="header-tools">
+          <ThemeToggle />
+          <LanguageSwitcher />
+        </div>
       </header>
       <main className="main">
         <Outlet />
