@@ -61,6 +61,8 @@ npm run dev -w @leaguetactoe/web      # http://localhost:5173
 
 The web app talks to `http://localhost:3001` unless `VITE_SERVER_URL` says otherwise. The server only accepts the web origins listed in `CORS_ORIGINS` (default `http://localhost:5173`). Other server settings are listed below.
 
+To try local web changes against the deployed server, run `npm run dev:remote -w @leaguetactoe/web` instead. The dev server forwards game traffic to `DEV_PROXY_TARGET` (set in `apps/web/.env.remote`), so the deployed server's `CORS_ORIGINS` needs no change. You share lobbies with real players there.
+
 ### End-to-end test
 
 `npm run e2e` starts the built server on port 3101 and its own build of the web app on port 5174 (in `apps/web/dist-e2e`, so your `apps/web/dist` is left alone), and has two browsers create a lobby, join it and play a Bo1 to a win. Run `npm run build` first for the server, and `npx playwright install chromium` once (from `apps/e2e`) to download the browser. It is not part of `npm test`, because it needs the browser and the build. In CI it is its own workflow (`e2e.yml`): it runs on pull requests that touch the web app, server, shared package, game data or lockfile, and the deploy workflow will run it before deploying.
