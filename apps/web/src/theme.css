@@ -84,6 +84,9 @@ a {
 }
 
 .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
   color: var(--gold);
   font-family: var(--font-display);
   font-size: 1.35rem;
@@ -381,7 +384,29 @@ button.theme-toggle {
 .logo {
   display: block;
   margin: 0 auto 0.5rem;
-  color: var(--gold);
+}
+
+/* The logo's parts (components/Logo.tsx). */
+.logo-mark {
+  flex: none;
+}
+
+.logo-frame {
+  stroke: var(--gold);
+}
+
+.logo-grid {
+  stroke: var(--gold);
+  opacity: 0.55;
+}
+
+.logo-line {
+  stroke: var(--gold-bright);
+  opacity: 0.3;
+}
+
+.logo-cross {
+  stroke: var(--gold-bright);
 }
 
 .home h1 {
