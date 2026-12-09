@@ -1,0 +1,133 @@
+interface Glyph {
+  /** SVG path data, drawn as a 1.8px outline on a 24px grid. */
+  d: string;
+  /** Filled dots, for marks that are too small to outline. */
+  dots?: [number, number][];
+  dashed?: boolean;
+}
+
+const SHIELD = "M12 3l7 3v5.5c0 4.5-3 7.5-7 9.5-4-2-7-5-7-9.5V6z";
+const LEAF = "M5 19C5 10 10 5 19 5c0 9-4 14-14 14zM5 19l8-8";
+const FLAME = "M12 3c1 3.5 5 5 5 9.2a5 5 0 01-10 0c0-2 1-3.2 2-4.2 0 2 1 3 2 3-.6-3 0-5.6 1-8z";
+const CROSSHAIR =
+  "M12 4a8 8 0 100 16 8 8 0 000-16zM12 9a3 3 0 100 6 3 3 0 000-6zM12 2v3M12 19v3M2 12h3M19 12h3";
+const GLOBE = "M12 3a9 9 0 100 18 9 9 0 000-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18";
+const EYE = "M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 100 6 3 3 0 000-6z";
+const SPARK = "M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 17v4M17 19h4";
+const TROPHY =
+  "M8 4h8v5a4 4 0 01-8 0zM8 6H4v1a3 3 0 003 3M16 6h4v1a3 3 0 01-3 3M12 13v4M8 20h8M10 17h4";
+/** The map's outline with one lane (or the jungle) drawn inside it. */
+const lane = (inside: string, dots?: [number, number][]): Glyph => ({
+  d: "M4 4h16v16H4z" + inside,
+  dots,
+});
+
+/** Icons by category, keyed by the label key without its "category." prefix. */
+const GLYPHS: Record<string, Glyph> = {
+  "class.assassin": { d: "M5 19L17 7M17 7l2-4-4 2zM5 19l-1 2 2-1M8 16l3 3" },
+  "class.fighter": { d: "M5 5l10 10M5 5v4M5 5h4M19 5L9 15M19 5v4M19 5h-4M4 20l3-3M20 20l-3-3" },
+  "class.mage": { d: FLAME },
+  "class.marksman": { d: CROSSHAIR },
+  "class.support": { d: "M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z" },
+  "class.tank": { d: SHIELD + "M12 7v9M8 11h8" },
+  "range.melee": { d: "M3 12h7M7 9l3 3-3 3M21 12h-7M17 9l-3 3 3 3" },
+  "range.ranged": { d: "M4 20L17 7M17 7h-6M17 7v6", dots: [[19, 19]] },
+  "position.top": lane("M8 16V8h8"),
+  "position.jungle": lane("", [
+    [9, 9],
+    [15, 15],
+  ]),
+  "position.mid": lane("M8 16l8-8"),
+  "position.bot": lane("M8 16h8V8"),
+  "position.support": lane("M8 16h8V8", [[12.5, 12.5]]),
+  "region.demacia": { d: SHIELD },
+  "region.noxus": { d: "M12 3v13M8 16h8M12 16v5" },
+  "region.ionia": { d: LEAF },
+  "region.freljord": {
+    d: "M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9M9.5 4.5L12 7l2.5-2.5M9.5 19.5L12 17l2.5 2.5",
+  },
+  "region.piltover": { d: "M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 8l4 2.3v4.4L12 17l-4-2.3v-4.4z" },
+  "region.zaun": { d: "M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3M8 15h8" },
+  "region.bilgewater": {
+    d: "M12 5v16M7 12h10M5 15a7 6 0 0014 0M12 3a1.5 1.5 0 100 3 1.5 1.5 0 000-3z",
+  },
+  "region.shadow-isles": {
+    d: "M6 21V11a6 6 0 0112 0v10l-3-2-3 2-3-2z",
+    dots: [
+      [10, 11],
+      [14, 11],
+    ],
+  },
+  "region.void": { d: EYE },
+  "region.shurima": {
+    d: "M12 8a4 4 0 100 8 4 4 0 000-8zM12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1",
+  },
+  "region.targon": { d: "M3 20l6-10 4 6 2-3 6 7zM17 3v4M15 5h4" },
+  "region.bandle-city": { d: "M4 12a8 7 0 0116 0zM10 12v7h4v-7" },
+  "region.ixtal": { d: "M12 21v-7M12 14c-4 0-6-3-6-6 4 0 6 2 6 6zM12 14c4 0 6-3 6-6-4 0-6 2-6 6z" },
+  "region.runeterra": { d: GLOBE },
+  "lore.yordle": {
+    d: "M7 4l2 5M17 4l-2 5M5 14a7 6 0 0014 0 7 6 0 00-14 0z",
+    dots: [
+      [10, 14],
+      [14, 14],
+    ],
+  },
+  "lore.darkin": { d: "M6 4c2 6 3 11 3 16M11 3c2 6 3 12 3 17M16 4c2 6 3 10 3 15" },
+  // A feather (Ionia is the leaf).
+  "lore.vastayan": {
+    d: "M19 4C11 5 7 10 7 17l-3 3M7 17c6-1 11-5 12-13M10 14l3-1M9 11l3-.5M12 8l2 .5",
+  },
+  "lore.undead": {
+    d: "M12 3a7 7 0 00-4 12.7V19h8v-3.3A7 7 0 0012 3zM10 19v2M14 19v2",
+    dots: [
+      [9.5, 11],
+      [14.5, 11],
+    ],
+  },
+  "lore.golem": { d: "M5 8l7-4 7 4v8l-7 4-7-4zM5 8l7 4 7-4M12 12v8" },
+  "lore.spirit-god": { d: "M12 9a3 3 0 100 6 3 3 0 000-6zM12 3a9 9 0 100 18 9 9 0 000-18z" },
+  "kit.dash-leap": { d: "M4 12h10M10 7l5 5-5 5M19 6v12" },
+  "kit.blink": { d: "M4 12h2M9 12h2M14 12h6M17 9l3 3-3 3" },
+  // A small globe with a strike coming in from far away (Runeterra is the plain globe).
+  "kit.global-ult": {
+    d: "M9 9a6 6 0 100 12 6 6 0 000-12zM3 15h12M9 9c2 2 2 10 0 12M9 9c-2 2-2 10 0 12M21 3l-6 6M15 9h4M15 9V5",
+  },
+  "kit.stealth": { d: EYE + "M3 3l18 18" },
+  "kit.untargetable": { d: "M12 3a9 9 0 100 18 9 9 0 000-18z", dashed: true },
+  "kit.shield": { d: SHIELD + "M9 12l2 2 4-4" },
+  "kit.heal": { d: "M12 5v14M5 12h14" },
+  "kit.revive": { d: "M20 12a8 8 0 11-3-6.2M20 4v5h-5" },
+  skin: { d: SPARK },
+  "pro.worlds-final": { d: TROPHY },
+  "pro.player": { d: "M12 4a4 4 0 100 8 4 4 0 000-8zM4 21c0-4 4-6 8-6s8 2 8 6" },
+};
+
+export const FALLBACK: Glyph = { d: "M12 3l8 4.5v9L12 21l-8-4.5v-9z" };
+
+/** The glyph for a category label key such as "category.class.mage". */
+export function glyphFor(labelKey: string): Glyph {
+  const parts = labelKey.replace(/^category\./, "").split(".");
+  return GLYPHS[parts.slice(0, 2).join(".")] ?? GLYPHS[parts[0] ?? ""] ?? FALLBACK;
+}
+
+/** One outline icon per category, drawn in the current text color. */
+export function CategoryIcon({ labelKey }: { labelKey: string }) {
+  const glyph = glyphFor(labelKey);
+  return (
+    <svg className="category-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+      <path
+        d={glyph.d}
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeDasharray={glyph.dashed ? "3 3" : undefined}
+      />
+      {glyph.dots?.map(([x, y]) => (
+        <circle key={`${x}-${y}`} cx={x} cy={y} r="1.6" fill="currentColor" />
+      ))}
+    </svg>
+  );
+}

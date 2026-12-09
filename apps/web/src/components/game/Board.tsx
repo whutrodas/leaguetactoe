@@ -1,12 +1,11 @@
 import type { RoundView, Seat } from "@leaguetactoe/shared";
 import { useTranslation } from "react-i18next";
-import { championName, iconUrl, type Champion } from "../../lib/champions.js";
-import { FamilyIcon } from "./FamilyIcon.js";
+import { championName, loadingArtUrl, type Champion } from "../../lib/champions.js";
+import { CategoryIcon } from "./CategoryIcon.js";
 
 interface Props {
   round: RoundView;
   seat: Seat;
-  version: string;
   champions: ReadonlyMap<string, Champion>;
   selected: number | null;
   /** Cells the player may pick now (empty cells, or the opponent's when stealing is possible). */
@@ -18,16 +17,7 @@ interface Props {
 
 const MARK = ["X", "O"] as const;
 
-export function Board({
-  round,
-  seat,
-  version,
-  champions,
-  selected,
-  pickable,
-  onSelect,
-  examples,
-}: Props) {
+export function Board({ round, seat, champions, selected, pickable, onSelect, examples }: Props) {
   const { t, i18n } = useTranslation();
   const language = i18n.resolvedLanguage ?? "en";
   const nameOf = (id: string) => {
@@ -37,8 +27,10 @@ export function Board({
 
   const header = (category: RoundView["rows"][number]) => (
     <>
-      <FamilyIcon family={category.family} />
-      <span>{t(category.labelKey)}</span>
+      <span className={`badge ${category.family}`}>
+        <CategoryIcon labelKey={category.labelKey} />
+      </span>
+      <span className="board-head-name">{t(category.labelKey)}</span>
     </>
   );
 
@@ -90,10 +82,11 @@ export function Board({
               >
                 {shown && (
                   <img
-                    src={iconUrl(version, champions.get(shown)?.icon ?? `${shown}.png`)}
+                    className="portrait"
+                    src={loadingArtUrl(shown)}
                     alt=""
-                    width={64}
-                    height={64}
+                    width={154}
+                    height={280}
                     loading="lazy"
                   />
                 )}

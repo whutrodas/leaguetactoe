@@ -50,6 +50,10 @@ export function searchChampions(
 export const iconUrl = (version: string, icon: string): string =>
   `https://ddragon.leagueoflegends.com/cdn/${version}/img/champion/${icon}`;
 
+/** Loading-screen art (308x560). It is not tied to a patch version. */
+export const loadingArtUrl = (id: string): string =>
+  `https://ddragon.leagueoflegends.com/cdn/img/champion/loading/${id}_0.jpg`;
+
 let cached: Promise<ChampionList> | null = null;
 
 /** Loads the champion list once. A failed load is retried on the next call. */
