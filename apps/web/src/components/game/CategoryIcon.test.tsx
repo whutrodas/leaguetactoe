@@ -37,4 +37,10 @@ describe("CategoryIcon", () => {
     expect(keys.length).toBeGreaterThan(30);
     expect(keys.filter((key) => glyphFor(key) === FALLBACK)).toEqual([]);
   });
+
+  it("gives the lore family an icon no category uses", () => {
+    const lore = glyphFor("family.lore");
+    expect(lore).not.toBe(FALLBACK);
+    expect(labelKeys().filter((key) => glyphFor(key).d === lore.d)).toEqual([]);
+  });
 });

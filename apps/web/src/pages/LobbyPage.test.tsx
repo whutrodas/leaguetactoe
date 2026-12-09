@@ -127,6 +127,8 @@ describe("waiting room as host", () => {
       true,
     );
     expect(screen.getByText("Both players must be connected to start.")).toBeTruthy();
+    expect(screen.getByText("disconnected")).toBeTruthy();
+    expect(screen.queryByText("Waiting for an opponent…")).toBeNull();
   });
 
   it("sends changed settings to the server", () => {

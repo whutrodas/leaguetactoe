@@ -100,6 +100,10 @@ const GLYPHS: Record<string, Glyph> = {
   "kit.revive": { d: "M20 12a8 8 0 11-3-6.2M20 4v5h-5" },
   skin: { d: SPARK },
   "pro.worlds-final": { d: TROPHY },
+  // An open book for the lore family as a whole, in the settings (no category uses it).
+  "family.lore": {
+    d: "M12 6C10 4.5 7 4 4 4v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14",
+  },
   "pro.player": { d: "M12 4a4 4 0 100 8 4 4 0 000-8zM4 21c0-4 4-6 8-6s8 2 8 6" },
 };
 
