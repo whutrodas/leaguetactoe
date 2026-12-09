@@ -100,7 +100,7 @@ export function ChampionPicker({ champions, version, used, label, busy, onPick, 
                 choose(champion);
               }}
             >
-              <img src={iconUrl(version, champion.icon)} alt="" width={32} height={32} />
+              <img src={iconUrl(version, champion.icon)} alt="" width={40} height={40} />
               <span>{championName(champion, language)}</span>
               {isUsed && <em>{t("game.used")}</em>}
             </li>

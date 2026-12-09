@@ -16,6 +16,8 @@ import {
 import { championName, useChampions } from "../../lib/champions.js";
 import { Board } from "./Board.js";
 import { ChampionPicker } from "./ChampionPicker.js";
+import { PlayerCard } from "./PlayerCard.js";
+import { TurnTimer } from "./TurnTimer.js";
 
 type Response =
   { ok: true } | { ok: false; error: { code: string; message?: string; reason?: string } };
@@ -129,6 +131,10 @@ export function GameScreen({ lobby }: { lobby: LobbyState }) {
         : t(series.winner === seat ? "game.seriesWon" : "game.seriesLost")
       : null;
 
+  const won = series.status === "finished" ? series.winner === seat : round.winner === seat;
+  const resultTone =
+    round.status === "draw" && series.status !== "finished" ? "draw" : won ? "win" : "loss";
+
   const leave = async () => {
     const response = await leaveLobby();
     // "not-in-lobby" means the seat is already gone, which is what we wanted.
@@ -138,30 +144,39 @@ export function GameScreen({ lobby }: { lobby: LobbyState }) {
 
   return (
     <div className="game">
-      <header className="scorebar">
-        <span className={seat === 0 ? "me" : ""}>
-          {nameOf(0)} <strong>{series.wins[0]}</strong>
-        </span>
-        <span className="format">{t(`settings.formats.${series.format}`)}</span>
-        <span className={seat === 1 ? "me" : ""}>
-          <strong>{series.wins[1]}</strong> {nameOf(1)}
-        </span>
+      <header className="match">
+        <PlayerCard
+          name={nameOf(0)}
+          wins={series.wins[0]}
+          side={seat === 0 ? "mine" : "theirs"}
+          active={playing && round.turn === 0}
+        />
+        <div className="match-mid">
+          {playing ? (
+            <TurnTimer
+              secondsLeft={turnSeconds}
+              totalSeconds={lobby.settings.turnSeconds}
+              mine={myTurn}
+            />
+          ) : (
+            // Holds the ring's space so the board doesn't jump between rounds.
+            <div className="timer" aria-hidden="true" />
+          )}
+          <span className="format">{t(`settings.formats.${series.format}`)}</span>
+        </div>
+        <PlayerCard
+          name={nameOf(1)}
+          wins={series.wins[1]}
+          side={seat === 1 ? "mine" : "theirs"}
+          active={playing && round.turn === 1}
+          mirrored
+        />
       </header>
 
       {playing && (
-        <div className={`turnbar ${myTurn ? "mine" : "theirs"}`} aria-live="polite">
-          <strong>
-            {myTurn ? t("game.yourTurn") : t("game.theirTurn", { name: nameOf(round.turn) })}
-          </strong>
-          <span className="clock" role="timer">
-            {turnSeconds === null ? "" : t("settings.seconds", { count: turnSeconds })}
-          </span>
-          <progress
-            max={lobby.settings.turnSeconds}
-            value={turnSeconds ?? 0}
-            aria-label={t("game.timeLeft")}
-          />
-        </div>
+        <p className={`turn-label ${myTurn ? "mine" : "theirs"}`} aria-live="polite">
+          {myTurn ? t("game.yourTurn") : t("game.theirTurn", { name: nameOf(round.turn) })}
+        </p>
       )}
 
       {list ? (
@@ -234,7 +249,7 @@ export function GameScreen({ lobby }: { lobby: LobbyState }) {
       )}
 
       {!playing && (
-        <section className="result" aria-live="polite">
+        <section className={`result ${resultTone}`} aria-live="polite">
           {roundText && <h2>{roundText}</h2>}
           {seriesText && <h2>{seriesText}</h2>}
           {series.status === "playing" && nextRoundSeconds !== null && (

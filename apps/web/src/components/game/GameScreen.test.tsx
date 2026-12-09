@@ -116,6 +116,38 @@ describe("GameScreen", () => {
     expect(cells().every((c) => !c.disabled)).toBe(true);
   });
 
+  it("shows both players' series wins and rings the one whose turn it is", () => {
+    renderGame();
+    server("game:state", game({ round: { turn: 1 }, series: { wins: [1, 0], roundsPlayed: 1 } }));
+    const ana = screen.getByText("Ana").parentElement as HTMLElement;
+    const bo = screen.getByText("Bo").parentElement as HTMLElement;
+    expect(ana.className).toBe("player mine");
+    expect(bo.className).toBe("player theirs active mirrored");
+    expect(ana.querySelector(".player-wins")?.textContent).toBe("1");
+    expect(bo.querySelector(".player-wins")?.textContent).toBe("0");
+  });
+
+  it("tints the result by the outcome", () => {
+    const tone = () => (document.querySelector(".result") as HTMLElement).className;
+    renderGame();
+    server(
+      "game:state",
+      game({
+        round: { status: "won", winner: 1, deadline: null },
+        nextRoundAt: Date.now() + 8_000,
+      }),
+    );
+    expect(tone()).toBe("result loss");
+    server("game:state", game({ round: { status: "draw", deadline: null } }));
+    expect(tone()).toBe("result draw");
+    // A forfeit mid-round is a win for the player left, whatever the round shows.
+    server(
+      "game:state",
+      game({ series: { status: "finished", winner: 0, endedBy: "forfeit", forfeitedBy: 1 } }),
+    );
+    expect(tone()).toBe("result win");
+  });
+
   it("counts down to the server's deadline, not this device's clock", () => {
     renderGame();
     // The server clock runs 10 s ahead of this device and the deadline is 40 s on that clock.
