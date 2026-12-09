@@ -371,57 +371,155 @@ button.link {
 .game {
   display: grid;
   gap: 1rem;
-  width: min(36rem, 100%);
+  width: min(40rem, 100%);
 }
 
-.scorebar {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.5rem;
+.match {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.match-mid {
+  display: grid;
+  justify-items: center;
+  gap: 0.25rem;
+}
+
+.match-mid .format {
+  color: var(--text);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.player {
+  --side: var(--danger);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas:
+    "avatar name"
+    "avatar wins";
+  column-gap: 0.65rem;
+  align-items: center;
+  min-width: 0;
+}
+
+.player.mine {
+  --side: var(--blue);
+}
+
+.player.mirrored {
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "name avatar"
+    "wins avatar";
+  text-align: right;
+}
+
+.avatar {
+  grid-area: avatar;
+  display: grid;
+  place-items: center;
+  width: 2.9rem;
+  height: 2.9rem;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--side) 30%, var(--bg-raised));
   color: var(--gold-bright);
   font-family: var(--font-display);
-  font-size: 1.1rem;
+  font-size: 1.25rem;
 }
 
-.scorebar .me {
-  color: var(--blue);
+.player.active .avatar {
+  box-shadow:
+    0 0 0 3px var(--bg),
+    0 0 0 5px var(--side);
 }
 
-.scorebar .format {
-  color: var(--text);
-  font-family: var(--font-body);
-  font-size: 0.8rem;
+.player-name {
+  grid-area: name;
+  overflow: hidden;
+  color: var(--gold-bright);
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.turnbar {
+.player-wins {
+  grid-area: wins;
+  color: var(--side);
+  font-size: 1.15rem;
+  line-height: 1.1;
+}
+
+.timer {
+  --ring: var(--blue);
+  position: relative;
+  width: 4.5rem;
+  height: 4.5rem;
+}
+
+.timer.theirs {
+  --ring: var(--danger);
+}
+
+/* On the opponent's turn the ring is already red, so the seconds turn red too. */
+.timer.urgent {
+  --ring: var(--danger);
+}
+
+.timer.urgent .timer-text {
+  color: var(--danger);
+}
+
+.timer svg {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+}
+
+.timer circle {
+  fill: none;
+  stroke-width: 5;
+}
+
+.timer-track {
+  stroke: var(--border);
+}
+
+.timer-arc {
+  stroke: var(--ring);
+  stroke-linecap: round;
+}
+
+.timer-text {
+  position: absolute;
+  inset: 0;
   display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 0.25rem 1rem;
-  padding: 0.6rem 0.9rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-control);
-  background: var(--bg-raised);
-}
-
-.turnbar.mine {
-  border-color: var(--blue);
-  color: var(--blue);
-}
-
-.turnbar.theirs strong {
-  color: var(--text);
-}
-
-.turnbar .clock {
+  place-items: center;
+  color: var(--gold-bright);
+  font-family: var(--font-display);
+  font-size: 1rem;
   font-variant-numeric: tabular-nums;
 }
 
-.turnbar progress {
-  grid-column: 1 / -1;
-  width: 100%;
-  height: 0.4rem;
-  accent-color: currentColor;
+.turn-label {
+  margin: 0;
+  color: var(--text);
+  font-weight: 700;
+  text-align: center;
+}
+
+.turn-label.mine {
+  color: var(--blue);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .timer-arc {
+    transition: stroke-dashoffset 0.9s linear;
+  }
 }
 
 .board {
@@ -627,10 +725,11 @@ button.link {
 .picker {
   position: sticky;
   bottom: 0;
-  padding: 0.75rem;
+  padding: 0.9rem;
   border: 1px solid var(--gold);
-  border-radius: var(--radius-control);
+  border-radius: var(--radius-card);
   background: var(--bg-raised);
+  box-shadow: 0 -8px 24px rgb(0 0 0 / 0.25);
 }
 
 .picker .field {
@@ -656,7 +755,12 @@ button.link {
 }
 
 .option {
+  border-radius: var(--radius-control);
   cursor: pointer;
+}
+
+.option img {
+  border-radius: 8px;
 }
 
 .option.active {
@@ -687,6 +791,22 @@ button.link {
   gap: 0.5rem;
 }
 
+.result {
+  --tone: var(--gold);
+  padding: 1.25rem;
+  border: 1px solid var(--tone);
+  border-radius: var(--radius-card);
+  background: color-mix(in srgb, var(--tone) 10%, var(--bg-raised));
+}
+
+.result.win {
+  --tone: var(--blue);
+}
+
+.result.loss {
+  --tone: var(--danger);
+}
+
 .result,
 .draw p,
 .forfeit p {
@@ -696,6 +816,8 @@ button.link {
 .result h2 {
   width: 100%;
   margin: 0;
+  color: var(--tone);
+  font-size: 1.5rem;
 }
 
 @media (max-width: 480px) {
@@ -710,6 +832,25 @@ button.link {
 
   .board-head {
     font-size: 0.62rem;
+  }
+
+  .avatar {
+    width: 2.3rem;
+    height: 2.3rem;
+    font-size: 1rem;
+  }
+
+  .player-name {
+    font-size: 0.9rem;
+  }
+
+  .timer {
+    width: 3.6rem;
+    height: 3.6rem;
+  }
+
+  .timer-text {
+    font-size: 0.85rem;
   }
 
   .badge {
