@@ -100,7 +100,8 @@
     }
   },
   "footer": {
-    "disclaimer": "League Tac Toe, Riot Games tarafından onaylanmamıştır ve Riot Games'in veya Riot Games ürünlerinin yapımında ya da yönetiminde resmen yer alan kişilerin görüş ve fikirlerini yansıtmaz. Riot Games ve ilgili tüm ürünler, Riot Games, Inc.'in ticari markaları veya tescilli ticari markalarıdır."
+    "disclaimer": "League Tac Toe, Riot Games tarafından onaylanmamıştır ve Riot Games'in veya Riot Games ürünlerinin yapımında ya da yönetiminde resmen yer alan kişilerin görüş ve fikirlerini yansıtmaz. Riot Games ve ilgili tüm ürünler, Riot Games, Inc.'in ticari markaları veya tescilli ticari markalarıdır.",
+    "credits": "Oyuncu fotoğrafları Leaguepedia aracılığıyla:"
   },
   "share": {
     "title": "Arkadaşını davet et",

@@ -7,6 +7,7 @@
 # Top
 - slug: bin
   name: Bin
+  page: Bin (Chen Ze-Bin)
   champions: [Renekton, Gnar, Jax, Gwen, K'Sante, Rumble, Aatrox, Camille]
 - slug: impact
   name: Impact
@@ -54,6 +55,7 @@
     [Azir, Orianna, Ryze, Galio, Corki, Ahri, Viktor, Taliyah, Zed, Anivia, Syndra, Akali, Sylas, Yone, Garen]
 - slug: knight
   name: Knight
+  page: Knight (Zhuo Ding)
   champions: [Orianna, Ahri, Syndra, Taliyah, Ryze, Sylas, LeBlanc, Corki, Twisted Fate]
 - slug: perkz
   name: PerkZ
@@ -86,9 +88,11 @@
   champions: [Ezreal, Varus, Xayah, Ashe, Jhin, Kai'Sa, Kalista, Aphelios, Corki]
 - slug: uzi
   name: Uzi
+  page: Uzi (Jian Zi-Hao)
   champions: [Ezreal, Lucian, Sivir, Caitlyn, Kai'Sa, Vayne, Xayah, Varus]
 - slug: viper
   name: Viper
+  page: Viper (Park Do-hyeon)
   champions:
     [Ezreal, Kai'Sa, Varus, Xayah, Aphelios, Zeri, Lucian, Kalista, Cassiopeia, Ziggs, Taliyah]
 

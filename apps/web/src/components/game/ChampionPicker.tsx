@@ -57,59 +57,64 @@ export function ChampionPicker({ champions, version, used, label, busy, onPick, 
   };
 
   return (
-    <div className="picker">
-      <label className="field" htmlFor={`${listId}-input`}>
-        <span>{label}</span>
-      </label>
-      <input
-        id={`${listId}-input`}
-        ref={input}
-        role="combobox"
-        aria-expanded={open && matches.length > 0}
-        aria-controls={listId}
-        aria-autocomplete="list"
-        aria-activedescendant={open && matches.length > 0 ? optionId(active) : undefined}
-        value={query}
-        placeholder={t("game.searchPlaceholder")}
-        autoComplete="off"
-        autoCorrect="off"
-        autoCapitalize="off"
-        spellCheck={false}
-        enterKeyHint="go"
-        onChange={(event) => {
-          setQuery(event.target.value);
-          setActive(0);
-        }}
-        onKeyDown={onKeyDown}
-      />
-      <ul id={listId} role="listbox" className="options" hidden={!open}>
-        {open && matches.length === 0 && <li className="none">{t("game.noMatch")}</li>}
-        {matches.map((champion, index) => {
-          const isUsed = used.has(champion.id);
-          return (
-            <li
-              key={champion.id}
-              id={optionId(index)}
-              role="option"
-              aria-selected={index === active}
-              aria-disabled={isUsed}
-              className={`option${index === active ? " active" : ""}${isUsed ? " used" : ""}`}
-              // mousedown, not click, so the input keeps focus and the phone keyboard stays up.
-              onMouseDown={(event) => {
-                event.preventDefault();
-                choose(champion);
-              }}
-            >
-              <img src={iconUrl(version, champion.icon)} alt="" width={40} height={40} />
-              <span>{championName(champion, language)}</span>
-              {isUsed && <em>{t("game.used")}</em>}
-            </li>
-          );
-        })}
-      </ul>
-      <button type="button" className="link" onClick={onCancel}>
-        {t("game.cancelPick")}
-      </button>
+    <div
+      className="picker-layer"
+      onMouseDown={(event) => event.target === event.currentTarget && onCancel()}
+    >
+      <div className="picker" role="dialog" aria-modal="true" aria-label={label}>
+        <label className="field" htmlFor={`${listId}-input`}>
+          <span>{label}</span>
+        </label>
+        <input
+          id={`${listId}-input`}
+          ref={input}
+          role="combobox"
+          aria-expanded={open && matches.length > 0}
+          aria-controls={listId}
+          aria-autocomplete="list"
+          aria-activedescendant={open && matches.length > 0 ? optionId(active) : undefined}
+          value={query}
+          placeholder={t("game.searchPlaceholder")}
+          autoComplete="off"
+          autoCorrect="off"
+          autoCapitalize="off"
+          spellCheck={false}
+          enterKeyHint="go"
+          onChange={(event) => {
+            setQuery(event.target.value);
+            setActive(0);
+          }}
+          onKeyDown={onKeyDown}
+        />
+        <ul id={listId} role="listbox" className="options" hidden={!open}>
+          {open && matches.length === 0 && <li className="none">{t("game.noMatch")}</li>}
+          {matches.map((champion, index) => {
+            const isUsed = used.has(champion.id);
+            return (
+              <li
+                key={champion.id}
+                id={optionId(index)}
+                role="option"
+                aria-selected={index === active}
+                aria-disabled={isUsed}
+                className={`option${index === active ? " active" : ""}${isUsed ? " used" : ""}`}
+                // mousedown, not click, so the input keeps focus and the phone keyboard stays up.
+                onMouseDown={(event) => {
+                  event.preventDefault();
+                  choose(champion);
+                }}
+              >
+                <img src={iconUrl(version, champion.icon)} alt="" width={40} height={40} />
+                <span>{championName(champion, language)}</span>
+                {isUsed && <em>{t("game.used")}</em>}
+              </li>
+            );
+          })}
+        </ul>
+        <button type="button" className="link" onClick={onCancel}>
+          {t("game.cancelPick")}
+        </button>
+      </div>
     </div>
   );
 }

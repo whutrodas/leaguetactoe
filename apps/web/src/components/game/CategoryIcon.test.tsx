@@ -1,8 +1,15 @@
 // @vitest-environment jsdom
-import { cleanup, render } from "@testing-library/react";
+import { cleanup, fireEvent, render } from "@testing-library/react";
 import en from "../../i18n/en.json";
+import faces from "../../lib/proFaces.json";
 import { afterEach, describe, expect, it } from "vitest";
-import { CategoryIcon, FALLBACK, glyphFor } from "./CategoryIcon.js";
+import {
+  CategoryIcon,
+  FALLBACK,
+  glyphFor,
+  officialIconUrl,
+  playerFaceUrl,
+} from "./CategoryIcon.js";
 
 afterEach(cleanup);
 
@@ -17,10 +24,73 @@ const labelKeys = (): string[] => {
 };
 
 describe("CategoryIcon", () => {
-  it("draws a path for a class", () => {
+  it("uses the game's own icon for classes and positions", () => {
     const { container } = render(<CategoryIcon labelKey="category.class.mage" />);
+    expect(container.querySelector("img")?.getAttribute("src")).toMatch(/class-icon-mage\.png$/);
+    expect(officialIconUrl("category.position.mid")).toMatch(/position-middle\.svg$/);
+    expect(officialIconUrl("category.position.support")).toMatch(/position-utility\.svg$/);
+    expect(officialIconUrl("category.region.demacia")).toMatch(/demacia_crest_icon\.png$/);
+    expect(officialIconUrl("category.region.ionia")).toMatch(/iona_crest_icon\.png$/);
+    expect(officialIconUrl("category.region.void")).toMatch(/void_crest_icon\.png$/);
+    expect(officialIconUrl("category.region.ixtal")).toMatch(/ixtal_crest_icon\.png$/);
+    expect(officialIconUrl("category.region.zaun")).not.toBe(
+      officialIconUrl("category.region.piltover"),
+    );
+    expect(officialIconUrl("category.region.runeterra")).toMatch(/icon-runeterra\.png$/);
+    expect(officialIconUrl("category.lore.golem")).toBeNull();
+  });
+
+  it("shows a pro player's photo, and the person icon when there is none", () => {
+    const { container, rerender } = render(<CategoryIcon labelKey="category.pro.player.faker" />);
+    expect(container.querySelector("img")?.getAttribute("src")).toContain("/revision/latest/");
+    expect(playerFaceUrl("category.pro.player.nobody")).toBeNull();
+    expect(playerFaceUrl("category.class.mage")).toBeNull();
+    rerender(<CategoryIcon labelKey="category.pro.player.nobody" />);
+    expect(container.querySelector("img")).toBeNull();
+    expect(container.querySelector("path")).not.toBeNull();
+  });
+
+  it("only has photos for players the game knows", () => {
+    const players = new Set(labelKeys().filter((key) => key.startsWith("category.pro.player.")));
+    const unknown = Object.keys(faces).filter(
+      (slug) => !players.has(`category.pro.player.${slug}`),
+    );
+    expect(unknown).toEqual([]);
+  });
+
+  it("darkens white icons more than gold ones in the light theme", () => {
+    const tone = (labelKey: string) =>
+      render(<CategoryIcon labelKey={labelKey} />).container.querySelector("img")?.className;
+    expect(tone("category.lore.yordle")).toContain("mono");
+    expect(tone("category.class.mage")).toContain("gold");
+    expect(tone("category.kit.heal")).toContain("colored");
+    expect(tone("category.region.runeterra")).toContain("colored");
+  });
+
+  it("falls back to a drawn icon when the image does not load", () => {
+    const { container } = render(<CategoryIcon labelKey="category.class.mage" />);
+    fireEvent.error(container.querySelector("img") as Element);
     expect(container.querySelector("path")?.getAttribute("d")).toBe(
       glyphFor("category.class.mage").d,
+    );
+  });
+
+  it("uses Riot's own art for ranges, lore, kit, skin lines and the Worlds final", () => {
+    for (const key of [
+      "category.range.melee",
+      "category.lore.yordle",
+      "category.kit.blink",
+      "category.skin.high-noon",
+      "category.pro.worlds-final",
+    ]) {
+      expect(officialIconUrl(key)).toMatch(/^https:\/\/raw\.communitydragon\.org\//);
+    }
+  });
+
+  it("draws a path for a category without an official icon", () => {
+    const { container } = render(<CategoryIcon labelKey="category.lore.golem" />);
+    expect(container.querySelector("path")?.getAttribute("d")).toBe(
+      glyphFor("category.lore.golem").d,
     );
   });
 
@@ -28,6 +98,12 @@ describe("CategoryIcon", () => {
     expect(glyphFor("category.skin.high-noon")).toBe(glyphFor("category.skin.prestige"));
     expect(glyphFor("category.pro.player.faker")).toBe(glyphFor("category.pro.player.bin"));
     expect(glyphFor("category.nothing.here").d).toBeTruthy();
+  });
+
+  it("has an official icon for every region", () => {
+    const regions = labelKeys().filter((key) => key.startsWith("category.region."));
+    expect(regions).toHaveLength(14);
+    expect(regions.filter((key) => officialIconUrl(key) === null)).toEqual([]);
   });
 
   it("gives every class, range, position, region, lore and kit an icon of its own", () => {

@@ -1,3 +1,6 @@
+import { useState } from "react";
+import { proFaceUrl } from "../../lib/proFaces.js";
+
 interface Glyph {
   /** SVG path data, drawn as a 1.8px outline on a 24px grid. */
   d: string;
@@ -115,8 +118,122 @@ export function glyphFor(labelKey: string): Glyph {
   return GLYPHS[parts.slice(0, 2).join(".")] ?? GLYPHS[parts[0] ?? ""] ?? FALLBACK;
 }
 
-/** One outline icon per category, drawn in the current text color. */
+const CDRAGON = "https://raw.communitydragon.org/latest/plugins";
+const CLASSES = new Set(["assassin", "fighter", "mage", "marksman", "support", "tank"]);
+const POSITION_FILES: Record<string, string> = {
+  top: "top",
+  jungle: "jungle",
+  mid: "middle",
+  bot: "bottom",
+  support: "utility",
+};
+
+/** The region crests on Riot's Universe site, one per region. */
+const UNIVERSE = "https://universe.leagueoflegends.com/images";
+const REGION_CRESTS: Record<string, string> = {
+  "bandle-city": "bandle_city",
+  bilgewater: "bilgewater",
+  demacia: "demacia",
+  freljord: "freljord",
+  ionia: "iona",
+  ixtal: "ixtal",
+  noxus: "noxus",
+  piltover: "piltover",
+  "shadow-isles": "shadow_isles",
+  shurima: "shurima",
+  targon: "mt_targon",
+  void: "void",
+  zaun: "zaun",
+};
+/** Runeterra itself has no crest there; Legends of Runeterra's icon for it is in color. */
+const RUNETERRA_ICON = "https://dd.b.pvp.net/latest/core/en_us/img/regions/icon-runeterra.png";
+
+const GAME_DATA =
+  "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default";
+const GAME_DATA_ICONS: Record<string, string> = {
+  "range.melee": "assets/ux/fonts/texticons/lol/gameplay/meleeactive.png",
+  "range.ranged": "assets/ux/fonts/texticons/lol/gameplay/rangedactive.png",
+  "lore.yordle": "assets/ux/traiticons/trait_icon_16_yordle.png",
+  "lore.darkin": "assets/ux/traiticons/trait_icon_16_darkin.png",
+  "lore.undead": "assets/ux/traiticons/trait_icon_11_ghostly.png",
+  "lore.spirit-god": "assets/ux/traiticons/trait_icon_17_godblessed.png",
+  "kit.blink": "data/spells/icons2d/summoner_flash.png",
+  "kit.dash-leap": "data/spells/icons2d/summoner_haste.png",
+  "kit.heal": "data/spells/icons2d/summoner_heal.png",
+  "kit.shield": "data/spells/icons2d/summonerbarrier.png",
+  "kit.global-ult": "data/spells/icons2d/summoner_teleport_new.png",
+  "kit.revive": "assets/items/icons2d/3026_guardian_angel.png",
+  "skin.high-noon": "assets/missions/highnoon24_trackericon.svg",
+  "skin.worlds-winner": "assets/missions/worlds2024_trackericon.svg",
+  "pro.worlds-final": "assets/missions/worlds2023_tracker.svg",
+};
+/** How an official icon is tinted for the light theme, by "group.id". */
+type Tone = "colored" | "mono" | "gold";
+const toneOf = (labelKey: string): Tone => {
+  const [group = "", id = ""] = labelKey.replace(/^category\./, "").split(".");
+  // Full-color artwork (summoner spells, Guardian Angel, Legends of Runeterra's icon) is not tinted.
+  if (group === "kit" || (group === "region" && id === "runeterra")) return "colored";
+  // White glyphs that would turn a faint gray if only darkened.
+  if (group === "range" || group === "lore") return "mono";
+  return "gold";
+};
+
+/** Riot's own icon for a category, where it has one. */
+export function officialIconUrl(labelKey: string): string | null {
+  const [group, id = ""] = labelKey.replace(/^category\./, "").split(".");
+  const gameData = GAME_DATA_ICONS[`${group}.${id}`];
+  if (gameData) return `${GAME_DATA}/${gameData}`;
+  if (group === "class" && CLASSES.has(id)) {
+    return `${CDRAGON}/rcp-fe-lol-champ-select/global/default/class-icon-${id}.png`;
+  }
+  if (group === "region" && id === "runeterra") return RUNETERRA_ICON;
+  const crest = REGION_CRESTS[id];
+  if (group === "region" && crest) return `${UNIVERSE}/${crest}_crest_icon.png`;
+  const file = POSITION_FILES[id];
+  if (group === "position" && file) {
+    return `${CDRAGON}/rcp-fe-lol-static-assets/global/default/svg/position-${file}.svg`;
+  }
+  return null;
+}
+
+/** A pro player's photo for "category.pro.player.<slug>", when Leaguepedia has one. */
+export function playerFaceUrl(labelKey: string): string | null {
+  const [group, kind, slug = ""] = labelKey.replace(/^category\./, "").split(".");
+  return group === "pro" && kind === "player" ? proFaceUrl(slug) : null;
+}
+
+/**
+ * One icon per category: a pro player's photo, Riot's own icon where it has one, otherwise an
+ * outline drawn in the current text color. A failed image load falls back to the drawn one.
+ */
 export function CategoryIcon({ labelKey }: { labelKey: string }) {
+  const [failed, setFailed] = useState(false);
+  const face = failed ? null : playerFaceUrl(labelKey);
+  if (face) {
+    return (
+      <img
+        className="category-icon face"
+        src={face}
+        alt=""
+        width={96}
+        height={96}
+        onError={() => setFailed(true)}
+      />
+    );
+  }
+  const official = failed ? null : officialIconUrl(labelKey);
+  if (official) {
+    return (
+      <img
+        className={`category-icon official ${toneOf(labelKey)}`}
+        src={official}
+        alt=""
+        width={24}
+        height={24}
+        onError={() => setFailed(true)}
+      />
+    );
+  }
   const glyph = glyphFor(labelKey);
   return (
     <svg className="category-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">

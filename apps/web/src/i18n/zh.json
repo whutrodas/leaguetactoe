@@ -100,7 +100,8 @@
     }
   },
   "footer": {
-    "disclaimer": "League Tac Toe 未获 Riot Games 认可，也不代表 Riot Games 或任何正式参与制作或管理 Riot Games 相关产品的人员的观点或意见。Riot Games 及所有相关产品均为 Riot Games, Inc. 的商标或注册商标。"
+    "disclaimer": "League Tac Toe 未获 Riot Games 认可，也不代表 Riot Games 或任何正式参与制作或管理 Riot Games 相关产品的人员的观点或意见。Riot Games 及所有相关产品均为 Riot Games, Inc. 的商标或注册商标。",
+    "credits": "选手照片来源：Leaguepedia"
   },
   "share": {
     "title": "邀请好友",
