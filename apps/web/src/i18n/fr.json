@@ -100,7 +100,8 @@
     }
   },
   "footer": {
-    "disclaimer": "League Tac Toe n'est pas approuvé par Riot Games et ne reflète pas les opinions de Riot Games ni de toute personne impliquée officiellement dans la production ou la gestion des propriétés de Riot Games. Riot Games et toutes les propriétés associées sont des marques ou des marques déposées de Riot Games, Inc."
+    "disclaimer": "League Tac Toe n'est pas approuvé par Riot Games et ne reflète pas les opinions de Riot Games ni de toute personne impliquée officiellement dans la production ou la gestion des propriétés de Riot Games. Riot Games et toutes les propriétés associées sont des marques ou des marques déposées de Riot Games, Inc.",
+    "credits": "Photos des joueurs via Leaguepedia :"
   },
   "share": {
     "title": "Inviter un ami",

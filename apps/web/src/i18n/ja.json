@@ -100,7 +100,8 @@
     }
   },
   "footer": {
-    "disclaimer": "League Tac Toe は Riot Games の公認を受けておらず、Riot Games または Riot Games の関連作品の制作・管理に公式に携わる方々の見解や意見を反映するものではありません。Riot Games および関連するすべての作品は、Riot Games, Inc. の商標または登録商標です。"
+    "disclaimer": "League Tac Toe は Riot Games の公認を受けておらず、Riot Games または Riot Games の関連作品の制作・管理に公式に携わる方々の見解や意見を反映するものではありません。Riot Games および関連するすべての作品は、Riot Games, Inc. の商標または登録商標です。",
+    "credits": "選手の写真の出典: Leaguepedia"
   },
   "share": {
     "title": "友達を招待",

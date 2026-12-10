@@ -135,6 +135,14 @@ select {
   background: var(--bg);
   color: var(--gold-bright);
   font: inherit;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+input:hover:not(:disabled),
+select:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--gold) 55%, var(--border));
 }
 
 input:focus-visible,
@@ -184,6 +192,29 @@ hr {
 .error {
   margin: 1rem 0 0;
   color: var(--danger);
+}
+
+select {
+  appearance: none;
+  padding-right: 2.4rem;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--gold) 50%),
+    linear-gradient(135deg, var(--gold) 50%, transparent 50%);
+  background-position:
+    calc(100% - 1.15rem) 52%,
+    calc(100% - 0.8rem) 52%;
+  background-size: 0.4rem 0.4rem;
+  background-repeat: no-repeat;
+  cursor: pointer;
+}
+
+select:focus {
+  border-color: var(--gold);
+}
+
+select option {
+  background: var(--bg-raised);
+  color: var(--gold-bright);
 }
 
 .header-tools {
@@ -437,17 +468,18 @@ button.theme-toggle {
 }
 
 .check.family .badge {
-  width: 1.9rem;
-  height: 2.1rem;
+  width: 2rem;
+  height: 2rem;
+}
+
+.check.family .category-icon.official {
+  width: 1.4rem;
+  height: 1.4rem;
 }
 
 .check.family .badge svg {
   width: 16px;
   height: 16px;
-}
-
-.check.family .badge::before {
-  inset: 1.5px;
 }
 
 .check.family:has(input:checked) {
@@ -456,7 +488,49 @@ button.theme-toggle {
 }
 
 input[type="checkbox"] {
-  accent-color: var(--gold);
+  appearance: none;
+  display: inline-grid;
+  flex: none;
+  place-content: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  margin: 0;
+  padding: 0;
+  border: 2px solid var(--text);
+  border-radius: 6px;
+  background: var(--bg);
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+input[type="checkbox"]::after {
+  content: "";
+  width: 0.7rem;
+  height: 0.7rem;
+  background: var(--bg);
+  clip-path: polygon(14% 52%, 0 66%, 38% 100%, 100% 22%, 86% 8%, 38% 72%);
+  transform: scale(0);
+  transition: transform 0.15s ease;
+}
+
+input[type="checkbox"]:hover:not(:disabled) {
+  border-color: var(--gold);
+}
+
+input[type="checkbox"]:checked {
+  border-color: var(--gold);
+  background: var(--gold);
+}
+
+input[type="checkbox"]:checked::after {
+  transform: scale(1);
+}
+
+input[type="checkbox"]:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
 }
 
 .settings {
@@ -481,8 +555,8 @@ input[type="checkbox"] {
 }
 
 .check input {
-  width: auto;
-  margin-top: 0.3rem;
+  width: 1.35rem;
+  margin-top: 0.15rem;
 }
 
 .check small {
@@ -512,8 +586,9 @@ button.link {
 /* Game */
 .game {
   display: grid;
-  gap: 1rem;
-  width: min(40rem, 100%);
+  gap: 0.75rem;
+  /* The board is square, so its width is what the screen's height can hold. */
+  width: min(100%, max(22rem, calc(100dvh - 17rem)));
 }
 
 .match {
@@ -619,7 +694,7 @@ button.link {
 .timer svg {
   position: absolute;
   inset: 0;
-  transform: rotate(-90deg);
+  transform: scaleX(-1) rotate(-90deg);
 }
 
 .timer circle {
@@ -664,14 +739,40 @@ button.link {
   }
 }
 
+/* One square grid: headers and cells share their edges, with no gaps and no rounding. */
 .board {
   display: grid;
-  grid-template-columns: minmax(4rem, 0.8fr) repeat(3, minmax(0, 1fr));
-  gap: 6px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  container-type: inline-size;
+  border: 1px solid var(--border);
+  background: var(--border);
+}
+
+@container (max-width: 440px) {
+  .board-head {
+    gap: 0.25rem;
+    font-size: 0.64rem;
+  }
+
+  .badge {
+    width: 2.1rem;
+    height: 2.1rem;
+  }
+
+  .category-icon.official {
+    width: 1.4rem;
+    height: 1.4rem;
+  }
 }
 
 .board-row {
   display: contents;
+}
+
+.board-corner {
+  aspect-ratio: 1;
+  background: var(--bg);
 }
 
 .board-head {
@@ -679,43 +780,31 @@ button.link {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.3rem;
-  padding: 0.4rem 0.25rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-control);
-  background: color-mix(in srgb, var(--gold) 5%, var(--bg-raised));
+  gap: 0.4rem;
+  aspect-ratio: 1;
+  min-width: 0;
+  padding: 0.35rem;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--gold) 6%, var(--bg-raised));
   color: var(--gold-bright);
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   font-weight: 600;
   line-height: 1.15;
   text-align: center;
   overflow-wrap: anywhere;
 }
 
-/* A hexagon in the category's color: teal for attributes, gold for lore, violet for skins. */
+/* A square tile in the category's color: teal for attributes, gold for lore, violet for skins. */
 .badge {
   --tint: var(--gold);
-  position: relative;
   display: grid;
   flex: none;
   place-items: center;
-  width: 2.4rem;
-  height: 2.65rem;
-  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
-  background: color-mix(in srgb, var(--tint) 70%, var(--bg));
+  width: 3rem;
+  height: 3rem;
+  border: 1.5px solid color-mix(in srgb, var(--tint) 65%, var(--bg));
+  background: color-mix(in srgb, var(--tint) 12%, var(--bg-raised));
   color: var(--tint);
-}
-
-.badge::before {
-  content: "";
-  position: absolute;
-  inset: 2px;
-  clip-path: inherit;
-  background: color-mix(in srgb, var(--tint) 14%, var(--bg-raised));
-}
-
-.badge svg {
-  position: relative;
 }
 
 .badge.attributes {
@@ -738,18 +827,52 @@ button.link {
   flex: none;
 }
 
+.badge:has(.face) {
+  overflow: hidden;
+}
+
+.category-icon.face {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.category-icon.official {
+  width: 1.9rem;
+  height: 1.9rem;
+  object-fit: contain;
+}
+
+/* In the light theme, gold icons are darkened and white ones nearly blackened, so both read on the
+   pale tiles. Full-color artwork is left alone. */
+:root[data-theme="light"] .category-icon.official.gold {
+  filter: brightness(0.62) saturate(1.3);
+}
+
+:root[data-theme="light"] .category-icon.official.mono {
+  filter: brightness(0.3);
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) .category-icon.official.gold {
+    filter: brightness(0.62) saturate(1.3);
+  }
+
+  :root:not([data-theme="dark"]) .category-icon.official.mono {
+    filter: brightness(0.3);
+  }
+}
+
 .cell {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.15rem;
-  aspect-ratio: 4 / 5;
+  display: block;
+  isolation: isolate;
+  aspect-ratio: 1;
   min-width: 0;
-  padding: 0.2rem;
-  border: 2px solid var(--border);
-  border-radius: 14px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
   background: var(--bg);
   color: var(--gold-bright);
   overflow: hidden;
@@ -762,53 +885,67 @@ button.link {
 
 .cell.empty:not(:disabled):hover,
 .cell.theirs:not(:disabled):hover {
-  border-color: var(--gold);
+  --ring: 3px;
+  --ring-color: color-mix(in srgb, var(--gold) 60%, transparent);
   cursor: pointer;
 }
 
 .cell.mine {
-  border-color: var(--blue);
+  --side: var(--blue);
 }
 
 .cell.theirs {
-  border-color: var(--danger);
+  --side: var(--danger);
 }
 
-/* After .mine and .theirs, so a cell picked for a steal turns gold too. */
-.cell.selected {
-  border-color: var(--gold);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 28%, transparent);
+.cell.mine,
+.cell.theirs {
+  --ring: 2px;
+  --ring-color: var(--side);
 }
 
+.cell.selected,
 .cell.win {
-  box-shadow:
-    0 0 0 2px var(--bg),
-    0 0 0 4px var(--gold);
+  --ring: 4px;
+  --ring-color: var(--gold);
+}
+
+/* The ring is drawn above the portrait, which would hide an inset shadow or an outline. */
+.cell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  box-shadow: inset 0 0 0 var(--ring, 0) var(--ring-color, transparent);
+  pointer-events: none;
+  transition: box-shadow 0.15s ease;
 }
 
 .cell.example {
-  border-style: dashed;
+  background: var(--bg-raised);
 }
 
 .cell.example .portrait {
-  opacity: 0.45;
+  opacity: 0.4;
 }
 
-/* The portrait fills the cell; a gradient keeps the name readable on any art. */
+/* The portrait fills the square; a gradient keeps the name readable on any art. */
 .cell .portrait {
   position: absolute;
   inset: 0;
+  z-index: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 18%;
+  object-position: center 14%;
 }
 
 .cell:has(.portrait)::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgb(5 11 20 / 0.88) 0, rgb(5 11 20 / 0) 55%);
+  z-index: 0;
+  background: linear-gradient(to top, rgb(5 11 20 / 0.85) 0, rgb(5 11 20 / 0) 45%);
 }
 
 .cell-name {
@@ -816,62 +953,77 @@ button.link {
   right: 0.25rem;
   bottom: 0.4rem;
   left: 0.25rem;
-  z-index: 1;
+  z-index: 2;
   overflow: hidden;
   color: #f0e6d2;
   font-family: var(--font-display);
-  font-size: 0.8rem;
+  font-size: 0.85rem;
   line-height: 1.1;
   text-align: center;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.mark {
+/* The painted X or O: large, faint and centered, in the owner's side color. */
+.brush {
   position: absolute;
-  top: 0.35rem;
-  right: 0.35rem;
+  inset: 8%;
   z-index: 1;
-  display: grid;
-  place-items: center;
-  width: 1.4rem;
-  height: 1.4rem;
-  border: 2px solid currentColor;
-  border-radius: 50%;
-  background: var(--bg);
-  font-size: 0.65rem;
-  font-weight: 800;
+  width: 84%;
+  height: 84%;
+  color: var(--side);
+  opacity: 0.55;
+  pointer-events: none;
 }
 
-.cell.mine .mark {
-  color: var(--blue);
-}
-
-.cell.theirs .mark,
-.steal-tag {
-  color: var(--danger);
+.brush-defs {
+  position: absolute;
 }
 
 .steal-tag {
   position: absolute;
   top: 0.35rem;
   left: 0.35rem;
-  z-index: 1;
-  padding: 0 0.35rem;
-  border-radius: 999px;
+  z-index: 2;
+  padding: 0 0.4rem;
   background: var(--bg);
-  font-size: 0.6rem;
+  color: var(--danger);
+  font-size: 0.62rem;
   font-weight: 700;
 }
 
+/* The champion picker is a sheet over everything, so nothing on the board shows through. */
+.picker-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgb(0 0 0 / 0.55);
+}
+
 .picker {
-  position: sticky;
-  bottom: 0;
-  padding: 0.9rem;
+  width: min(32rem, 100%);
+  max-height: 85dvh;
+  padding: 1rem;
+  overflow-y: auto;
   border: 1px solid var(--gold);
-  border-radius: var(--radius-card);
+  border-bottom: 0;
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
   background: var(--bg-raised);
-  box-shadow: 0 -8px 24px rgb(0 0 0 / 0.25);
+  box-shadow: 0 -8px 32px rgb(0 0 0 / 0.4);
+}
+
+@media (min-width: 700px) {
+  .picker-layer {
+    align-items: center;
+  }
+
+  .picker {
+    border-bottom: 1px solid var(--gold);
+    border-radius: var(--radius-card);
+  }
 }
 
 .picker .field {
