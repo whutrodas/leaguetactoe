@@ -148,9 +148,33 @@ const REGION_CRESTS: Record<string, string> = {
 /** Runeterra itself has no crest there; Legends of Runeterra's icon for it is in color. */
 const RUNETERRA_ICON = "https://dd.b.pvp.net/latest/core/en_us/img/regions/icon-runeterra.png";
 
-/** Riot's own icon for a class, a position or a region, where it has one. */
+const GAME_DATA =
+  "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default";
+const GAME_DATA_ICONS: Record<string, string> = {
+  "range.melee": "assets/ux/fonts/texticons/lol/gameplay/meleeactive.png",
+  "range.ranged": "assets/ux/fonts/texticons/lol/gameplay/rangedactive.png",
+  "lore.yordle": "assets/ux/traiticons/trait_icon_16_yordle.png",
+  "lore.darkin": "assets/ux/traiticons/trait_icon_16_darkin.png",
+  "lore.undead": "assets/ux/traiticons/trait_icon_11_ghostly.png",
+  "lore.spirit-god": "assets/ux/traiticons/trait_icon_17_godblessed.png",
+  "kit.blink": "data/spells/icons2d/summoner_flash.png",
+  "kit.dash-leap": "data/spells/icons2d/summoner_haste.png",
+  "kit.heal": "data/spells/icons2d/summoner_heal.png",
+  "kit.shield": "data/spells/icons2d/summonerbarrier.png",
+  "kit.global-ult": "data/spells/icons2d/summoner_teleport_new.png",
+  "kit.revive": "assets/items/icons2d/3026_guardian_angel.png",
+  "skin.high-noon": "assets/missions/highnoon24_trackericon.svg",
+  "skin.worlds-winner": "assets/missions/worlds2024_trackericon.svg",
+  "pro.worlds-final": "assets/missions/worlds2023_trackericon.png",
+};
+/** Icons that are full-color artwork, so they are not tinted for the light theme. */
+const COLORED = new Set(Object.keys(GAME_DATA_ICONS).filter((k) => /^(kit)\./.test(k)));
+
+/** Riot's own icon for a category, where it has one. */
 export function officialIconUrl(labelKey: string): string | null {
   const [group, id = ""] = labelKey.replace(/^category\./, "").split(".");
+  const gameData = GAME_DATA_ICONS[`${group}.${id}`];
+  if (gameData) return `${GAME_DATA}/${gameData}`;
   if (group === "class" && CLASSES.has(id)) {
     return `${CDRAGON}/rcp-fe-lol-champ-select/global/default/class-icon-${id}.png`;
   }
@@ -194,7 +218,18 @@ export function CategoryIcon({ labelKey }: { labelKey: string }) {
   if (official) {
     return (
       <img
-        className={`category-icon official${official === RUNETERRA_ICON ? " colored" : ""}`}
+        className={`category-icon official${
+          official === RUNETERRA_ICON ||
+          COLORED.has(
+            labelKey
+              .replace(/^category\./, "")
+              .split(".")
+              .slice(0, 2)
+              .join("."),
+          )
+            ? " colored"
+            : ""
+        }`}
         src={official}
         alt=""
         width={24}

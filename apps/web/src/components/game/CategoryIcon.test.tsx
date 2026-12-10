@@ -36,7 +36,7 @@ describe("CategoryIcon", () => {
       officialIconUrl("category.region.piltover"),
     );
     expect(officialIconUrl("category.region.runeterra")).toMatch(/icon-runeterra\.png$/);
-    expect(officialIconUrl("category.lore.yordle")).toBeNull();
+    expect(officialIconUrl("category.lore.golem")).toBeNull();
   });
 
   it("shows a pro player's photo, and the person icon when there is none", () => {
@@ -57,10 +57,22 @@ describe("CategoryIcon", () => {
     );
   });
 
+  it("uses Riot's own art for ranges, lore, kit, skin lines and the Worlds final", () => {
+    for (const key of [
+      "category.range.melee",
+      "category.lore.yordle",
+      "category.kit.blink",
+      "category.skin.high-noon",
+      "category.pro.worlds-final",
+    ]) {
+      expect(officialIconUrl(key)).toMatch(/^https:\/\/raw\.communitydragon\.org\//);
+    }
+  });
+
   it("draws a path for a category without an official icon", () => {
-    const { container } = render(<CategoryIcon labelKey="category.lore.yordle" />);
+    const { container } = render(<CategoryIcon labelKey="category.lore.golem" />);
     expect(container.querySelector("path")?.getAttribute("d")).toBe(
-      glyphFor("category.lore.yordle").d,
+      glyphFor("category.lore.golem").d,
     );
   });
 
