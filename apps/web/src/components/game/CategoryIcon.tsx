@@ -128,22 +128,25 @@ const POSITION_FILES: Record<string, string> = {
   support: "utility",
 };
 
-/** Riot's Legends of Runeterra icons for the regions it has (Piltover and Zaun share one). */
-const LOR_REGIONS = "https://dd.b.pvp.net/latest/core/en_us/img/regions";
-const REGION_FILES: Record<string, string> = {
-  "bandle-city": "bandlecity",
+/** The region crests on Riot's Universe site, one per region. */
+const UNIVERSE = "https://universe.leagueoflegends.com/images";
+const REGION_CRESTS: Record<string, string> = {
+  "bandle-city": "bandle_city",
   bilgewater: "bilgewater",
   demacia: "demacia",
   freljord: "freljord",
-  ionia: "ionia",
+  ionia: "iona",
+  ixtal: "ixtal",
   noxus: "noxus",
-  piltover: "piltoverzaun",
-  runeterra: "runeterra",
-  "shadow-isles": "shadowisles",
+  piltover: "piltover",
+  "shadow-isles": "shadow_isles",
   shurima: "shurima",
-  targon: "targon",
-  zaun: "piltoverzaun",
+  targon: "mt_targon",
+  void: "void",
+  zaun: "zaun",
 };
+/** Runeterra itself has no crest there; Legends of Runeterra's icon for it is in color. */
+const RUNETERRA_ICON = "https://dd.b.pvp.net/latest/core/en_us/img/regions/icon-runeterra.png";
 
 /** Riot's own icon for a class, a position or a region, where it has one. */
 export function officialIconUrl(labelKey: string): string | null {
@@ -151,8 +154,9 @@ export function officialIconUrl(labelKey: string): string | null {
   if (group === "class" && CLASSES.has(id)) {
     return `${CDRAGON}/rcp-fe-lol-champ-select/global/default/class-icon-${id}.png`;
   }
-  const region = REGION_FILES[id];
-  if (group === "region" && region) return `${LOR_REGIONS}/icon-${region}.png`;
+  if (group === "region" && id === "runeterra") return RUNETERRA_ICON;
+  const crest = REGION_CRESTS[id];
+  if (group === "region" && crest) return `${UNIVERSE}/${crest}_crest_icon.png`;
   const file = POSITION_FILES[id];
   if (group === "position" && file) {
     return `${CDRAGON}/rcp-fe-lol-static-assets/global/default/svg/position-${file}.svg`;
@@ -168,7 +172,7 @@ export function playerFaceUrl(labelKey: string): string | null {
 
 /**
  * One icon per category: a pro player's photo, Riot's own icon where it has one
- * (classes, positions, most regions), otherwise an outline drawn in the current text color. A failed image load
+ * (classes, positions, regions), otherwise an outline drawn in the current text color. A failed image load
  * falls back to the drawn one.
  */
 export function CategoryIcon({ labelKey }: { labelKey: string }) {
@@ -190,7 +194,7 @@ export function CategoryIcon({ labelKey }: { labelKey: string }) {
   if (official) {
     return (
       <img
-        className={`category-icon official${official.includes("/regions/") ? " colored" : ""}`}
+        className={`category-icon official${official === RUNETERRA_ICON ? " colored" : ""}`}
         src={official}
         alt=""
         width={24}

@@ -28,10 +28,15 @@ describe("CategoryIcon", () => {
     expect(container.querySelector("img")?.getAttribute("src")).toMatch(/class-icon-mage\.png$/);
     expect(officialIconUrl("category.position.mid")).toMatch(/position-middle\.svg$/);
     expect(officialIconUrl("category.position.support")).toMatch(/position-utility\.svg$/);
-    expect(officialIconUrl("category.region.demacia")).toMatch(/regions\/icon-demacia\.png$/);
-    expect(officialIconUrl("category.region.zaun")).toMatch(/icon-piltoverzaun\.png$/);
-    expect(officialIconUrl("category.region.void")).toBeNull();
-    expect(officialIconUrl("category.region.ixtal")).toBeNull();
+    expect(officialIconUrl("category.region.demacia")).toMatch(/demacia_crest_icon\.png$/);
+    expect(officialIconUrl("category.region.ionia")).toMatch(/iona_crest_icon\.png$/);
+    expect(officialIconUrl("category.region.void")).toMatch(/void_crest_icon\.png$/);
+    expect(officialIconUrl("category.region.ixtal")).toMatch(/ixtal_crest_icon\.png$/);
+    expect(officialIconUrl("category.region.zaun")).not.toBe(
+      officialIconUrl("category.region.piltover"),
+    );
+    expect(officialIconUrl("category.region.runeterra")).toMatch(/icon-runeterra\.png$/);
+    expect(officialIconUrl("category.lore.yordle")).toBeNull();
   });
 
   it("shows a pro player's photo, and the person icon when there is none", () => {
@@ -53,9 +58,9 @@ describe("CategoryIcon", () => {
   });
 
   it("draws a path for a category without an official icon", () => {
-    const { container } = render(<CategoryIcon labelKey="category.region.void" />);
+    const { container } = render(<CategoryIcon labelKey="category.lore.yordle" />);
     expect(container.querySelector("path")?.getAttribute("d")).toBe(
-      glyphFor("category.region.void").d,
+      glyphFor("category.lore.yordle").d,
     );
   });
 
@@ -63,6 +68,12 @@ describe("CategoryIcon", () => {
     expect(glyphFor("category.skin.high-noon")).toBe(glyphFor("category.skin.prestige"));
     expect(glyphFor("category.pro.player.faker")).toBe(glyphFor("category.pro.player.bin"));
     expect(glyphFor("category.nothing.here").d).toBeTruthy();
+  });
+
+  it("has an official icon for every region", () => {
+    const regions = labelKeys().filter((key) => key.startsWith("category.region."));
+    expect(regions).toHaveLength(14);
+    expect(regions.filter((key) => officialIconUrl(key) === null)).toEqual([]);
   });
 
   it("gives every class, range, position, region, lore and kit an icon of its own", () => {
