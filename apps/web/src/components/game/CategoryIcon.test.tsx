@@ -57,11 +57,10 @@ describe("CategoryIcon", () => {
     );
   });
 
-  it("uses Riot's own art for ranges, lore, kit, skin lines and the Worlds final", () => {
+  it("uses Riot's own art for ranges, lore, skin lines and the Worlds final", () => {
     for (const key of [
       "category.range.melee",
       "category.lore.yordle",
-      "category.kit.blink",
       "category.skin.high-noon",
       "category.pro.worlds-final",
     ]) {

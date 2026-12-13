@@ -157,18 +157,10 @@ const GAME_DATA_ICONS: Record<string, string> = {
   "lore.darkin": "assets/ux/traiticons/trait_icon_16_darkin.png",
   "lore.undead": "assets/ux/traiticons/trait_icon_11_ghostly.png",
   "lore.spirit-god": "assets/ux/traiticons/trait_icon_17_godblessed.png",
-  "kit.blink": "data/spells/icons2d/summoner_flash.png",
-  "kit.dash-leap": "data/spells/icons2d/summoner_haste.png",
-  "kit.heal": "data/spells/icons2d/summoner_heal.png",
-  "kit.shield": "data/spells/icons2d/summonerbarrier.png",
-  "kit.global-ult": "data/spells/icons2d/summoner_teleport_new.png",
-  "kit.revive": "assets/items/icons2d/3026_guardian_angel.png",
   "skin.high-noon": "assets/missions/highnoon24_trackericon.svg",
   "skin.worlds-winner": "assets/missions/worlds2024_trackericon.svg",
   "pro.worlds-final": "assets/missions/worlds2023_trackericon.png",
 };
-/** Icons that are full-color artwork, so they are not tinted for the light theme. */
-const COLORED = new Set(Object.keys(GAME_DATA_ICONS).filter((k) => /^(kit)\./.test(k)));
 
 /** Riot's own icon for a category, where it has one. */
 export function officialIconUrl(labelKey: string): string | null {
@@ -218,18 +210,7 @@ export function CategoryIcon({ labelKey }: { labelKey: string }) {
   if (official) {
     return (
       <img
-        className={`category-icon official${
-          official === RUNETERRA_ICON ||
-          COLORED.has(
-            labelKey
-              .replace(/^category\./, "")
-              .split(".")
-              .slice(0, 2)
-              .join("."),
-          )
-            ? " colored"
-            : ""
-        }`}
+        className={`category-icon official${official === RUNETERRA_ICON ? " colored" : ""}`}
         src={official}
         alt=""
         width={24}
