@@ -588,7 +588,31 @@ button.link {
   display: grid;
   gap: 0.75rem;
   /* The board is square, so its width is what the screen's height can hold. */
-  width: min(100%, max(22rem, calc(100dvh - 17rem)));
+  --board: min(100%, max(22rem, calc(100dvh - 17rem)));
+  width: var(--board);
+}
+
+.game-main,
+.game-side {
+  display: grid;
+  gap: 0.75rem;
+  align-content: start;
+  min-width: 0;
+}
+
+/* On a wide screen the hints, draw offers and forfeit sit beside the board. */
+@media (min-width: 900px) {
+  .game {
+    --board: max(22rem, calc(100dvh - 17rem));
+    grid-template-columns: var(--board) minmax(14rem, 18rem);
+    gap: 1.5rem;
+    width: auto;
+    max-width: 100%;
+  }
+
+  .game-side {
+    padding-top: 4.5rem;
+  }
 }
 
 .match {
