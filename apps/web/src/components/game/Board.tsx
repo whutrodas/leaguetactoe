@@ -1,6 +1,8 @@
 import type { RoundView, Seat } from "@leaguetactoe/shared";
+import { useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { championName, loadingArtUrl, type Champion } from "../../lib/champions.js";
+import { useShrinkToFit } from "../../lib/fitText.js";
 import { BrushDefs, BrushMark } from "./BrushMark.js";
 import { CategoryIcon } from "./CategoryIcon.js";
 
@@ -35,8 +37,13 @@ export function Board({ round, seat, champions, selected, pickable, onSelect, ex
     </>
   );
 
+  // A long label (some languages' skin categories) shrinks to fit its square instead of being cut.
+  const board = useRef<HTMLDivElement>(null);
+  const headers = [...round.rows, ...round.cols].map((category) => t(category.labelKey));
+  useShrinkToFit(board, ".board-head", `${language}|${headers.join("|")}`);
+
   return (
-    <div className="board" role="grid" aria-label={t("game.board")}>
+    <div ref={board} className="board" role="grid" aria-label={t("game.board")}>
       <BrushDefs />
       <div className="board-row" role="row">
         <div className="board-corner" aria-hidden="true" />
