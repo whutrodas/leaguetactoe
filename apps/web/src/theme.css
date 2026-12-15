@@ -588,7 +588,69 @@ button.link {
   display: grid;
   gap: 0.75rem;
   /* The board is square, so its width is what the screen's height can hold. */
-  width: min(100%, max(22rem, calc(100dvh - 17rem)));
+  --board: min(100%, max(22rem, calc(100dvh - 17rem)));
+  width: var(--board);
+}
+
+.game-main,
+.game-side {
+  display: grid;
+  gap: 0.75rem;
+  align-content: start;
+  min-width: 0;
+}
+
+/* On a wide screen the hints, draw offers and forfeit sit beside the board.
+   The header, turn label and board go into the grid's left column, so the side
+   column starts level with the board's top edge, whatever is above it. */
+@media (min-width: 900px) {
+  .game {
+    /* The side column keeps at least its 14rem (plus the gap), and the board
+       takes what's left of the width, so tall but narrow screens don't scroll
+       sideways. */
+    --board: min(100% - 15.5rem, max(22rem, calc(100dvh - 17rem)));
+    grid-template-columns: var(--board) minmax(14rem, 18rem);
+    grid-template-areas:
+      "match ."
+      "turn ."
+      "board side";
+    column-gap: 1.5rem;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .game-main {
+    display: contents;
+  }
+
+  .game-main > .match {
+    grid-area: match;
+  }
+
+  .game-main > .turn-label {
+    grid-area: turn;
+  }
+
+  /* The board, or its loading text. Not the picker: it covers the screen, and
+     align-self would shrink it to the top. */
+  .game-main > :not(.match, .turn-label, .picker-layer) {
+    grid-area: board;
+    align-self: start;
+  }
+
+  .game-side {
+    grid-area: side;
+  }
+
+  .game-side > :first-child {
+    margin-top: 0;
+  }
+
+  /* In the narrow column a centered Forfeit link floats away from the text above it. */
+  .game-side > button.link {
+    justify-self: start;
+    padding-inline: 0;
+  }
 }
 
 .match {
