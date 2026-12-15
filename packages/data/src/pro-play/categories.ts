@@ -32,7 +32,7 @@ const proCategory = (tag: string, labelKey: string): Category =>
     champion.tags.includes(tag),
   );
 
-/** "Picked at the Worlds <year> final" for each recent final, and "Played by <player>" for each player. */
+/** "Picked at the Worlds <year> final" for each recent final, and "<player>'s signature champs" for each player. */
 export function buildProPlayCategories(
   dataset: ProPlayDataset,
   players: readonly ProPlayer[],

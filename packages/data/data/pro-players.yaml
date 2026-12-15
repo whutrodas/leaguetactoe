@@ -1,8 +1,8 @@
-# Pro players and their signature champions. Each becomes a "Played by <player>"
-# category. Lists start from the player's most played champions in pro games on
-# Leaguepedia (CC BY-SA 3.0) and are then edited by hand, so they are curated,
-# not fetched. Champion names are as players write them ("Kai'Sa") or Data
-# Dragon ids; every name is checked against Data Dragon.
+# Pro players and their signature champions. Each becomes a "<player>'s
+# signature champs" category. Lists start from the player's most played
+# champions in pro games on Leaguepedia (CC BY-SA 3.0) and are then edited by
+# hand, so they are curated, not fetched. Champion names are as players write
+# them ("Kai'Sa") or Data Dragon ids; every name is checked against Data Dragon.
 
 # Top
 - slug: bin
