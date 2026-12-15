@@ -190,18 +190,18 @@
       "revive": "Diriltebilir"
     },
     "skin": {
-      "prestige": "Prestij görünümü",
-      "worlds-winner": "Dünya Finalleri şampiyonu görünümü",
-      "high-noon": "Vahşi Batılı görünümü",
-      "spirit-blossom": "Ruh Çiçeği görünümü",
-      "day-job": "Meslek görünümü",
-      "project": "KOD ADI görünümü",
-      "pool-party": "Havuz Partisi görünümü",
-      "infernal": "Zebani görünümü",
-      "coven": "Cadılar Meclisi görünümü",
-      "blood-moon": "Kanlı Ay görünümü",
-      "nightbringer-and-dawnbringer": "Gecegetiren ve Şafakgetiren görünümü",
-      "victorious": "Şanlı görünümü"
+      "prestige": "Prestij görünümüne sahip",
+      "worlds-winner": "Dünya Finalleri şampiyonu görünümüne sahip",
+      "high-noon": "Vahşi Batılı görünümüne sahip",
+      "spirit-blossom": "Ruh Çiçeği görünümüne sahip",
+      "day-job": "Meslek görünümüne sahip",
+      "project": "KOD ADI görünümüne sahip",
+      "pool-party": "Havuz Partisi görünümüne sahip",
+      "infernal": "Zebani görünümüne sahip",
+      "coven": "Cadılar Meclisi görünümüne sahip",
+      "blood-moon": "Kanlı Ay görünümüne sahip",
+      "nightbringer-and-dawnbringer": "Gecegetiren ve Şafakgetiren görünümüne sahip",
+      "victorious": "Şanlı görünümüne sahip"
     },
     "pro": {
       "worlds-final": {

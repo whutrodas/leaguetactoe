@@ -242,7 +242,13 @@ export function CategoryIcon({ labelKey }: { labelKey: string }) {
   }
   const glyph = glyphFor(labelKey);
   return (
-    <svg className="category-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+    <svg
+      className={`category-icon${labelKey === "category.kit.heal" ? " heal" : ""}`}
+      viewBox="0 0 24 24"
+      width="22"
+      height="22"
+      aria-hidden="true"
+    >
       <path
         d={glyph.d}
         fill="none"

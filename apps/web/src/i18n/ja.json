@@ -190,18 +190,18 @@
       "revive": "蘇生できる"
     },
     "skin": {
-      "prestige": "プレステージスキン",
-      "worlds-winner": "ワールド優勝スキン",
-      "high-noon": "荒野スキン",
-      "spirit-blossom": "精霊の花祭りスキン",
-      "day-job": "アルバイトスキン",
-      "project": "PROJECTスキン",
-      "pool-party": "プールパーティースキン",
-      "infernal": "地獄の業火スキン",
-      "coven": "盟約の魔女スキン",
-      "blood-moon": "ブラッドムーンスキン",
-      "nightbringer-and-dawnbringer": "混沌の闇＆秩序の光スキン",
-      "victorious": "勝利の栄光スキン"
+      "prestige": "プレステージスキンを持つ",
+      "worlds-winner": "ワールド優勝スキンを持つ",
+      "high-noon": "荒野スキンを持つ",
+      "spirit-blossom": "精霊の花祭りスキンを持つ",
+      "day-job": "アルバイトスキンを持つ",
+      "project": "PROJECTスキンを持つ",
+      "pool-party": "プールパーティースキンを持つ",
+      "infernal": "地獄の業火スキンを持つ",
+      "coven": "盟約の魔女スキンを持つ",
+      "blood-moon": "ブラッドムーンスキンを持つ",
+      "nightbringer-and-dawnbringer": "混沌の闇＆秩序の光スキンを持つ",
+      "victorious": "勝利の栄光スキンを持つ"
     },
     "pro": {
       "worlds-final": {

@@ -472,16 +472,6 @@ button.theme-toggle {
   height: 2rem;
 }
 
-.check.family .category-icon.official {
-  width: 1.4rem;
-  height: 1.4rem;
-}
-
-.check.family .badge svg {
-  width: 16px;
-  height: 16px;
-}
-
 .check.family:has(input:checked) {
   border-color: var(--gold);
   background: color-mix(in srgb, var(--gold) 8%, var(--bg-raised));
@@ -578,6 +568,9 @@ input[type="checkbox"]:disabled {
 
 button.link {
   margin-top: 1rem;
+  padding: 0.7rem 1rem;
+  font-size: 1rem;
+  font-weight: 600;
   border: 0;
   color: var(--text);
   text-decoration: underline;
@@ -783,11 +776,6 @@ button.link {
     width: 2.1rem;
     height: 2.1rem;
   }
-
-  .category-icon.official {
-    width: 1.4rem;
-    height: 1.4rem;
-  }
 }
 
 .board-row {
@@ -822,6 +810,7 @@ button.link {
 .badge {
   --tint: var(--gold);
   display: grid;
+  grid-template: 100% / 100%;
   flex: none;
   place-items: center;
   width: 3rem;
@@ -862,10 +851,20 @@ button.link {
   object-position: center 20%;
 }
 
+/* The icons fill most of their square, whatever size the square is. */
 .category-icon.official {
-  width: 1.9rem;
-  height: 1.9rem;
+  width: 82%;
+  height: 82%;
   object-fit: contain;
+}
+
+.badge > svg.category-icon {
+  width: 72%;
+  height: 72%;
+}
+
+.category-icon.heal {
+  color: #2fb363;
 }
 
 /* In the light theme, gold icons are darkened and white ones nearly blackened, so both read on the
@@ -1174,11 +1173,6 @@ button.link {
   .badge {
     width: 1.9rem;
     height: 2.1rem;
-  }
-
-  .badge svg {
-    width: 16px;
-    height: 16px;
   }
 
   .cell-name {
