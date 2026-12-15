@@ -258,7 +258,7 @@ export function GameScreen({ lobby }: { lobby: LobbyState }) {
 
         {!playing && (
           <section className={`result ${resultTone}`} aria-live="polite">
-            {roundText && <h2>{roundText}</h2>}
+            {roundText && !seriesText && <h2>{roundText}</h2>}
             {seriesText && <h2>{seriesText}</h2>}
             {series.status === "playing" && nextRoundSeconds !== null && (
               <p>{t("game.nextRound", { count: nextRoundSeconds })}</p>
