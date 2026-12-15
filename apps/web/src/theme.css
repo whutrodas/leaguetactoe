@@ -5,6 +5,7 @@
 
    Token names: --gold-bright is the strong text color (cream on dark, ink on
    light). --blue is the player's own side and --danger the opponent's.
+   --green marks healing.
    Light-theme text colors keep at least 4.5:1 contrast on --bg.
 
    The light theme applies through data-theme only: index.html sets it before
@@ -20,6 +21,7 @@
   --violet: #a678f2;
   --text: #a8b0c0;
   --danger: #ff5a6e;
+  --green: #2fb363;
   --glow: #0a1f3a;
   --radius-card: 20px;
   --radius-control: 12px;
@@ -39,6 +41,7 @@
   --violet: #7048c8;
   --text: #4d5973;
   --danger: #bd2c45;
+  --green: #1e8a4a;
   --glow: #dde6f4;
   color-scheme: light;
 }
@@ -568,12 +571,14 @@ input[type="checkbox"]:disabled {
 
 button.link {
   margin-top: 1rem;
-  padding: 0.7rem 1rem;
-  font-size: 1rem;
-  font-weight: 600;
   border: 0;
   color: var(--text);
   text-decoration: underline;
+}
+
+.game-side > button.link {
+  padding: 0.7rem 1rem;
+  font-size: 1rem;
 }
 
 /* Game */
@@ -791,7 +796,8 @@ button.link {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  /* "safe" keeps the icon in view if a long label still overflows: the label's end is cut instead. */
+  justify-content: safe center;
   gap: 0.4rem;
   aspect-ratio: 1;
   min-width: 0;
@@ -864,7 +870,7 @@ button.link {
 }
 
 .category-icon.heal {
-  color: #2fb363;
+  color: var(--green);
 }
 
 /* In the light theme, gold icons are darkened and white ones nearly blackened, so both read on the
@@ -1100,19 +1106,20 @@ button.link {
 }
 
 .draw,
-.forfeit,
-.result {
+.forfeit {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem;
 }
 
+/* Square corners like the board, with the actions stacked at full width. */
 .result {
   --tone: var(--gold);
-  padding: 1.25rem;
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem;
   border: 1px solid var(--tone);
-  border-radius: var(--radius-card);
   background: color-mix(in srgb, var(--tone) 10%, var(--bg-raised));
 }
 
@@ -1144,14 +1151,6 @@ button.link {
   margin: 0;
 }
 
-/* Square like the board, with the actions stacked at full width. */
-.result {
-  display: grid;
-  gap: 0.75rem;
-  padding: 1rem;
-  border-radius: 0;
-}
-
 .result button {
   width: 100%;
   margin: 0;
@@ -1169,6 +1168,8 @@ button.link {
   }
 
   .board-head {
+    gap: 0.2rem;
+    padding: 0.25rem;
     font-size: 0.62rem;
   }
 
@@ -1192,8 +1193,8 @@ button.link {
   }
 
   .badge {
-    width: 1.9rem;
-    height: 2.1rem;
+    width: 1.8rem;
+    height: 1.8rem;
   }
 
   .cell-name {
@@ -1202,5 +1203,20 @@ button.link {
 
   button {
     min-height: 2.75rem;
+  }
+}
+
+/* On the smallest phones (about 355px wide or less), the longest labels need five short lines. */
+@container (max-width: 340px) {
+  .board-head {
+    gap: 0.15rem;
+    padding: 0.15rem;
+    font-size: 0.58rem;
+    line-height: 1.1;
+  }
+
+  .badge {
+    width: 1.4rem;
+    height: 1.4rem;
   }
 }
