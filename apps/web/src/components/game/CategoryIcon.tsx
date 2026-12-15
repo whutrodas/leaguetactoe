@@ -6,6 +6,10 @@ interface Glyph {
   d: string;
   /** Filled dots, for marks that are too small to outline. */
   dots?: [number, number][];
+  /** Filled shapes, such as a figure's head. */
+  solid?: string;
+  /** Thick 3px strokes, for a figure's body and limbs so it is not a stick figure. */
+  bold?: string;
   dashed?: boolean;
 }
 
@@ -90,7 +94,12 @@ const GLYPHS: Record<string, Glyph> = {
   },
   "lore.golem": { d: "M5 8l7-4 7 4v8l-7 4-7-4zM5 8l7 4 7-4M12 12v8" },
   "lore.spirit-god": { d: "M12 9a3 3 0 100 6 3 3 0 000-6zM12 3a9 9 0 100 18 9 9 0 000-18z" },
-  "kit.dash-leap": { d: "M4 12h10M10 7l5 5-5 5M19 6v12" },
+  // A running figure with speed lines behind it.
+  "kit.dash-leap": {
+    d: "M1.5 8.5h3M1 12h2.5M1.5 15.5h1.5",
+    solid: "M17.2 2.1a2.2 2.2 0 100 4.4 2.2 2.2 0 000-4.4z",
+    bold: "M15 8.6c-.9 1.7-2 3.3-3.2 4.8M15 8.6c1.4.4 2.5 1.4 3.2 2.6l2.6-1.2M14.8 8.4c-1.3-.7-2.6-1-3.8-.8L9.6 9.6M11.8 13.4c1.6.6 2.9 1.6 3.4 3l-.5 4M11.8 13.4c-.7 1.6-1.6 2.8-2.8 3.6l-2.4.4",
+  },
   "kit.blink": { d: "M4 12h2M9 12h2M14 12h6M17 9l3 3-3 3" },
   // A small globe with a strike coming in from far away (Runeterra is the plain globe).
   "kit.global-ult": {
@@ -99,8 +108,11 @@ const GLYPHS: Record<string, Glyph> = {
   "kit.stealth": { d: EYE + "M3 3l18 18" },
   "kit.untargetable": { d: "M12 3a9 9 0 100 18 9 9 0 000-18z", dashed: true },
   "kit.shield": { d: SHIELD + "M9 12l2 2 4-4" },
-  "kit.heal": { d: "M12 5v14M5 12h14" },
-  "kit.revive": { d: "M20 12a8 8 0 11-3-6.2M20 4v5h-5" },
+  "kit.heal": { d: "M9.5 4h5v5.5H20v5h-5.5V20h-5v-5.5H4v-5h5.5z" },
+  // A heart inside a coming-back-around arrow.
+  "kit.revive": {
+    d: "M20 12a8 8 0 11-3-6.2M20 4v5h-5M12 16.5s-4-2.4-4-5a2 2 0 014-.6 2 2 0 014 .6c0 2.6-4 5-4 5z",
+  },
   skin: { d: SPARK },
   "pro.worlds-final": { d: TROPHY },
   // An open book for the lore family as a whole, in the settings (no category uses it).
@@ -157,12 +169,6 @@ const GAME_DATA_ICONS: Record<string, string> = {
   "lore.darkin": "assets/ux/traiticons/trait_icon_16_darkin.png",
   "lore.undead": "assets/ux/traiticons/trait_icon_11_ghostly.png",
   "lore.spirit-god": "assets/ux/traiticons/trait_icon_17_godblessed.png",
-  "kit.blink": "data/spells/icons2d/summoner_flash.png",
-  "kit.dash-leap": "data/spells/icons2d/summoner_haste.png",
-  "kit.heal": "data/spells/icons2d/summoner_heal.png",
-  "kit.shield": "data/spells/icons2d/summonerbarrier.png",
-  "kit.global-ult": "data/spells/icons2d/summoner_teleport_new.png",
-  "kit.revive": "assets/items/icons2d/3026_guardian_angel.png",
   "skin.high-noon": "assets/missions/highnoon24_trackericon.svg",
   "skin.worlds-winner": "assets/missions/worlds2024_trackericon.svg",
   "pro.worlds-final": "assets/missions/worlds2023_tracker.svg",
@@ -171,8 +177,8 @@ const GAME_DATA_ICONS: Record<string, string> = {
 type Tone = "colored" | "mono" | "gold";
 const toneOf = (labelKey: string): Tone => {
   const [group = "", id = ""] = labelKey.replace(/^category\./, "").split(".");
-  // Full-color artwork (summoner spells, Guardian Angel, Legends of Runeterra's icon) is not tinted.
-  if (group === "kit" || (group === "region" && id === "runeterra")) return "colored";
+  // Legends of Runeterra's full-color icon is not tinted.
+  if (group === "region" && id === "runeterra") return "colored";
   // White glyphs that would turn a faint gray if only darkened.
   if (group === "range" || group === "lore") return "mono";
   return "gold";
@@ -246,6 +252,17 @@ export function CategoryIcon({ labelKey }: { labelKey: string }) {
         strokeLinejoin="round"
         strokeDasharray={glyph.dashed ? "3 3" : undefined}
       />
+      {glyph.solid && <path d={glyph.solid} fill="currentColor" />}
+      {glyph.bold && (
+        <path
+          d={glyph.bold}
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="3"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      )}
       {glyph.dots?.map(([x, y]) => (
         <circle key={`${x}-${y}`} cx={x} cy={y} r="1.6" fill="currentColor" />
       ))}

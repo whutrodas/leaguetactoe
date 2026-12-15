@@ -63,7 +63,6 @@ describe("CategoryIcon", () => {
       render(<CategoryIcon labelKey={labelKey} />).container.querySelector("img")?.className;
     expect(tone("category.lore.yordle")).toContain("mono");
     expect(tone("category.class.mage")).toContain("gold");
-    expect(tone("category.kit.heal")).toContain("colored");
     expect(tone("category.region.runeterra")).toContain("colored");
   });
 
@@ -75,16 +74,30 @@ describe("CategoryIcon", () => {
     );
   });
 
-  it("uses Riot's own art for ranges, lore, kit, skin lines and the Worlds final", () => {
+  it("uses Riot's own art for ranges, lore, skin lines and the Worlds final", () => {
     for (const key of [
       "category.range.melee",
       "category.lore.yordle",
-      "category.kit.blink",
       "category.skin.high-noon",
       "category.pro.worlds-final",
     ]) {
       expect(officialIconUrl(key)).toMatch(/^https:\/\/raw\.communitydragon\.org\//);
     }
+  });
+
+  it("draws every kit icon instead of using game art", () => {
+    const kit = labelKeys().filter((key) => key.startsWith("category.kit."));
+    expect(kit.length).toBeGreaterThan(0);
+    expect(kit.filter((key) => officialIconUrl(key) !== null)).toEqual([]);
+  });
+
+  it("draws the dash figure with a solid head and a thick body", () => {
+    const { container } = render(<CategoryIcon labelKey="category.kit.dash-leap" />);
+    const glyph = glyphFor("category.kit.dash-leap");
+    expect(container.querySelector('path[fill="currentColor"]')?.getAttribute("d")).toBe(
+      glyph.solid,
+    );
+    expect(container.querySelector('path[stroke-width="3"]')?.getAttribute("d")).toBe(glyph.bold);
   });
 
   it("draws a path for a category without an official icon", () => {

@@ -4,7 +4,7 @@ const SLUG = /^[a-z0-9]+$/;
 
 /**
  * One entry in pro-players.yaml: a pro player and their signature champions,
- * picked by hand. Each becomes a "Played by <player>" category.
+ * picked by hand. Each becomes a "<player>'s signature champs" category.
  */
 export const ProPlayerConfigSchema = z.strictObject({
   /** Lowercase letters and digits, used in the tag, e.g. "faker" -> "pro:player:faker". */

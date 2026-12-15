@@ -972,7 +972,7 @@ button.link {
   width: 84%;
   height: 84%;
   color: var(--side);
-  opacity: 0.55;
+  opacity: 0.3;
   pointer-events: none;
 }
 
