@@ -917,23 +917,15 @@ button.link {
   color: var(--green);
 }
 
-/* In the light theme, gold icons are darkened and white ones nearly blackened, so both read on the
-   pale tiles. Full-color artwork is left alone. */
+/* In the light theme, gold icons are darkened so they read on the pale tiles. Full-color artwork
+   is left alone. */
 :root[data-theme="light"] .category-icon.official.gold {
   filter: brightness(0.62) saturate(1.3);
-}
-
-:root[data-theme="light"] .category-icon.official.mono {
-  filter: brightness(0.3);
 }
 
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) .category-icon.official.gold {
     filter: brightness(0.62) saturate(1.3);
-  }
-
-  :root:not([data-theme="dark"]) .category-icon.official.mono {
-    filter: brightness(0.3);
   }
 }
 

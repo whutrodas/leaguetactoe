@@ -131,7 +131,6 @@ export function glyphFor(labelKey: string): Glyph {
 }
 
 const CDRAGON = "https://raw.communitydragon.org/latest/plugins";
-const CLASSES = new Set(["assassin", "fighter", "mage", "marksman", "support", "tank"]);
 const POSITION_FILES: Record<string, string> = {
   top: "top",
   jungle: "jungle",
@@ -162,36 +161,26 @@ const RUNETERRA_ICON = "https://dd.b.pvp.net/latest/core/en_us/img/regions/icon-
 
 const GAME_DATA =
   "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default";
+/**
+ * Only vector art, or images at least about 128px, so icons stay sharp at the size the board shows
+ * them. The class (59px), range (20px) and lore (32px) images were too small, so those are drawn.
+ */
 const GAME_DATA_ICONS: Record<string, string> = {
-  "range.melee": "assets/ux/fonts/texticons/lol/gameplay/meleeactive.png",
-  "range.ranged": "assets/ux/fonts/texticons/lol/gameplay/rangedactive.png",
-  "lore.yordle": "assets/ux/traiticons/trait_icon_16_yordle.png",
-  "lore.darkin": "assets/ux/traiticons/trait_icon_16_darkin.png",
-  "lore.undead": "assets/ux/traiticons/trait_icon_11_ghostly.png",
-  "lore.spirit-god": "assets/ux/traiticons/trait_icon_17_godblessed.png",
   "skin.high-noon": "assets/missions/highnoon24_trackericon.svg",
   "skin.worlds-winner": "assets/missions/worlds2024_trackericon.svg",
   "pro.worlds-final": "assets/missions/worlds2023_tracker.svg",
 };
 /** How an official icon is tinted for the light theme, by "group.id". */
-type Tone = "colored" | "mono" | "gold";
-const toneOf = (labelKey: string): Tone => {
-  const [group = "", id = ""] = labelKey.replace(/^category\./, "").split(".");
+type Tone = "colored" | "gold";
+const toneOf = (labelKey: string): Tone =>
   // Legends of Runeterra's full-color icon is not tinted.
-  if (group === "region" && id === "runeterra") return "colored";
-  // White glyphs that would turn a faint gray if only darkened.
-  if (group === "range" || group === "lore") return "mono";
-  return "gold";
-};
+  labelKey === "category.region.runeterra" ? "colored" : "gold";
 
 /** Riot's own icon for a category, where it has one. */
 export function officialIconUrl(labelKey: string): string | null {
   const [group, id = ""] = labelKey.replace(/^category\./, "").split(".");
   const gameData = GAME_DATA_ICONS[`${group}.${id}`];
   if (gameData) return `${GAME_DATA}/${gameData}`;
-  if (group === "class" && CLASSES.has(id)) {
-    return `${CDRAGON}/rcp-fe-lol-champ-select/global/default/class-icon-${id}.png`;
-  }
   if (group === "region" && id === "runeterra") return RUNETERRA_ICON;
   const crest = REGION_CRESTS[id];
   if (group === "region" && crest) return `${UNIVERSE}/${crest}_crest_icon.png`;
