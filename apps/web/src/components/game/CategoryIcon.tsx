@@ -11,8 +11,6 @@ interface Glyph {
   /** Thick 3px strokes, for a figure's body and limbs so it is not a stick figure. */
   bold?: string;
   dashed?: boolean;
-  /** A dashed outline drawn next to the solid one, such as where a blink starts from. */
-  faint?: string;
 }
 
 const SHIELD = "M12 3l7 3v5.5c0 4.5-3 7.5-7 9.5-4-2-7-5-7-9.5V6z";
@@ -105,10 +103,9 @@ const GLYPHS: Record<string, Glyph> = {
     solid: "M17.2 2.1a2.2 2.2 0 100 4.4 2.2 2.2 0 000-4.4z",
     bold: "M15 8.6c-.9 1.7-2 3.3-3.2 4.8M15 8.6c1.4.4 2.5 1.4 3.2 2.6l2.6-1.2M14.8 8.4c-1.3-.7-2.6-1-3.8-.8L9.6 9.6M11.8 13.4c1.6.6 2.9 1.6 3.4 3l-.5 4M11.8 13.4c-.7 1.6-1.6 2.8-2.8 3.6l-2.4.4",
   },
-  // A faded circle where the champion was, and a sparkling one where they appear.
+  // A closed eye with its lashes, mid-blink.
   "kit.blink": {
-    d: "M17 9a3 3 0 100 6 3 3 0 000-6zM17 4.5V6M17 18v1.5M21.5 12H20M20.2 7.8l-1 1M20.2 16.2l-1-1",
-    faint: "M5 9a3 3 0 100 6 3 3 0 000-6z",
+    d: "M2.5 9.5c2.6 3.7 5.8 5.5 9.5 5.5s6.9-1.8 9.5-5.5M5.4 12.8l-1.6 2.1M9.6 14.7l-.6 2.6M14.4 14.7l.6 2.6M18.6 12.8l1.6 2.1",
   },
   // A small globe with a strike coming in from far away (Runeterra is the plain globe).
   "kit.global-ult": {
@@ -256,16 +253,6 @@ export function CategoryIcon({ labelKey }: { labelKey: string }) {
         strokeLinejoin="round"
         strokeDasharray={glyph.dashed ? "3 3" : undefined}
       />
-      {glyph.faint && (
-        <path
-          d={glyph.faint}
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-          strokeDasharray="2 2.6"
-        />
-      )}
       {glyph.solid && <path d={glyph.solid} fill="currentColor" />}
       {glyph.bold && (
         <path
