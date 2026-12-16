@@ -11,6 +11,8 @@ interface Glyph {
   /** Thick 3px strokes, for a figure's body and limbs so it is not a stick figure. */
   bold?: string;
   dashed?: boolean;
+  /** A dashed outline drawn next to the solid one, such as where a blink starts from. */
+  faint?: string;
 }
 
 const SHIELD = "M12 3l7 3v5.5c0 4.5-3 7.5-7 9.5-4-2-7-5-7-9.5V6z";
@@ -48,7 +50,10 @@ const GLYPHS: Record<string, Glyph> = {
   "position.bot": lane("M8 16h8V8"),
   "position.support": lane("M8 16h8V8", [[12.5, 12.5]]),
   "region.demacia": { d: SHIELD },
-  "region.noxus": { d: "M12 3v13M8 16h8M12 16v5" },
+  // A double-bladed axe.
+  "region.noxus": {
+    d: "M12 2.5v19M12 6L5 4.5c-1.5 2.5-1.5 5.5 0 8L12 11M12 6l7-1.5c1.5 2.5 1.5 5.5 0 8L12 11M10 21h4",
+  },
   "region.ionia": { d: LEAF },
   "region.freljord": {
     d: "M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9M9.5 4.5L12 7l2.5-2.5M9.5 19.5L12 17l2.5 2.5",
@@ -100,7 +105,11 @@ const GLYPHS: Record<string, Glyph> = {
     solid: "M17.2 2.1a2.2 2.2 0 100 4.4 2.2 2.2 0 000-4.4z",
     bold: "M15 8.6c-.9 1.7-2 3.3-3.2 4.8M15 8.6c1.4.4 2.5 1.4 3.2 2.6l2.6-1.2M14.8 8.4c-1.3-.7-2.6-1-3.8-.8L9.6 9.6M11.8 13.4c1.6.6 2.9 1.6 3.4 3l-.5 4M11.8 13.4c-.7 1.6-1.6 2.8-2.8 3.6l-2.4.4",
   },
-  "kit.blink": { d: "M4 12h2M9 12h2M14 12h6M17 9l3 3-3 3" },
+  // A faded circle where the champion was, and a sparkling one where they appear.
+  "kit.blink": {
+    d: "M17 9a3 3 0 100 6 3 3 0 000-6zM17 4.5V6M17 18v1.5M21.5 12H20M20.2 7.8l-1 1M20.2 16.2l-1-1",
+    faint: "M5 9a3 3 0 100 6 3 3 0 000-6z",
+  },
   // A small globe with a strike coming in from far away (Runeterra is the plain globe).
   "kit.global-ult": {
     d: "M9 9a6 6 0 100 12 6 6 0 000-12zM3 15h12M9 9c2 2 2 10 0 12M9 9c-2 2-2 10 0 12M21 3l-6 6M15 9h4M15 9V5",
@@ -247,6 +256,16 @@ export function CategoryIcon({ labelKey }: { labelKey: string }) {
         strokeLinejoin="round"
         strokeDasharray={glyph.dashed ? "3 3" : undefined}
       />
+      {glyph.faint && (
+        <path
+          d={glyph.faint}
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeDasharray="2 2.6"
+        />
+      )}
       {glyph.solid && <path d={glyph.solid} fill="currentColor" />}
       {glyph.bold && (
         <path
