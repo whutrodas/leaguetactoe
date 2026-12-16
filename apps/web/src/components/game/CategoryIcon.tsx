@@ -103,10 +103,9 @@ const GLYPHS: Record<string, Glyph> = {
     solid: "M17.2 2.1a2.2 2.2 0 100 4.4 2.2 2.2 0 000-4.4z",
     bold: "M15 8.6c-.9 1.7-2 3.3-3.2 4.8M15 8.6c1.4.4 2.5 1.4 3.2 2.6l2.6-1.2M14.8 8.4c-1.3-.7-2.6-1-3.8-.8L9.6 9.6M11.8 13.4c1.6.6 2.9 1.6 3.4 3l-.5 4M11.8 13.4c-.7 1.6-1.6 2.8-2.8 3.6l-2.4.4",
   },
-  // An open eye next to the same eye shut, like two frames of a blink.
+  // A closed eye with its lashes, and arcs above it for the lid sweeping down.
   "kit.blink": {
-    d: "M1.5 12s2-3.8 5-3.8 5 3.8 5 3.8-2 3.8-5 3.8-5-3.8-5-3.8zM13.5 10.8c1.4 2.2 3.1 3.3 5 3.3s3.6-1.1 5-3.3M15 13.1l-.9 1.4M18.5 14.4v1.8M22 13.1l.9 1.4",
-    solid: "M6.5 10.3a1.7 1.7 0 100 3.4 1.7 1.7 0 000-3.4z",
+    d: "M2.5 12.5c2.6 3.7 5.8 5.5 9.5 5.5s6.9-1.8 9.5-5.5M5.4 15.8l-1.6 2.1M9.6 17.7l-.6 2.6M14.4 17.7l.6 2.6M18.6 15.8l1.6 2.1M6 9.5c1.8-1.4 3.8-2.1 6-2.1s4.2.7 6 2.1M8.5 5.5c1.1-.5 2.3-.8 3.5-.8s2.4.3 3.5.8",
   },
   // A small globe with a strike coming in from far away (Runeterra is the plain globe).
   "kit.global-ult": {
