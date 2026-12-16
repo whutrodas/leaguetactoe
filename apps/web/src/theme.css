@@ -576,9 +576,19 @@ button.link {
   text-decoration: underline;
 }
 
+/* Forfeit: an outlined button in the opponent's red, so it is easy to find but not the main action. */
 .game-side > button.link {
-  padding: 0.7rem 1rem;
-  font-size: 1rem;
+  padding: 0.65rem 1.4rem;
+  border: 1.5px solid var(--danger);
+  border-radius: var(--radius-control);
+  color: var(--danger);
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.game-side > button.link:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--danger) 12%, var(--bg-raised));
 }
 
 /* Game */
@@ -603,18 +613,17 @@ button.link {
    column starts level with the board's top edge, whatever is above it. */
 @media (min-width: 900px) {
   .game {
-    /* The side column keeps at least its 14rem (plus the gap), and the board
-       takes what's left of the width, so tall but narrow screens don't scroll
-       sideways. On a wide screen the column grows to 28rem, so the result
-       panel and its buttons use the room beside the board. */
-    --board: min(100% - 15.5rem, max(22rem, calc(100dvh - 17rem)));
-    grid-template-columns: var(--board) minmax(14rem, 28rem);
+    /* The board sits in the middle column, centered on the page, with equal
+       columns either side. The side column keeps at least 14rem, so on tall
+       but narrow screens the board gives up width (and moves left of center)
+       instead of the page scrolling sideways. */
+    --board: min(100% - 17rem, max(22rem, calc(100dvh - 17rem)));
+    grid-template-columns: minmax(0, 1fr) var(--board) minmax(14rem, 1fr);
     grid-template-areas:
-      "match ."
-      "turn ."
-      "board side";
+      ". match ."
+      ". turn ."
+      ". board side";
     column-gap: 1.5rem;
-    justify-content: center;
     width: 100%;
   }
 
@@ -639,17 +648,17 @@ button.link {
 
   .game-side {
     grid-area: side;
+    width: 100%;
+    max-width: 28rem;
   }
 
   .game-side > :first-child {
     margin-top: 0;
   }
 
-  /* In the narrow column a centered Forfeit link floats away from the text above it. */
+  /* In the narrow column a centered Forfeit button floats away from the text above it. */
   .game-side > button.link {
     justify-self: start;
-    /* No padding either, so as the first item its text starts level with the board's top. */
-    padding: 0;
   }
 }
 
@@ -838,16 +847,16 @@ button.link {
   align-items: center;
   /* "safe" keeps the icon in view if a long label still overflows: the label's end is cut instead. */
   justify-content: safe center;
-  /* Spacing and text grow with the board like the icon tile (.badge), from the sizes they have
-     on a 436px board. Phones set smaller fixed sizes below. */
-  gap: clamp(0.4rem, 1.47cqi, 0.95rem);
+  /* Spacing and text grow a little with the board, like the icon tile (.badge), up to a cap so
+     big screens don't get oversized labels. Phones set smaller fixed sizes below. */
+  gap: clamp(0.4rem, 1cqi, 0.6rem);
   aspect-ratio: 1;
   min-width: 0;
-  padding: clamp(0.35rem, 1.28cqi, 0.82rem);
+  padding: clamp(0.35rem, 1cqi, 0.6rem);
   overflow: hidden;
   background: color-mix(in srgb, var(--gold) 6%, var(--bg-raised));
   color: var(--gold-bright);
-  font-size: clamp(0.78rem, 2.86cqi, 1.82rem);
+  font-size: clamp(0.78rem, 1.9cqi, 1.05rem);
   font-weight: 600;
   line-height: 1.15;
   text-align: center;
@@ -861,10 +870,10 @@ button.link {
   grid-template: 100% / 100%;
   flex: none;
   place-items: center;
-  /* About 45% of a header square's width (the board is the container, and a square is a quarter
-     of it), so the icon grows with the board. Phones set smaller fixed sizes below. */
-  width: clamp(3rem, 11cqi, 7rem);
-  height: clamp(3rem, 11cqi, 7rem);
+  /* About a third of a header square's width (the board is the container, and a square is a
+     quarter of it), up to 4.75rem. Phones set smaller fixed sizes below. */
+  width: clamp(3rem, 8.5cqi, 4.75rem);
+  height: clamp(3rem, 8.5cqi, 4.75rem);
   border: 1.5px solid color-mix(in srgb, var(--tint) 65%, var(--bg));
   background: color-mix(in srgb, var(--tint) 12%, var(--bg-raised));
   color: var(--tint);
