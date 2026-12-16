@@ -48,7 +48,10 @@ const GLYPHS: Record<string, Glyph> = {
   "position.bot": lane("M8 16h8V8"),
   "position.support": lane("M8 16h8V8", [[12.5, 12.5]]),
   "region.demacia": { d: SHIELD },
-  "region.noxus": { d: "M12 3v13M8 16h8M12 16v5" },
+  // A double-bladed axe.
+  "region.noxus": {
+    d: "M12 2.5v19M12 6L5 4.5c-1.5 2.5-1.5 5.5 0 8L12 11M12 6l7-1.5c1.5 2.5 1.5 5.5 0 8L12 11M10 21h4",
+  },
   "region.ionia": { d: LEAF },
   "region.freljord": {
     d: "M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9M9.5 4.5L12 7l2.5-2.5M9.5 19.5L12 17l2.5 2.5",
@@ -100,7 +103,10 @@ const GLYPHS: Record<string, Glyph> = {
     solid: "M17.2 2.1a2.2 2.2 0 100 4.4 2.2 2.2 0 000-4.4z",
     bold: "M15 8.6c-.9 1.7-2 3.3-3.2 4.8M15 8.6c1.4.4 2.5 1.4 3.2 2.6l2.6-1.2M14.8 8.4c-1.3-.7-2.6-1-3.8-.8L9.6 9.6M11.8 13.4c1.6.6 2.9 1.6 3.4 3l-.5 4M11.8 13.4c-.7 1.6-1.6 2.8-2.8 3.6l-2.4.4",
   },
-  "kit.blink": { d: "M4 12h2M9 12h2M14 12h6M17 9l3 3-3 3" },
+  // A closed eye with its lashes, and arcs above it for the lid sweeping down.
+  "kit.blink": {
+    d: "M2.5 12.5c2.6 3.7 5.8 5.5 9.5 5.5s6.9-1.8 9.5-5.5M5.4 15.8l-1.6 2.1M9.6 17.7l-.6 2.6M14.4 17.7l.6 2.6M18.6 15.8l1.6 2.1M6 9.5c1.8-1.4 3.8-2.1 6-2.1s4.2.7 6 2.1M8.5 5.5c1.1-.5 2.3-.8 3.5-.8s2.4.3 3.5.8",
+  },
   // A small globe with a strike coming in from far away (Runeterra is the plain globe).
   "kit.global-ult": {
     d: "M9 9a6 6 0 100 12 6 6 0 000-12zM3 15h12M9 9c2 2 2 10 0 12M9 9c-2 2-2 10 0 12M21 3l-6 6M15 9h4M15 9V5",
@@ -131,7 +137,6 @@ export function glyphFor(labelKey: string): Glyph {
 }
 
 const CDRAGON = "https://raw.communitydragon.org/latest/plugins";
-const CLASSES = new Set(["assassin", "fighter", "mage", "marksman", "support", "tank"]);
 const POSITION_FILES: Record<string, string> = {
   top: "top",
   jungle: "jungle",
@@ -162,36 +167,26 @@ const RUNETERRA_ICON = "https://dd.b.pvp.net/latest/core/en_us/img/regions/icon-
 
 const GAME_DATA =
   "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default";
+/**
+ * Only vector art, or images at least about 128px, so icons stay sharp at the size the board shows
+ * them. The class (59px), range (20px) and lore (32px) images were too small, so those are drawn.
+ */
 const GAME_DATA_ICONS: Record<string, string> = {
-  "range.melee": "assets/ux/fonts/texticons/lol/gameplay/meleeactive.png",
-  "range.ranged": "assets/ux/fonts/texticons/lol/gameplay/rangedactive.png",
-  "lore.yordle": "assets/ux/traiticons/trait_icon_16_yordle.png",
-  "lore.darkin": "assets/ux/traiticons/trait_icon_16_darkin.png",
-  "lore.undead": "assets/ux/traiticons/trait_icon_11_ghostly.png",
-  "lore.spirit-god": "assets/ux/traiticons/trait_icon_17_godblessed.png",
   "skin.high-noon": "assets/missions/highnoon24_trackericon.svg",
   "skin.worlds-winner": "assets/missions/worlds2024_trackericon.svg",
   "pro.worlds-final": "assets/missions/worlds2023_tracker.svg",
 };
 /** How an official icon is tinted for the light theme, by "group.id". */
-type Tone = "colored" | "mono" | "gold";
-const toneOf = (labelKey: string): Tone => {
-  const [group = "", id = ""] = labelKey.replace(/^category\./, "").split(".");
+type Tone = "colored" | "gold";
+const toneOf = (labelKey: string): Tone =>
   // Legends of Runeterra's full-color icon is not tinted.
-  if (group === "region" && id === "runeterra") return "colored";
-  // White glyphs that would turn a faint gray if only darkened.
-  if (group === "range" || group === "lore") return "mono";
-  return "gold";
-};
+  labelKey === "category.region.runeterra" ? "colored" : "gold";
 
 /** Riot's own icon for a category, where it has one. */
 export function officialIconUrl(labelKey: string): string | null {
   const [group, id = ""] = labelKey.replace(/^category\./, "").split(".");
   const gameData = GAME_DATA_ICONS[`${group}.${id}`];
   if (gameData) return `${GAME_DATA}/${gameData}`;
-  if (group === "class" && CLASSES.has(id)) {
-    return `${CDRAGON}/rcp-fe-lol-champ-select/global/default/class-icon-${id}.png`;
-  }
   if (group === "region" && id === "runeterra") return RUNETERRA_ICON;
   const crest = REGION_CRESTS[id];
   if (group === "region" && crest) return `${UNIVERSE}/${crest}_crest_icon.png`;
@@ -242,7 +237,13 @@ export function CategoryIcon({ labelKey }: { labelKey: string }) {
   }
   const glyph = glyphFor(labelKey);
   return (
-    <svg className="category-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+    <svg
+      className={`category-icon${labelKey === "category.kit.heal" ? " heal" : ""}`}
+      viewBox="0 0 24 24"
+      width="22"
+      height="22"
+      aria-hidden="true"
+    >
       <path
         d={glyph.d}
         fill="none"

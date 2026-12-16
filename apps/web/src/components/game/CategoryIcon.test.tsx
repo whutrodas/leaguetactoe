@@ -24,9 +24,9 @@ const labelKeys = (): string[] => {
 };
 
 describe("CategoryIcon", () => {
-  it("uses the game's own icon for classes and positions", () => {
-    const { container } = render(<CategoryIcon labelKey="category.class.mage" />);
-    expect(container.querySelector("img")?.getAttribute("src")).toMatch(/class-icon-mage\.png$/);
+  it("uses the game's own icon for positions and regions", () => {
+    const { container } = render(<CategoryIcon labelKey="category.position.mid" />);
+    expect(container.querySelector("img")?.getAttribute("src")).toMatch(/position-middle\.svg$/);
     expect(officialIconUrl("category.position.mid")).toMatch(/position-middle\.svg$/);
     expect(officialIconUrl("category.position.support")).toMatch(/position-utility\.svg$/);
     expect(officialIconUrl("category.region.demacia")).toMatch(/demacia_crest_icon\.png$/);
@@ -58,31 +58,31 @@ describe("CategoryIcon", () => {
     expect(unknown).toEqual([]);
   });
 
-  it("darkens white icons more than gold ones in the light theme", () => {
+  it("darkens gold icons in the light theme, but not full-color ones", () => {
     const tone = (labelKey: string) =>
       render(<CategoryIcon labelKey={labelKey} />).container.querySelector("img")?.className;
-    expect(tone("category.lore.yordle")).toContain("mono");
-    expect(tone("category.class.mage")).toContain("gold");
+    expect(tone("category.region.demacia")).toContain("gold");
     expect(tone("category.region.runeterra")).toContain("colored");
   });
 
   it("falls back to a drawn icon when the image does not load", () => {
-    const { container } = render(<CategoryIcon labelKey="category.class.mage" />);
+    const { container } = render(<CategoryIcon labelKey="category.region.demacia" />);
     fireEvent.error(container.querySelector("img") as Element);
     expect(container.querySelector("path")?.getAttribute("d")).toBe(
-      glyphFor("category.class.mage").d,
+      glyphFor("category.region.demacia").d,
     );
   });
 
-  it("uses Riot's own art for ranges, lore, skin lines and the Worlds final", () => {
-    for (const key of [
-      "category.range.melee",
-      "category.lore.yordle",
-      "category.skin.high-noon",
-      "category.pro.worlds-final",
-    ]) {
+  it("uses Riot's own art for skin lines and the Worlds final", () => {
+    for (const key of ["category.skin.high-noon", "category.pro.worlds-final"]) {
       expect(officialIconUrl(key)).toMatch(/^https:\/\/raw\.communitydragon\.org\//);
     }
+  });
+
+  it("draws classes, ranges and lore, whose game art is too small to stay sharp", () => {
+    const drawn = labelKeys().filter((key) => /^category\.(class|range|lore)\./.test(key));
+    expect(drawn.length).toBeGreaterThan(0);
+    expect(drawn.filter((key) => officialIconUrl(key) !== null)).toEqual([]);
   });
 
   it("draws every kit icon instead of using game art", () => {

@@ -190,18 +190,18 @@
       "revive": "Puede revivir"
     },
     "skin": {
-      "prestige": "Aspecto Prestigio",
-      "worlds-winner": "Aspecto de campeón del Mundial",
-      "high-noon": "Aspecto Solo ante el peligro",
-      "spirit-blossom": "Aspecto Florecer espiritual",
-      "day-job": "Aspecto Trabajo cotidiano",
-      "project": "Aspecto PROYECTO",
-      "pool-party": "Aspecto Fiesta en la piscina",
-      "infernal": "Aspecto Infernal",
-      "coven": "Aspecto Aquelarre",
-      "blood-moon": "Aspecto Luna sangrienta",
-      "nightbringer-and-dawnbringer": "Aspecto Heraldo del caos y guerrero del orden",
-      "victorious": "Aspecto Victoriosos"
+      "prestige": "Tiene un aspecto Prestigio",
+      "worlds-winner": "Tiene un aspecto de campeón del Mundial",
+      "high-noon": "Tiene un aspecto Solo ante el peligro",
+      "spirit-blossom": "Tiene un aspecto Florecer espiritual",
+      "day-job": "Tiene un aspecto Trabajo cotidiano",
+      "project": "Tiene un aspecto PROYECTO",
+      "pool-party": "Tiene un aspecto Fiesta en la piscina",
+      "infernal": "Tiene un aspecto Infernal",
+      "coven": "Tiene un aspecto Aquelarre",
+      "blood-moon": "Tiene un aspecto Luna sangrienta",
+      "nightbringer-and-dawnbringer": "Tiene un aspecto Heraldo del caos y guerrero del orden",
+      "victorious": "Tiene un aspecto Victoriosos"
     },
     "pro": {
       "worlds-final": {
