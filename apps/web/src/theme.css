@@ -837,14 +837,16 @@ button.link {
   align-items: center;
   /* "safe" keeps the icon in view if a long label still overflows: the label's end is cut instead. */
   justify-content: safe center;
-  gap: 0.4rem;
+  /* Spacing and text grow with the board like the icon tile (.badge), from the sizes they have
+     on a 436px board. Phones set smaller fixed sizes below. */
+  gap: clamp(0.4rem, 1.47cqi, 0.95rem);
   aspect-ratio: 1;
   min-width: 0;
-  padding: 0.35rem;
+  padding: clamp(0.35rem, 1.28cqi, 0.82rem);
   overflow: hidden;
   background: color-mix(in srgb, var(--gold) 6%, var(--bg-raised));
   color: var(--gold-bright);
-  font-size: 0.78rem;
+  font-size: clamp(0.78rem, 2.86cqi, 1.82rem);
   font-weight: 600;
   line-height: 1.15;
   text-align: center;
