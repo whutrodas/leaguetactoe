@@ -605,9 +605,10 @@ button.link {
   .game {
     /* The side column keeps at least its 14rem (plus the gap), and the board
        takes what's left of the width, so tall but narrow screens don't scroll
-       sideways. */
+       sideways. On a wide screen the column grows to 28rem, so the result
+       panel and its buttons use the room beside the board. */
     --board: min(100% - 15.5rem, max(22rem, calc(100dvh - 17rem)));
-    grid-template-columns: var(--board) minmax(14rem, 18rem);
+    grid-template-columns: var(--board) minmax(14rem, 28rem);
     grid-template-areas:
       "match ."
       "turn ."
