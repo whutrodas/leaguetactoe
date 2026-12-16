@@ -11,8 +11,6 @@ interface Glyph {
   /** Thick 3px strokes, for a figure's body and limbs so it is not a stick figure. */
   bold?: string;
   dashed?: boolean;
-  /** A thin dashed figure, for something fading out, such as where a blink starts from. */
-  faint?: string;
 }
 
 const SHIELD = "M12 3l7 3v5.5c0 4.5-3 7.5-7 9.5-4-2-7-5-7-9.5V6z";
@@ -105,13 +103,10 @@ const GLYPHS: Record<string, Glyph> = {
     solid: "M17.2 2.1a2.2 2.2 0 100 4.4 2.2 2.2 0 000-4.4z",
     bold: "M15 8.6c-.9 1.7-2 3.3-3.2 4.8M15 8.6c1.4.4 2.5 1.4 3.2 2.6l2.6-1.2M14.8 8.4c-1.3-.7-2.6-1-3.8-.8L9.6 9.6M11.8 13.4c1.6.6 2.9 1.6 3.4 3l-.5 4M11.8 13.4c-.7 1.6-1.6 2.8-2.8 3.6l-2.4.4",
   },
-  // A champion fading out on the left and reappearing, solid, a short way to the right.
+  // An open eye next to the same eye shut, like two frames of a blink.
   "kit.blink": {
-    d: "M9.5 12.5h4M12 10.5l2 2-2 2",
-    faint:
-      "M5 4.5a1.8 1.8 0 100 3.6 1.8 1.8 0 000-3.6zM5 10v5.5M5 11.5l-2.2 2.2M5 11.5l2.2 2.2M5 15.5l-1.8 4.5M5 15.5l1.8 4.5",
-    solid: "M19 4.5a2 2 0 100 4 2 2 0 000-4z",
-    bold: "M19 10v5.5M19 11.5l-2.4 2.2M19 11.5l2.4 2.2M19 15.5l-1.9 4.5M19 15.5l1.9 4.5",
+    d: "M1.5 12s2-3.8 5-3.8 5 3.8 5 3.8-2 3.8-5 3.8-5-3.8-5-3.8zM13.5 10.8c1.4 2.2 3.1 3.3 5 3.3s3.6-1.1 5-3.3M15 13.1l-.9 1.4M18.5 14.4v1.8M22 13.1l.9 1.4",
+    solid: "M6.5 10.3a1.7 1.7 0 100 3.4 1.7 1.7 0 000-3.4z",
   },
   // A small globe with a strike coming in from far away (Runeterra is the plain globe).
   "kit.global-ult": {
@@ -259,17 +254,6 @@ export function CategoryIcon({ labelKey }: { labelKey: string }) {
         strokeLinejoin="round"
         strokeDasharray={glyph.dashed ? "3 3" : undefined}
       />
-      {glyph.faint && (
-        <path
-          d={glyph.faint}
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-          strokeDasharray="1.6 2"
-          opacity="0.75"
-        />
-      )}
       {glyph.solid && <path d={glyph.solid} fill="currentColor" />}
       {glyph.bold && (
         <path
