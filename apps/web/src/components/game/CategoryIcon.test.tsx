@@ -26,7 +26,7 @@ const labelKeys = (): string[] => {
 describe("CategoryIcon", () => {
   it("uses the game's own icon for classes and positions", () => {
     const { container } = render(<CategoryIcon labelKey="category.class.mage" />);
-    expect(container.querySelector("img")?.getAttribute("src")).toMatch(/class-icon-mage\.png$/);
+    expect(container.querySelector("img")?.getAttribute("src")).toMatch(/role-icon-mage\.png$/);
     expect(officialIconUrl("category.position.mid")).toMatch(/position-middle\.svg$/);
     expect(officialIconUrl("category.position.support")).toMatch(/position-utility\.svg$/);
     expect(officialIconUrl("category.region.demacia")).toMatch(/demacia_crest_icon\.png$/);
@@ -74,25 +74,37 @@ describe("CategoryIcon", () => {
     );
   });
 
-  it("uses Riot's own art for ranges, lore, skin lines and the Worlds final", () => {
-    for (const key of [
-      "category.range.melee",
-      "category.lore.yordle",
-      "category.skin.high-noon",
-      "category.pro.worlds-final",
-    ]) {
+  it("uses Riot's own art for lore and the Worlds final, and the wiki's for ranges", () => {
+    for (const key of ["category.lore.yordle", "category.pro.worlds-final"]) {
       expect(officialIconUrl(key)).toMatch(/^https:\/\/raw\.communitydragon\.org\//);
     }
+    expect(officialIconUrl("category.range.melee")).toMatch(/\/Melee_role\.png$/);
+    expect(officialIconUrl("category.range.ranged")).toMatch(/\/Ranged_role\.png$/);
   });
 
-  it("draws every kit icon instead of using game art", () => {
+  it("gives every skin line a gold icon of its own", () => {
+    const skins = labelKeys().filter((key) => key.startsWith("category.skin."));
+    expect(skins.length).toBeGreaterThan(10);
+    const urls = skins.map((key) => officialIconUrl(key));
+    expect(urls.filter((url) => url === null)).toEqual([]);
+    expect(new Set(urls).size).toBe(skins.length);
+    expect(
+      skins.map((key) => render(<CategoryIcon labelKey={key} />).container.innerHTML),
+    ).not.toContain("mono");
+  });
+
+  it("uses the gold dash icon, and draws the other kit icons instead of using game art", () => {
     const kit = labelKeys().filter((key) => key.startsWith("category.kit."));
-    expect(kit.length).toBeGreaterThan(0);
-    expect(kit.filter((key) => officialIconUrl(key) !== null)).toEqual([]);
+    expect(kit.length).toBeGreaterThan(1);
+    expect(officialIconUrl("category.kit.dash-leap")).toBeTruthy();
+    expect(
+      kit.filter((key) => key !== "category.kit.dash-leap" && officialIconUrl(key) !== null),
+    ).toEqual([]);
   });
 
-  it("draws the dash figure with a solid head and a thick body", () => {
+  it("draws the dash figure with a solid head and a thick body if its icon does not load", () => {
     const { container } = render(<CategoryIcon labelKey="category.kit.dash-leap" />);
+    fireEvent.error(container.querySelector("img") as Element);
     const glyph = glyphFor("category.kit.dash-leap");
     expect(container.querySelector('path[fill="currentColor"]')?.getAttribute("d")).toBe(
       glyph.solid,
