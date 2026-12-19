@@ -1,4 +1,8 @@
 import { useState } from "react";
+import bloodMoonIcon from "../../assets/category-icons/blood-moon.svg";
+import blinkIcon from "../../assets/category-icons/blink.svg";
+import dashIcon from "../../assets/category-icons/dash.svg";
+import dayJobIcon from "../../assets/category-icons/day-job.svg";
 import { proFaceUrl } from "../../lib/proFaces.js";
 
 interface Glyph {
@@ -163,34 +167,68 @@ const RUNETERRA_ICON = "https://dd.b.pvp.net/latest/core/en_us/img/regions/icon-
 const GAME_DATA =
   "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default";
 const GAME_DATA_ICONS: Record<string, string> = {
-  "range.melee": "assets/ux/fonts/texticons/lol/gameplay/meleeactive.png",
-  "range.ranged": "assets/ux/fonts/texticons/lol/gameplay/rangedactive.png",
-  "lore.yordle": "assets/ux/traiticons/trait_icon_16_yordle.png",
-  "lore.darkin": "assets/ux/traiticons/trait_icon_16_darkin.png",
-  "lore.undead": "assets/ux/traiticons/trait_icon_11_ghostly.png",
-  "lore.spirit-god": "assets/ux/traiticons/trait_icon_17_godblessed.png",
-  "skin.high-noon": "assets/missions/highnoon24_trackericon.svg",
-  "skin.worlds-winner": "assets/missions/worlds2024_trackericon.svg",
   "pro.worlds-final": "assets/missions/worlds2023_tracker.svg",
 };
+/**
+ * Gold icons from the League of Legends Wiki: the range types, the lore races (as Teamfight Tactics
+ * traits) and one per skin line. Skin lines have no icons in the game files, so they use the
+ * line's logo where the wiki has one, otherwise the Teamfight Tactics trait of the same theme
+ * (Inferno is Infernal, Beach Pop is Pool Party).
+ */
+const WIKI = "https://wiki.leagueoflegends.com/en-us/images";
+const WIKI_ICONS: Record<string, string> = {
+  "range.melee": "Melee_role.png",
+  "range.ranged": "Ranged_role.png",
+  "lore.yordle": "Yordle_TFT_icon_old.svg",
+  "lore.darkin": "Darkin_TFT_icon.svg",
+  // Teamfight Tactics' Wild trait (a paw) was its vastayan and beast trait.
+  "lore.vastayan": "Wild_TFT_icon.svg",
+  "lore.undead": "Ghostly_TFT_icon.svg",
+  "lore.golem": "Colossus_TFT_icon.svg",
+  "lore.spirit-god": "God-King_TFT_icon.svg",
+  "skin.prestige": "Mythic_TFT_icon.svg",
+  "skin.worlds-winner": "Worlds_Crest_icon.svg",
+  "skin.high-noon": "High_Noon_Logo.svg",
+  "skin.spirit-blossom": "Spirit_Blossom_Beyond_Crest_icon.svg",
+  "skin.project": "PROJECT_Logo.svg",
+  "skin.pool-party": "Beach_Pop_TFT_icon.svg",
+  "skin.infernal": "Inferno_TFT_icon_old.svg",
+  "skin.coven": "Coven_TFT_icon.svg",
+  "skin.nightbringer-and-dawnbringer": "Nightbringer_TFT_icon.svg",
+  "skin.victorious": "Victorious_TFT_icon.svg",
+};
+/** Gold icons drawn for this game, in the same style, where Riot has none. */
+const BUNDLED_ICONS: Record<string, string> = {
+  // A sprinter with fading afterimages, and for blink the runner traced from the Flash spell's
+  // icon, with its afterimage.
+  "kit.dash-leap": dashIcon,
+  "kit.blink": blinkIcon,
+  // The crescent and orb on Blood Moon wards and borders.
+  "skin.blood-moon": bloodMoonIcon,
+  "skin.day-job": dayJobIcon,
+};
+
 /** How an official icon is tinted for the light theme, by "group.id". */
-type Tone = "colored" | "mono" | "gold";
+type Tone = "colored" | "gold";
 const toneOf = (labelKey: string): Tone => {
   const [group = "", id = ""] = labelKey.replace(/^category\./, "").split(".");
   // Legends of Runeterra's full-color icon is not tinted.
   if (group === "region" && id === "runeterra") return "colored";
-  // White glyphs that would turn a faint gray if only darkened.
-  if (group === "range" || group === "lore") return "mono";
   return "gold";
 };
 
-/** Riot's own icon for a category, where it has one. */
+/** Riot's own icon for a category, or a gold one drawn to match, where there is one. */
 export function officialIconUrl(labelKey: string): string | null {
   const [group, id = ""] = labelKey.replace(/^category\./, "").split(".");
-  const gameData = GAME_DATA_ICONS[`${group}.${id}`];
+  const key = `${group}.${id}`;
+  const gameData = GAME_DATA_ICONS[key];
   if (gameData) return `${GAME_DATA}/${gameData}`;
+  const wiki = WIKI_ICONS[key];
+  if (wiki) return `${WIKI}/${wiki}`;
+  const bundled = BUNDLED_ICONS[key];
+  if (bundled) return bundled;
   if (group === "class" && CLASSES.has(id)) {
-    return `${CDRAGON}/rcp-fe-lol-champ-select/global/default/class-icon-${id}.png`;
+    return `${CDRAGON}/rcp-fe-lol-champion-details/global/default/role-icon-${id}.png`;
   }
   if (group === "region" && id === "runeterra") return RUNETERRA_ICON;
   const crest = REGION_CRESTS[id];

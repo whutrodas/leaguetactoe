@@ -26,7 +26,7 @@ const labelKeys = (): string[] => {
 describe("CategoryIcon", () => {
   it("uses the game's own icon for classes and positions", () => {
     const { container } = render(<CategoryIcon labelKey="category.class.mage" />);
-    expect(container.querySelector("img")?.getAttribute("src")).toMatch(/class-icon-mage\.png$/);
+    expect(container.querySelector("img")?.getAttribute("src")).toMatch(/role-icon-mage\.png$/);
     expect(officialIconUrl("category.position.mid")).toMatch(/position-middle\.svg$/);
     expect(officialIconUrl("category.position.support")).toMatch(/position-utility\.svg$/);
     expect(officialIconUrl("category.region.demacia")).toMatch(/demacia_crest_icon\.png$/);
@@ -37,7 +37,7 @@ describe("CategoryIcon", () => {
       officialIconUrl("category.region.piltover"),
     );
     expect(officialIconUrl("category.region.runeterra")).toMatch(/icon-runeterra\.png$/);
-    expect(officialIconUrl("category.lore.golem")).toBeNull();
+    expect(officialIconUrl("category.kit.heal")).toBeNull();
   });
 
   it("shows a pro player's photo, and the person icon when there is none", () => {
@@ -58,10 +58,10 @@ describe("CategoryIcon", () => {
     expect(unknown).toEqual([]);
   });
 
-  it("darkens white icons more than gold ones in the light theme", () => {
+  it("darkens gold icons in the light theme but leaves full-color art alone", () => {
     const tone = (labelKey: string) =>
       render(<CategoryIcon labelKey={labelKey} />).container.querySelector("img")?.className;
-    expect(tone("category.lore.yordle")).toContain("mono");
+    expect(tone("category.lore.yordle")).toContain("gold");
     expect(tone("category.class.mage")).toContain("gold");
     expect(tone("category.region.runeterra")).toContain("colored");
   });
@@ -74,25 +74,37 @@ describe("CategoryIcon", () => {
     );
   });
 
-  it("uses Riot's own art for ranges, lore, skin lines and the Worlds final", () => {
-    for (const key of [
-      "category.range.melee",
-      "category.lore.yordle",
-      "category.skin.high-noon",
-      "category.pro.worlds-final",
-    ]) {
-      expect(officialIconUrl(key)).toMatch(/^https:\/\/raw\.communitydragon\.org\//);
-    }
+  it("uses Riot's own art for the Worlds final, and the wiki's for ranges and lore", () => {
+    expect(officialIconUrl("category.pro.worlds-final")).toMatch(
+      /^https:\/\/raw\.communitydragon\.org\//,
+    );
+    const lore = labelKeys().filter((key) => key.startsWith("category.lore."));
+    const urls = lore.map((key) => officialIconUrl(key));
+    expect(urls.every((url) => url?.startsWith("https://wiki.leagueoflegends.com/"))).toBe(true);
+    expect(new Set(urls).size).toBe(lore.length);
+    expect(officialIconUrl("category.range.melee")).toMatch(/\/Melee_role\.png$/);
+    expect(officialIconUrl("category.range.ranged")).toMatch(/\/Ranged_role\.png$/);
   });
 
-  it("draws every kit icon instead of using game art", () => {
+  it("gives every skin line a gold icon of its own", () => {
+    const skins = labelKeys().filter((key) => key.startsWith("category.skin."));
+    expect(skins.length).toBeGreaterThan(10);
+    const urls = skins.map((key) => officialIconUrl(key));
+    expect(urls.filter((url) => url === null)).toEqual([]);
+    expect(new Set(urls).size).toBe(skins.length);
+  });
+
+  it("uses gold icons for dash and blink, and draws the other kit icons", () => {
     const kit = labelKeys().filter((key) => key.startsWith("category.kit."));
-    expect(kit.length).toBeGreaterThan(0);
-    expect(kit.filter((key) => officialIconUrl(key) !== null)).toEqual([]);
+    const gold = ["category.kit.dash-leap", "category.kit.blink"];
+    expect(kit.length).toBeGreaterThan(2);
+    for (const key of gold) expect(officialIconUrl(key)).toBeTruthy();
+    expect(kit.filter((key) => !gold.includes(key) && officialIconUrl(key) !== null)).toEqual([]);
   });
 
-  it("draws the dash figure with a solid head and a thick body", () => {
+  it("draws the dash figure with a solid head and a thick body if its icon does not load", () => {
     const { container } = render(<CategoryIcon labelKey="category.kit.dash-leap" />);
+    fireEvent.error(container.querySelector("img") as Element);
     const glyph = glyphFor("category.kit.dash-leap");
     expect(container.querySelector('path[fill="currentColor"]')?.getAttribute("d")).toBe(
       glyph.solid,
@@ -101,9 +113,9 @@ describe("CategoryIcon", () => {
   });
 
   it("draws a path for a category without an official icon", () => {
-    const { container } = render(<CategoryIcon labelKey="category.lore.golem" />);
+    const { container } = render(<CategoryIcon labelKey="category.kit.heal" />);
     expect(container.querySelector("path")?.getAttribute("d")).toBe(
-      glyphFor("category.lore.golem").d,
+      glyphFor("category.kit.heal").d,
     );
   });
 
