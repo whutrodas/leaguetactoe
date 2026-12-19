@@ -1,6 +1,8 @@
 import { useState } from "react";
-import dayJobIcon from "../../assets/category-icons/day-job.svg";
+import bloodMoonIcon from "../../assets/category-icons/blood-moon.svg";
+import blinkIcon from "../../assets/category-icons/blink.svg";
 import dashIcon from "../../assets/category-icons/dash.svg";
+import dayJobIcon from "../../assets/category-icons/day-job.svg";
 import { proFaceUrl } from "../../lib/proFaces.js";
 
 interface Glyph {
@@ -174,7 +176,7 @@ const GAME_DATA_ICONS: Record<string, string> = {
 /**
  * Gold icons from the League of Legends Wiki: the range types, and one per skin line. Skin lines
  * have no icons in the game files, so they use the line's logo where the wiki has one, otherwise
- * the Teamfight Tactics trait of the same theme (Cultist is Blood Moon, Beach Pop is Pool Party).
+ * the Teamfight Tactics trait of the same theme (Inferno is Infernal, Beach Pop is Pool Party).
  */
 const WIKI = "https://wiki.leagueoflegends.com/en-us/images";
 const WIKI_ICONS: Record<string, string> = {
@@ -186,16 +188,18 @@ const WIKI_ICONS: Record<string, string> = {
   "skin.spirit-blossom": "Spirit_Blossom_Beyond_Crest_icon.svg",
   "skin.project": "PROJECT_Logo.svg",
   "skin.pool-party": "Beach_Pop_TFT_icon.svg",
-  "skin.infernal": "Inferno_TFT_icon.svg",
+  "skin.infernal": "Inferno_TFT_icon_old.svg",
   "skin.coven": "Coven_TFT_icon.svg",
-  "skin.blood-moon": "Cultist_TFT_icon.svg",
   "skin.nightbringer-and-dawnbringer": "Nightbringer_TFT_icon.svg",
   "skin.victorious": "Victorious_TFT_icon.svg",
 };
 /** Gold icons drawn for this game, in the same style, where Riot has none. */
 const BUNDLED_ICONS: Record<string, string> = {
-  // The wiki's Dash icon (a lunging figure in blue) redrawn in gold.
+  // A sprinting figure, and for blink a runner with an afterimage and a bolt, like Flash.
   "kit.dash-leap": dashIcon,
+  "kit.blink": blinkIcon,
+  // The crescent and orb on Blood Moon wards and borders.
+  "skin.blood-moon": bloodMoonIcon,
   "skin.day-job": dayJobIcon,
 };
 

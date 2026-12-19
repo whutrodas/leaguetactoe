@@ -93,13 +93,12 @@ describe("CategoryIcon", () => {
     ).not.toContain("mono");
   });
 
-  it("uses the gold dash icon, and draws the other kit icons instead of using game art", () => {
+  it("uses gold icons for dash and blink, and draws the other kit icons", () => {
     const kit = labelKeys().filter((key) => key.startsWith("category.kit."));
-    expect(kit.length).toBeGreaterThan(1);
-    expect(officialIconUrl("category.kit.dash-leap")).toBeTruthy();
-    expect(
-      kit.filter((key) => key !== "category.kit.dash-leap" && officialIconUrl(key) !== null),
-    ).toEqual([]);
+    const gold = ["category.kit.dash-leap", "category.kit.blink"];
+    expect(kit.length).toBeGreaterThan(2);
+    for (const key of gold) expect(officialIconUrl(key)).toBeTruthy();
+    expect(kit.filter((key) => !gold.includes(key) && officialIconUrl(key) !== null)).toEqual([]);
   });
 
   it("draws the dash figure with a solid head and a thick body if its icon does not load", () => {
