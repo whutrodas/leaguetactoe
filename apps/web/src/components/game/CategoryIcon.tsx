@@ -179,13 +179,13 @@ const WIKI = "https://wiki.leagueoflegends.com/en-us/images";
 const WIKI_ICONS: Record<string, string> = {
   "range.melee": "Melee_role.png",
   "range.ranged": "Ranged_role.png",
-  "lore.yordle": "Yordle_TFT_icon.svg",
+  "lore.yordle": "Yordle_TFT_icon_old.svg",
   "lore.darkin": "Darkin_TFT_icon.svg",
   // Teamfight Tactics' Wild trait (a paw) was its vastayan and beast trait.
   "lore.vastayan": "Wild_TFT_icon.svg",
   "lore.undead": "Ghostly_TFT_icon.svg",
   "lore.golem": "Colossus_TFT_icon.svg",
-  "lore.spirit-god": "Divine_TFT_icon.svg",
+  "lore.spirit-god": "God-King_TFT_icon.svg",
   "skin.prestige": "Mythic_TFT_icon.svg",
   "skin.worlds-winner": "Worlds_Crest_icon.svg",
   "skin.high-noon": "High_Noon_Logo.svg",
