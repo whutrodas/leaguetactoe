@@ -196,7 +196,7 @@ const WIKI_ICONS: Record<string, string> = {
 /** Gold icons drawn for this game, in the same style, where Riot has none. */
 const BUNDLED_ICONS: Record<string, string> = {
   // A sprinter with fading afterimages, and for blink the runner traced from the Flash spell's
-  // icon, with its afterimage and a bolt.
+  // icon, with its afterimage.
   "kit.dash-leap": dashIcon,
   "kit.blink": blinkIcon,
   // The crescent and orb on Blood Moon wards and borders.
