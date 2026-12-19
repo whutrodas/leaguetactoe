@@ -37,7 +37,7 @@ describe("CategoryIcon", () => {
       officialIconUrl("category.region.piltover"),
     );
     expect(officialIconUrl("category.region.runeterra")).toMatch(/icon-runeterra\.png$/);
-    expect(officialIconUrl("category.lore.golem")).toBeNull();
+    expect(officialIconUrl("category.kit.heal")).toBeNull();
   });
 
   it("shows a pro player's photo, and the person icon when there is none", () => {
@@ -58,10 +58,10 @@ describe("CategoryIcon", () => {
     expect(unknown).toEqual([]);
   });
 
-  it("darkens white icons more than gold ones in the light theme", () => {
+  it("darkens gold icons in the light theme but leaves full-color art alone", () => {
     const tone = (labelKey: string) =>
       render(<CategoryIcon labelKey={labelKey} />).container.querySelector("img")?.className;
-    expect(tone("category.lore.yordle")).toContain("mono");
+    expect(tone("category.lore.yordle")).toContain("gold");
     expect(tone("category.class.mage")).toContain("gold");
     expect(tone("category.region.runeterra")).toContain("colored");
   });
@@ -74,10 +74,14 @@ describe("CategoryIcon", () => {
     );
   });
 
-  it("uses Riot's own art for lore and the Worlds final, and the wiki's for ranges", () => {
-    for (const key of ["category.lore.yordle", "category.pro.worlds-final"]) {
-      expect(officialIconUrl(key)).toMatch(/^https:\/\/raw\.communitydragon\.org\//);
-    }
+  it("uses Riot's own art for the Worlds final, and the wiki's for ranges and lore", () => {
+    expect(officialIconUrl("category.pro.worlds-final")).toMatch(
+      /^https:\/\/raw\.communitydragon\.org\//,
+    );
+    const lore = labelKeys().filter((key) => key.startsWith("category.lore."));
+    const urls = lore.map((key) => officialIconUrl(key));
+    expect(urls.every((url) => url?.startsWith("https://wiki.leagueoflegends.com/"))).toBe(true);
+    expect(new Set(urls).size).toBe(lore.length);
     expect(officialIconUrl("category.range.melee")).toMatch(/\/Melee_role\.png$/);
     expect(officialIconUrl("category.range.ranged")).toMatch(/\/Ranged_role\.png$/);
   });
@@ -88,9 +92,6 @@ describe("CategoryIcon", () => {
     const urls = skins.map((key) => officialIconUrl(key));
     expect(urls.filter((url) => url === null)).toEqual([]);
     expect(new Set(urls).size).toBe(skins.length);
-    expect(
-      skins.map((key) => render(<CategoryIcon labelKey={key} />).container.innerHTML),
-    ).not.toContain("mono");
   });
 
   it("uses gold icons for dash and blink, and draws the other kit icons", () => {
@@ -112,9 +113,9 @@ describe("CategoryIcon", () => {
   });
 
   it("draws a path for a category without an official icon", () => {
-    const { container } = render(<CategoryIcon labelKey="category.lore.golem" />);
+    const { container } = render(<CategoryIcon labelKey="category.kit.heal" />);
     expect(container.querySelector("path")?.getAttribute("d")).toBe(
-      glyphFor("category.lore.golem").d,
+      glyphFor("category.kit.heal").d,
     );
   });
 

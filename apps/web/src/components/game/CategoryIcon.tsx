@@ -167,21 +167,25 @@ const RUNETERRA_ICON = "https://dd.b.pvp.net/latest/core/en_us/img/regions/icon-
 const GAME_DATA =
   "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default";
 const GAME_DATA_ICONS: Record<string, string> = {
-  "lore.yordle": "assets/ux/traiticons/trait_icon_16_yordle.png",
-  "lore.darkin": "assets/ux/traiticons/trait_icon_16_darkin.png",
-  "lore.undead": "assets/ux/traiticons/trait_icon_11_ghostly.png",
-  "lore.spirit-god": "assets/ux/traiticons/trait_icon_17_godblessed.png",
   "pro.worlds-final": "assets/missions/worlds2023_tracker.svg",
 };
 /**
- * Gold icons from the League of Legends Wiki: the range types, and one per skin line. Skin lines
- * have no icons in the game files, so they use the line's logo where the wiki has one, otherwise
- * the Teamfight Tactics trait of the same theme (Inferno is Infernal, Beach Pop is Pool Party).
+ * Gold icons from the League of Legends Wiki: the range types, the lore races (as Teamfight Tactics
+ * traits) and one per skin line. Skin lines have no icons in the game files, so they use the
+ * line's logo where the wiki has one, otherwise the Teamfight Tactics trait of the same theme
+ * (Inferno is Infernal, Beach Pop is Pool Party).
  */
 const WIKI = "https://wiki.leagueoflegends.com/en-us/images";
 const WIKI_ICONS: Record<string, string> = {
   "range.melee": "Melee_role.png",
   "range.ranged": "Ranged_role.png",
+  "lore.yordle": "Yordle_TFT_icon.svg",
+  "lore.darkin": "Darkin_TFT_icon.svg",
+  // Teamfight Tactics' Wild trait (a paw) was its vastayan and beast trait.
+  "lore.vastayan": "Wild_TFT_icon.svg",
+  "lore.undead": "Ghostly_TFT_icon.svg",
+  "lore.golem": "Colossus_TFT_icon.svg",
+  "lore.spirit-god": "Divine_TFT_icon.svg",
   "skin.prestige": "Mythic_TFT_icon.svg",
   "skin.worlds-winner": "Worlds_Crest_icon.svg",
   "skin.high-noon": "High_Noon_Logo.svg",
@@ -205,13 +209,11 @@ const BUNDLED_ICONS: Record<string, string> = {
 };
 
 /** How an official icon is tinted for the light theme, by "group.id". */
-type Tone = "colored" | "mono" | "gold";
+type Tone = "colored" | "gold";
 const toneOf = (labelKey: string): Tone => {
   const [group = "", id = ""] = labelKey.replace(/^category\./, "").split(".");
   // Legends of Runeterra's full-color icon is not tinted.
   if (group === "region" && id === "runeterra") return "colored";
-  // White glyphs that would turn a faint gray if only darkened.
-  if (group === "lore") return "mono";
   return "gold";
 };
 
