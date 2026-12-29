@@ -727,11 +727,13 @@ input[type="checkbox"]:disabled {
   cursor: not-allowed;
 }
 
+/* The settings sit straight in the card, with no frame of their own, like the left card's
+   players and invite. */
 .settings {
-  margin: 1rem 0;
-  padding: 1rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-control);
+  min-width: 0;
+  margin: 0 0 1rem;
+  padding: 0;
+  border: 0;
 }
 
 /* The guest sees the host's settings locked: a lock note, and greyed controls that don't light up
@@ -767,10 +769,21 @@ input[type="checkbox"]:disabled {
   background: transparent;
 }
 
+/* "Game settings" is the card's title, like "Lobby ABC123" across from it. A floated legend
+   lays out like a normal heading instead of sitting on the fieldset's edge. */
 .settings legend {
-  padding: 0 0.5rem;
-  color: var(--gold);
+  float: left;
+  width: 100%;
+  margin: 0 0 0.5rem;
+  padding: 0;
+  color: var(--gold-bright);
   font-family: var(--font-display);
+  font-size: 2em;
+  letter-spacing: 0.03em;
+}
+
+.settings legend + * {
+  clear: both;
 }
 
 .check {
