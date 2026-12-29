@@ -120,21 +120,22 @@ export function WaitingRoom({ lobby, seat }: { lobby: LobbyState; seat: number |
           onChange={(s) => void change(s)}
         />
 
-        {/* The guest sees it too, disabled: only the host starts. */}
-        <button
-          type="button"
-          className="primary"
-          disabled={!isHost || !everyoneHere || starting}
-          onClick={() => void start()}
-        >
-          {starting ? t("lobby.starting") : t("lobby.start")}
-        </button>
         {startHint && <p className="hint">{startHint}</p>}
         {error && (
           <p role="alert" className="error">
             {error}
           </p>
         )}
+        {/* Last in the card, level with Leave lobby in the other card. The guest sees it too,
+            disabled: only the host starts. */}
+        <button
+          type="button"
+          className="primary start"
+          disabled={!isHost || !everyoneHere || starting}
+          onClick={() => void start()}
+        >
+          {starting ? t("lobby.starting") : t("lobby.start")}
+        </button>
       </section>
     </div>
   );

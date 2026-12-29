@@ -26,7 +26,7 @@
     "leaving": "Départ…",
     "about": {
       "title": "Qu'est-ce que League Tac Toe ?",
-      "body": "Un morpion de culture générale pour les fans de League of Legends. Chaque case se trouve au croisement d'une ligne et d'une colonne, comme une classe, une région, une gamme de skins ou les champions fétiches d'un joueur pro. Prenez-la en citant un champion qui correspond aux deux. Affrontez un ami dans votre navigateur, sans compte ni téléchargement."
+      "body": "Un morpion aux couleurs de League of Legends. Chaque ligne et chaque colonne est une catégorie, et vous prenez une case en citant un champion qui correspond à ses deux catégories. Alignez-en trois pour gagner."
     },
     "howTo": {
       "title": "Comment jouer",
@@ -35,7 +35,8 @@
         "s2": "À votre tour, choisissez une case et citez un champion qui correspond à sa ligne et à sa colonne.",
         "s3": "Une bonne réponse prend la case. Une mauvaise réponse, ou le temps écoulé, passe le tour.",
         "s4": "Chaque champion ne peut prendre qu'une case par manche. Alignez-en trois pour gagner la manche.",
-        "s5": "Jouez une manche ou en 2 ou 3 manches gagnantes. Avec les vols activés, vous pouvez prendre une case à votre adversaire."
+        "s5": "Jouez une seule manche, ou en 2 ou 3 manches gagnantes.",
+        "s6": "Avec les vols activés, vous pouvez aussi prendre une case à votre adversaire, jusqu'à 3 fois par manche."
       }
     }
   },

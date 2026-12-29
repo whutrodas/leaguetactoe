@@ -26,7 +26,7 @@
     "leaving": "Saliendo…",
     "about": {
       "title": "¿Qué es League Tac Toe?",
-      "body": "Un tres en raya de preguntas para fans de League of Legends. Cada casilla está donde se cruzan una fila y una columna, como una clase, una región, una línea de aspectos o los campeones insignia de un jugador profesional. Conquístala nombrando un campeón que cumpla las dos. Juega contra un amigo en el navegador, sin cuenta ni descargas."
+      "body": "Un tres en raya con temática de League of Legends. Cada fila y cada columna es una categoría, y conquistas una casilla nombrando un campeón que cumpla sus dos categorías. Haz tres en raya para ganar."
     },
     "howTo": {
       "title": "Cómo jugar",
@@ -35,7 +35,8 @@
         "s2": "En tu turno, elige una casilla y nombra un campeón que cumpla su fila y su columna.",
         "s3": "Una respuesta correcta conquista la casilla. Una incorrecta, o quedarte sin tiempo, pasa el turno.",
         "s4": "Cada campeón solo puede conquistar una casilla por ronda. Haz tres en raya para ganar la ronda.",
-        "s5": "Juega una ronda o al mejor de 3 o de 5. Con los robos activados, puedes quitarle una casilla a tu rival."
+        "s5": "Juega una sola ronda, o al mejor de 3 o de 5.",
+        "s6": "Con los robos activados, también puedes quitarle una casilla a tu rival, hasta 3 veces por ronda."
       }
     }
   },

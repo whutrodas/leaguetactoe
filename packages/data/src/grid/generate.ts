@@ -24,6 +24,12 @@ export const EASY_CELL_ANSWERS = 25;
  */
 export const DEFAULT_MAX_ATTEMPTS = 20000;
 
+/**
+ * Attempts spent looking for a grid where no cell can run out of answers, once a grid with such a
+ * cell has been found. Normal family choices find a safe grid within a few dozen attempts.
+ */
+export const SAFE_GRID_ATTEMPTS = 2000;
+
 /** Fewest category families a lobby can enable. See `MIN_CATEGORY_FAMILIES` in shared. */
 export const MIN_FAMILIES = MIN_CATEGORY_FAMILIES;
 
@@ -91,6 +97,44 @@ export function difficultyScore(cells: readonly (readonly (readonly string[])[])
   return Math.round((total / all.length) * 100);
 }
 
+/**
+ * Whether some cell could be left with no champion to claim it. Each other cell claims one
+ * champion, and the worst case is that they all take ones this cell needs: the most of this
+ * cell's answers they can use up is a maximum matching between the other cells and those answers.
+ * A cell is safe when that is still fewer than its answers, whatever order the cells are claimed
+ * in. Wrong guesses use nothing up, so they don't count. Steals can use up more, which this doesn't
+ * cover: guaranteeing that too would drop most pro players' categories (see the PR notes).
+ */
+export function canRunOut(cells: readonly (readonly string[])[]): boolean {
+  return cells.some((answers, cell) => mostUsedByOthers(cells, cell) >= answers.length);
+}
+
+function mostUsedByOthers(cells: readonly (readonly string[])[], cell: number): number {
+  const needed = new Set(cells[cell]);
+  const options = cells.map((answers, other) =>
+    other === cell ? [] : answers.filter((id) => needed.has(id)),
+  );
+  const takenBy = new Map<string, number>();
+  // Kuhn's augmenting paths: 9 cells, so this stays tiny.
+  const assign = (other: number, seen: Set<string>): boolean => {
+    for (const id of options[other] ?? []) {
+      if (seen.has(id)) continue;
+      seen.add(id);
+      const holder = takenBy.get(id);
+      if (holder === undefined || assign(holder, seen)) {
+        takenBy.set(id, other);
+        return true;
+      }
+    }
+    return false;
+  };
+  let used = 0;
+  for (let other = 0; other < cells.length; other++) {
+    if (other !== cell && assign(other, new Set())) used++;
+  }
+  return used;
+}
+
 interface Candidate {
   category: Category;
   members: ReadonlySet<string>;
@@ -155,6 +199,7 @@ export function generateGrid(options: GridOptions): Grid {
     return chosen;
   };
 
+  let fallback: Grid | undefined;
   for (let attempt = 0; attempt < maxAttempts; attempt++) {
     const order = rng.shuffle(pool);
     const rows = takeDistinct(order, 3, []);
@@ -171,7 +216,7 @@ export function generateGrid(options: GridOptions): Grid {
     const cells = rows.map((row) =>
       cols.map((col) => [...row.members].filter((id) => col.members.has(id)).sort()),
     );
-    return {
+    const grid: Grid = {
       rows: rows.map((r) => r.category) as unknown as Triple<Category>,
       cols: cols.map((c) => c.category) as unknown as Triple<Category>,
       cells,
@@ -179,7 +224,14 @@ export function generateGrid(options: GridOptions): Grid {
       minAnswers,
       seed: options.seed,
     };
+    // A cell whose answers could all be used up elsewhere before anyone picks it can't be won,
+    // so keep looking. Some narrow family choices (lore and pro play with steals) have no grid
+    // without such a cell: after a while the first grid found is used, so the lobby can still play.
+    if (!canRunOut(cells.flat())) return grid;
+    fallback ??= grid;
+    if (attempt >= SAFE_GRID_ATTEMPTS) return fallback;
   }
+  if (fallback) return fallback;
   throw new GridGenerationError(
     `No grid with at least ${minAnswers} answers per cell found in ${maxAttempts} attempts`,
   );

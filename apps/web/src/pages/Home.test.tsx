@@ -49,7 +49,7 @@ describe("Home", () => {
     renderHome();
     expect(screen.getByRole("heading", { name: "What is League Tac Toe?" })).toBeTruthy();
     expect(screen.getByRole("heading", { name: "How to play" })).toBeTruthy();
-    expect(screen.getAllByRole("listitem")).toHaveLength(5);
+    expect(screen.getAllByRole("listitem")).toHaveLength(6);
   });
 
   it("asks for a nickname before creating a lobby", () => {

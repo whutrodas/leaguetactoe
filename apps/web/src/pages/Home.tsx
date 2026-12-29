@@ -16,7 +16,7 @@ import { saveSession } from "../lib/session.js";
 
 type Busy = "create" | "join" | "leave" | null;
 
-const HOW_TO_STEPS = ["s1", "s2", "s3", "s4", "s5"] as const;
+const HOW_TO_STEPS = ["s1", "s2", "s3", "s4", "s5", "s6"] as const;
 
 export function Home() {
   const { t } = useTranslation();

@@ -251,7 +251,6 @@ export function GameScreen({ lobby }: { lobby: LobbyState }) {
             <div className="panel-actions">
               <button
                 type="button"
-                className="primary"
                 disabled={busy}
                 onClick={() => void act(() => respondToDraw(true))}
               >

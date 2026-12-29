@@ -26,7 +26,7 @@
     "leaving": "Ayrılınıyor…",
     "about": {
       "title": "League Tac Toe nedir?",
-      "body": "League of Legends hayranları için bir XOX bilgi oyunu. Her kare bir satır ile bir sütunun kesiştiği yerdedir; bir sınıf, bir bölge, bir kostüm serisi ya da bir profesyonel oyuncunun imza şampiyonları gibi. İkisine de uyan bir şampiyonun adını vererek kareyi al. Arkadaşınla tarayıcıda oyna; hesap ya da indirme gerekmez."
+      "body": "League of Legends temalı bir XOX oyunu. Her satır ve her sütun bir kategoridir; bir kareyi, iki kategorisine de uyan bir şampiyonun adını vererek alırsın. Kazanmak için üçünü yan yana getir."
     },
     "howTo": {
       "title": "Nasıl oynanır",
@@ -35,7 +35,8 @@
         "s2": "Sıra sendeyken bir kare seç ve hem satırına hem sütununa uyan bir şampiyonun adını ver.",
         "s3": "Doğru cevap kareyi alır. Yanlış cevap ya da sürenin bitmesi sırayı karşıya geçirir.",
         "s4": "Her şampiyon bir turda yalnızca bir kare alabilir. Turu kazanmak için üçünü yan yana getir.",
-        "s5": "Tek tur ya da 3 veya 5 maçlık seri oyna. Çalma açıksa rakibinin bir karesini alabilirsin."
+        "s5": "Tek tur ya da 3 veya 5 maçlık seri oyna.",
+        "s6": "Çalma açıksa rakibinin bir karesini de alabilirsin, turda en fazla 3 kez."
       }
     }
   },

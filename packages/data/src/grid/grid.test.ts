@@ -32,6 +32,7 @@ import {
   DEFAULT_MAX_ATTEMPTS,
   MIN_FAMILIES,
   difficultyScore,
+  canRunOut,
   generateGrid,
   minAnswersFor,
   validateLobbyFamilies,
@@ -238,6 +239,29 @@ describe("generateGrid", () => {
   });
 });
 
+describe("canRunOut", () => {
+  it("finds a cell whose few answers the other cells can all claim first", () => {
+    // Like Mata x "Has a dash or leap": Alistar, Braum and Rakan, each also an answer next door.
+    const cells = [
+      ["Rakan", "Janna"],
+      ["Alistar", "Braum", "Rakan"],
+      ["Alistar", "Karma"],
+    ];
+    const rest = Array.from({ length: 6 }, (_, i) => [`x${i}`, "Braum"]);
+    expect(canRunOut([...cells, ...rest])).toBe(true);
+  });
+
+  it("is fine when the other cells can't take all of a cell's answers", () => {
+    const cells = [
+      ["Rakan", "Janna"],
+      ["Alistar", "Braum", "Rakan", "Leona"],
+      ["Alistar", "Karma"],
+    ];
+    const rest = Array.from({ length: 6 }, (_, i) => [`x${i}`]);
+    expect(canRunOut([...cells, ...rest])).toBe(false);
+  });
+});
+
 describe("difficultyScore", () => {
   const cells = (answers: number) =>
     Array.from({ length: 3 }, () =>
@@ -317,6 +341,13 @@ describe("generateGrid on the real data", () => {
         const grid = generateGrid({ champions, categories, families: allFamilies, seed, steals });
         expectValid(grid, { champions, minAnswers: minAnswersFor(steals) });
       }
+    }
+  });
+
+  it("never leaves a cell that the other cells could use up, without steals", () => {
+    for (let seed = 0; seed < 200; seed++) {
+      const grid = generateGrid({ champions, categories, families: allFamilies, seed });
+      expect(canRunOut(grid.cells.flat()), `seed ${seed}`).toBe(false);
     }
   });
 

@@ -26,7 +26,7 @@
     "leaving": "Leaving…",
     "about": {
       "title": "What is League Tac Toe?",
-      "body": "A tic-tac-toe trivia game for League of Legends fans. Each square sits where a row and a column meet, like a class, a region, a skin line or a pro player's signature picks. Claim it by naming a champion that fits both. Play a friend in your browser, with no account or download."
+      "body": "A League of Legends themed tic-tac-toe. Every row and every column is a category, and you claim a square by naming a champion that fits both of its categories. Get three in a row to win."
     },
     "howTo": {
       "title": "How to play",
@@ -35,7 +35,8 @@
         "s2": "On your turn, pick a square and name a champion that fits both its row and its column.",
         "s3": "A right answer claims the square. A wrong answer, or running out of time, passes the turn.",
         "s4": "Each champion can claim only one square per round. Get three in a row to win the round.",
-        "s5": "Play one round or a best of 3 or 5. With steals on, you can take a square from your opponent."
+        "s5": "Play a single round, or a best of 3 or 5.",
+        "s6": "With steals on, you can also take a square your opponent holds, up to 3 times per round."
       }
     }
   },
