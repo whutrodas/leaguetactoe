@@ -138,69 +138,25 @@ export function glyphFor(labelKey: string): Glyph {
   return GLYPHS[parts.slice(0, 2).join(".")] ?? GLYPHS[parts[0] ?? ""] ?? FALLBACK;
 }
 
-const CDRAGON = "https://raw.communitydragon.org/latest/plugins";
-const CLASSES = new Set(["assassin", "fighter", "mage", "marksman", "support", "tank"]);
-const POSITION_FILES: Record<string, string> = {
-  top: "top",
-  jungle: "jungle",
-  mid: "middle",
-  bot: "bottom",
-  support: "utility",
-};
-
-/** The region crests on Riot's Universe site, one per region. */
-const UNIVERSE = "https://universe.leagueoflegends.com/images";
-const REGION_CRESTS: Record<string, string> = {
-  "bandle-city": "bandle_city",
-  bilgewater: "bilgewater",
-  demacia: "demacia",
-  freljord: "freljord",
-  ionia: "iona",
-  ixtal: "ixtal",
-  noxus: "noxus",
-  piltover: "piltover",
-  "shadow-isles": "shadow_isles",
-  shurima: "shurima",
-  targon: "mt_targon",
-  void: "void",
-  zaun: "zaun",
-};
-/** Runeterra itself has no crest there; Legends of Runeterra's icon for it is in color. */
-const RUNETERRA_ICON = "https://dd.b.pvp.net/latest/core/en_us/img/regions/icon-runeterra.png";
-
-const GAME_DATA =
-  "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default";
-const GAME_DATA_ICONS: Record<string, string> = {
-  "pro.worlds-final": "assets/missions/worlds2023_tracker.svg",
-};
 /**
- * Gold icons from the League of Legends Wiki: the range types, the lore races (as Teamfight Tactics
- * traits) and one per skin line. Skin lines have no icons in the game files, so they use the
- * line's logo where the wiki has one, otherwise the Teamfight Tactics trait of the same theme
- * (Inferno is Infernal, Beach Pop is Pool Party).
+ * Riot's own icons, kept in this repository and named after their category ("class.mage.png").
+ * `lib/officialIcons.json` lists where each one comes from: the game client's files, the region
+ * crests on the Universe site, Legends of Runeterra's icon for Runeterra itself, and the League of
+ * Legends Wiki for the range types, the lore races (as Teamfight Tactics traits) and the skin
+ * lines. Skin lines have no icons in the game files, so they use the line's logo where the wiki has
+ * one, otherwise the Teamfight Tactics trait of the same theme. The data refresh keeps them in
+ * line with the categories (`npm run fetch:icons -w @leaguetactoe/data`).
  */
-const WIKI = "https://wiki.leagueoflegends.com/en-us/images";
-const WIKI_ICONS: Record<string, string> = {
-  "range.melee": "Melee_role.png",
-  "range.ranged": "Ranged_role.png",
-  "lore.yordle": "Yordle_TFT_icon_old.svg",
-  "lore.darkin": "Darkin_TFT_icon.svg",
-  // Teamfight Tactics' Wild trait (a paw) was its vastayan and beast trait.
-  "lore.vastayan": "Wild_TFT_icon.svg",
-  "lore.undead": "Abomination_TFT_icon.svg",
-  "lore.golem": "Brawler_TFT_icon.svg",
-  "lore.spirit-god": "God-King_TFT_icon.svg",
-  "skin.worlds-winner": "Worlds_Crest_icon.svg",
-  "skin.high-noon": "High_Noon_Logo.svg",
-  "skin.spirit-blossom": "Spirit_Blossom_Beyond_Crest_icon.svg",
-  "skin.project": "PROJECT_Logo.svg",
-  "skin.pool-party": "Beach_Pop_TFT_icon.svg",
-  "skin.infernal": "Inferno_TFT_icon_old.svg",
-  "skin.coven": "Coven_TFT_icon.svg",
-  "skin.nightbringer-and-dawnbringer": "Nightbringer_TFT_icon.svg",
-  "skin.victorious": "Victorious_TFT_icon.svg",
-};
-/** Wiki icons whose art sits small inside its canvas, so they are shown larger to match the rest. */
+const OFFICIAL_ICONS = Object.fromEntries(
+  Object.entries(
+    import.meta.glob<string>("../../assets/official-icons/*.{png,svg}", {
+      eager: true,
+      query: "?url",
+      import: "default",
+    }),
+  ).map(([path, url]) => [path.replace(/^.*\//, "").replace(/\.(png|svg)$/, ""), url]),
+);
+/** Icons whose art sits small inside its canvas, so they are shown larger to match the rest. */
 const SMALL_ART = new Set(["lore.undead"]);
 const keyOf = (labelKey: string) =>
   labelKey
@@ -241,25 +197,8 @@ const toneOf = (labelKey: string): Tone => {
 
 /** Riot's own icon for a category, or a gold one drawn to match, where there is one. */
 export function officialIconUrl(labelKey: string): string | null {
-  const [group, id = ""] = labelKey.replace(/^category\./, "").split(".");
-  const key = `${group}.${id}`;
-  const gameData = GAME_DATA_ICONS[key];
-  if (gameData) return `${GAME_DATA}/${gameData}`;
-  const wiki = WIKI_ICONS[key];
-  if (wiki) return `${WIKI}/${wiki}`;
-  const bundled = BUNDLED_ICONS[key];
-  if (bundled) return bundled;
-  if (group === "class" && CLASSES.has(id)) {
-    return `${CDRAGON}/rcp-fe-lol-champion-details/global/default/role-icon-${id}.png`;
-  }
-  if (group === "region" && id === "runeterra") return RUNETERRA_ICON;
-  const crest = REGION_CRESTS[id];
-  if (group === "region" && crest) return `${UNIVERSE}/${crest}_crest_icon.png`;
-  const file = POSITION_FILES[id];
-  if (group === "position" && file) {
-    return `${CDRAGON}/rcp-fe-lol-static-assets/global/default/svg/position-${file}.svg`;
-  }
-  return null;
+  const key = keyOf(labelKey);
+  return OFFICIAL_ICONS[key] ?? BUNDLED_ICONS[key] ?? null;
 }
 
 /** A pro player's photo for "category.pro.player.<slug>", when Leaguepedia has one. */

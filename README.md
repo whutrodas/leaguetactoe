@@ -102,6 +102,14 @@ A normal run only asks Leaguepedia for data once a new Worlds has finished, so i
 
 Pro player photos are not part of the weekly refresh. After adding a player to `pro-players.yaml` (with `page:` when their Leaguepedia page isn't their name), run `npm run fetch:pro-faces -w @leaguetactoe/data` to update `apps/web/src/lib/proFaces.json`.
 
+The refresh also keeps the official category icons in `apps/web/src/assets/official-icons` in line with the categories, which change when a skin line overtakes another. It downloads every icon from its source in `apps/web/src/lib/officialIcons.json`, replaces the ones that changed and deletes the ones no category uses. For a new skin line it looks on the League of Legends Wiki for a logo, crest or Teamfight Tactics trait with exactly that name. If there is none, the category shows a drawn icon and the pull request says so. If a site is down, the current icon stays. Icons drawn for this game are `null` in the list and are never replaced.
+
+To add or change a source by hand, edit `officialIcons.json` and run:
+
+```sh
+npm run fetch:icons -w @leaguetactoe/data
+```
+
 ## Deploying
 
 Every push to `master` runs the end-to-end test (`e2e.yml`) and, only if it passes, deploys the server to [Fly.io](https://fly.io) and the web app to [Vercel](https://vercel.com) (`deploy.yml`).
@@ -131,7 +139,7 @@ One-time setup:
 - Champion data and icons come from Riot's [Data Dragon](https://developer.riotgames.com/docs/lol#data-dragon).
 - Skin and skin line data comes from [CommunityDragon](https://www.communitydragon.org/).
 - Pro play data comes from [Leaguepedia](https://lol.fandom.com/), which is available under the [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) licence: Worlds finals are fetched from it, and player champion pools start from it and are then edited by hand.
-- Category icons are Riot's own, loaded from [CommunityDragon](https://www.communitydragon.org/), the [Universe](https://universe.leagueoflegends.com/) site's region crests and Legends of Runeterra's Data Dragon.
+- Category icons are Riot's own, except a few drawn for this game to match. Copies of them are kept in `apps/web/src/assets/official-icons`; they come from [CommunityDragon](https://www.communitydragon.org/), the [Universe](https://universe.leagueoflegends.com/) site's region crests, Legends of Runeterra's Data Dragon and the [League of Legends Wiki](https://wiki.leagueoflegends.com/). `apps/web/src/lib/officialIcons.json` lists the source of each one.
 - Pro player photos are loaded from Leaguepedia's image host. They are not under its CC BY-SA licence: Leaguepedia marks them as game or fair-use images, so they are credited in the footer, not relicensed.
 
 ## Legal
