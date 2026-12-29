@@ -23,7 +23,18 @@
     "inLobby": "ロビー {{code}} に参加中です。別のロビーを作成または参加するには、先に退出してください。",
     "backToLobby": "ロビーに戻る",
     "leave": "ロビーを退出",
-    "leaving": "退出中…"
+    "leaving": "退出中…",
+    "howTo": {
+      "title": "遊び方",
+      "steps": {
+        "s1": "ロビーを作り、友達にリンク、コード、またはQRコードを送ります。",
+        "s2": "自分の番にマスを選び、その行と列の両方に当てはまるチャンピオンを答えます。",
+        "s3": "正解するとマスを獲得します。不正解または時間切れの場合は相手の番になります。",
+        "s4": "各チャンピオンが獲得できるのは1ラウンドに1マスだけです。3つ並べるとラウンドの勝利です。",
+        "s5": "1ラウンドだけ、または3本・5本勝負で遊べます。",
+        "s6": "奪取をオンにすると、相手のマスも1ラウンドに3回まで奪えます。"
+      }
+    }
   },
   "lobby": {
     "title": "ロビー {{code}}",
@@ -47,9 +58,7 @@
     "waitingOpponent": "対戦相手を待っています…",
     "start": "ゲーム開始",
     "starting": "開始中…",
-    "startNeedsOpponent": "開始するには対戦相手が必要です。",
-    "startNeedsConnected": "開始するには両方のプレイヤーが接続している必要があります。",
-    "hostStarts": "ホストがゲームを開始します。"
+    "startNeedsConnected": "開始するには両方のプレイヤーが接続している必要があります。"
   },
   "notFound": {
     "title": "ページが見つかりません",
@@ -113,7 +122,7 @@
   },
   "settings": {
     "title": "ゲーム設定",
-    "readOnly": "ホストだけが変更できます。",
+    "readOnly": "設定の変更とゲームの開始はホストだけができます。",
     "turnSeconds": "1ターンの時間",
     "seconds": "{{count}}秒",
     "steals": "奪取",
@@ -190,18 +199,18 @@
       "revive": "蘇生できる"
     },
     "skin": {
-      "prestige": "プレステージスキン",
-      "worlds-winner": "ワールド優勝スキン",
-      "high-noon": "荒野スキン",
-      "spirit-blossom": "精霊の花祭りスキン",
-      "day-job": "アルバイトスキン",
-      "project": "PROJECTスキン",
-      "pool-party": "プールパーティースキン",
-      "infernal": "地獄の業火スキン",
-      "coven": "盟約の魔女スキン",
-      "blood-moon": "ブラッドムーンスキン",
-      "nightbringer-and-dawnbringer": "混沌の闇＆秩序の光スキン",
-      "victorious": "勝利の栄光スキン"
+      "prestige": "プレステージスキンを持つ",
+      "worlds-winner": "ワールド優勝スキンを持つ",
+      "high-noon": "荒野スキンを持つ",
+      "spirit-blossom": "精霊の花祭りスキンを持つ",
+      "day-job": "アルバイトスキンを持つ",
+      "project": "PROJECTスキンを持つ",
+      "pool-party": "プールパーティースキンを持つ",
+      "infernal": "地獄の業火スキンを持つ",
+      "coven": "盟約の魔女スキンを持つ",
+      "blood-moon": "ブラッドムーンスキンを持つ",
+      "nightbringer-and-dawnbringer": "混沌の闇＆秩序の光スキンを持つ",
+      "victorious": "勝利の栄光スキンを持つ"
     },
     "pro": {
       "worlds-final": {
@@ -288,6 +297,7 @@
     "forfeit": "降参",
     "forfeitConfirm": "降参して、相手にシリーズの勝利を譲りますか？",
     "forfeitYes": "はい、降参します",
-    "forfeitNo": "続ける"
+    "forfeitNo": "続ける",
+    "opponentLeft": "{{name}}がロビーを退出しました。"
   }
 }

@@ -14,10 +14,11 @@ export type AnswersForCell = (cell: number) => readonly string[];
 
 /**
  * After a round ends, one example answer for every cell nobody claimed, so
- * players can see what they missed. Prefers a champion that was not used in the
- * round. `choose` picks among the candidates (default: the first), so the
- * server can make it random. Returns null while the round is still on, so
- * answers can't leak. A cell with no valid champion is skipped.
+ * players can see what they missed. An example is never a champion played in
+ * the round (claimed or guessed wrong), nor one already shown for another cell.
+ * `choose` picks among the candidates (default: the first), so the server can
+ * make it random. Returns null while the round is still on, so answers can't
+ * leak. A cell with no such champion left is skipped.
  */
 export function revealUnclaimedCells(
   round: RoundState,
@@ -25,15 +26,15 @@ export function revealUnclaimedCells(
   choose: (candidates: readonly string[]) => string = (candidates) => candidates[0] as string,
 ): RevealedCell[] | null {
   if (round.status === "playing") return null;
-  const used = new Set(round.usedChampionIds);
+  const taken = new Set([...round.usedChampionIds, ...(round.guessedChampionIds ?? [])]);
   const revealed: RevealedCell[] = [];
   for (let cell = 0; cell < CELL_COUNT; cell++) {
     if (round.cells[cell]?.owner !== null) continue;
-    const all = answersForCell(cell);
-    const unused = all.filter((id) => !used.has(id));
-    const candidates = unused.length > 0 ? unused : all;
+    const candidates = answersForCell(cell).filter((id) => !taken.has(id));
     if (candidates.length === 0) continue;
-    revealed.push({ cell, championId: choose(candidates) });
+    const championId = choose(candidates);
+    taken.add(championId);
+    revealed.push({ cell, championId });
   }
   return revealed;
 }

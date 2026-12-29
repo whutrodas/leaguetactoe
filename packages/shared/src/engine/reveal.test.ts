@@ -38,7 +38,7 @@ describe("revealUnclaimedCells", () => {
     expect(revealUnclaimedCells(open, answers)).toBeNull();
   });
 
-  it("prefers a champion that was not used in the round", () => {
+  it("never shows a champion that was used in the round", () => {
     const round = { ...finishedRound(), usedChampionIds: ["a", "b", "x5", "x6"] };
     const revealed = revealUnclaimedCells(round, (cell) => [`x${cell}`, `y${cell}`]);
     expect(revealed).toEqual([
@@ -49,10 +49,32 @@ describe("revealUnclaimedCells", () => {
     ]);
   });
 
-  it("falls back to a used champion when none is left, and skips a cell with no answers", () => {
+  it("skips a cell whose only answers were already used, or that has none", () => {
     const round = { ...finishedRound(), usedChampionIds: ["x5"] };
     const revealed = revealUnclaimedCells(round, (cell) => (cell === 5 ? ["x5"] : []));
-    expect(revealed).toEqual([{ cell: 5, championId: "x5" }]);
+    expect(revealed).toEqual([]);
+  });
+
+  it("leaves out champions guessed wrong in the round", () => {
+    let round = startRound({ rowIds, colIds, startingSeat: 0 }, 1000);
+    const wrong = submitAnswer(round, { seat: 0, cell: 5, championId: "x5" }, 1000, () => false);
+    if (!wrong.ok) throw new Error(wrong.reason);
+    round = { ...finishedRound(), guessedChampionIds: wrong.state.guessedChampionIds };
+    const revealed = revealUnclaimedCells(round, (cell) => [`x${cell}`, `y${cell}`]);
+    expect(revealed?.find((r) => r.cell === 5)).toEqual({ cell: 5, championId: "y5" });
+  });
+
+  it("shows each champion for one cell only", () => {
+    const revealed = revealUnclaimedCells(finishedRound(), () => ["shared", "other5", "other6"]);
+    const ids = revealed?.map((r) => r.championId) ?? [];
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(ids.filter((id) => id === "shared")).toHaveLength(1);
+  });
+
+  it("works for a game saved before wrong guesses were kept", () => {
+    const saved: RoundState = { ...finishedRound() };
+    delete (saved as { guessedChampionIds?: readonly string[] }).guessedChampionIds;
+    expect(revealUnclaimedCells(saved, answers)?.map((r) => r.cell)).toEqual([5, 6, 7, 8]);
   });
 
   it("lets the caller choose among the candidates", () => {

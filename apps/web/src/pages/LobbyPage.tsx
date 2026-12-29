@@ -56,9 +56,9 @@ function JoinForm({ code }: { code: string }) {
           {error}
         </p>
       )}
-      <p>
-        <Link to="/">{t("lobby.back")}</Link>
-      </p>
+      <Link to="/" className="button-link">
+        {t("lobby.back")}
+      </Link>
     </section>
   );
 }
@@ -82,9 +82,9 @@ function InOtherLobby({ current }: { current: string }) {
   return (
     <section className="card">
       <p>{t("lobby.elsewhere", { code: current })}</p>
-      <p>
-        <Link to={`/l/${current}`}>{t("lobby.goThere", { code: current })}</Link>
-      </p>
+      <Link to={`/l/${current}`} className="button-link">
+        {t("lobby.goThere", { code: current })}
+      </Link>
       <button type="button" disabled={busy} onClick={() => void leave()}>
         {busy ? t("home.leaving") : t("lobby.leave")}
       </button>
@@ -130,7 +130,9 @@ export function LobbyPage() {
       <section className="card">
         <h1>{t("lobby.title", { code })}</h1>
         <p role="alert">{t(`lobby.closed.${closed.reason}`)}</p>
-        <Link to="/">{t("lobby.back")}</Link>
+        <Link to="/" className="button-link">
+          {t("lobby.back")}
+        </Link>
       </section>
     );
   }

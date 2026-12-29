@@ -23,7 +23,18 @@
     "inLobby": "You're in lobby {{code}}. Leave it to create or join another one.",
     "backToLobby": "Back to the lobby",
     "leave": "Leave lobby",
-    "leaving": "Leaving…"
+    "leaving": "Leaving…",
+    "howTo": {
+      "title": "How to play",
+      "steps": {
+        "s1": "Create a lobby and send your friend the link, the code or the QR code.",
+        "s2": "On your turn, pick a square and name a champion that fits both its row and its column.",
+        "s3": "A right answer claims the square. A wrong answer, or running out of time, passes the turn.",
+        "s4": "Each champion can claim only one square per round. Get three in a row to win the round.",
+        "s5": "Play a single round, or a best of 3 or 5.",
+        "s6": "With steals on, you can also take a square your opponent holds, up to 3 times per round."
+      }
+    }
   },
   "lobby": {
     "title": "Lobby {{code}}",
@@ -47,9 +58,7 @@
     "waitingOpponent": "Waiting for an opponent…",
     "start": "Start game",
     "starting": "Starting…",
-    "startNeedsOpponent": "You need an opponent to start.",
-    "startNeedsConnected": "Both players must be connected to start.",
-    "hostStarts": "The host will start the game."
+    "startNeedsConnected": "Both players must be connected to start."
   },
   "notFound": {
     "title": "Page not found",
@@ -113,7 +122,7 @@
   },
   "settings": {
     "title": "Game settings",
-    "readOnly": "Only the host can change these.",
+    "readOnly": "Only the host can change these and start the game.",
     "turnSeconds": "Time per turn",
     "seconds": "{{count}} s",
     "steals": "Steals",
@@ -190,18 +199,18 @@
       "revive": "Can revive"
     },
     "skin": {
-      "prestige": "Prestige skin",
-      "worlds-winner": "Worlds winner skin",
-      "high-noon": "High Noon skin",
-      "spirit-blossom": "Spirit Blossom skin",
-      "day-job": "Day Job skin",
-      "project": "PROJECT skin",
-      "pool-party": "Pool Party skin",
-      "infernal": "Infernal skin",
-      "coven": "Coven skin",
-      "blood-moon": "Blood Moon skin",
-      "nightbringer-and-dawnbringer": "Nightbringer or Dawnbringer skin",
-      "victorious": "Victorious skin"
+      "prestige": "Has a Prestige skin",
+      "worlds-winner": "Has a Worlds winner skin",
+      "high-noon": "Has a High Noon skin",
+      "spirit-blossom": "Has a Spirit Blossom skin",
+      "day-job": "Has a Day Job skin",
+      "project": "Has a PROJECT skin",
+      "pool-party": "Has a Pool Party skin",
+      "infernal": "Has an Infernal skin",
+      "coven": "Has a Coven skin",
+      "blood-moon": "Has a Blood Moon skin",
+      "nightbringer-and-dawnbringer": "Has a Nightbringer or Dawnbringer skin",
+      "victorious": "Has a Victorious skin"
     },
     "pro": {
       "worlds-final": {
@@ -288,6 +297,7 @@
     "forfeit": "Forfeit",
     "forfeitConfirm": "Give up and let your opponent win the series?",
     "forfeitYes": "Yes, forfeit",
-    "forfeitNo": "Keep playing"
+    "forfeitNo": "Keep playing",
+    "opponentLeft": "{{name}} left the lobby."
   }
 }

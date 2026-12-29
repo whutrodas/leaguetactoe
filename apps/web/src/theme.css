@@ -279,18 +279,135 @@ button.theme-toggle {
   color: var(--gold-bright);
 }
 
+/* Back to the lobby and Leave lobby: the same size, side by side. */
+.current-lobby > a.button-link,
+.current-lobby > button {
+  flex: 1 1 0;
+  margin: 0;
+}
+
 /* Lobby */
 .lobby {
   display: grid;
   gap: 1.5rem;
   width: min(56rem, 100%);
   grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
-  align-items: start;
+  /* Both cards as tall as the taller one, so their edges line up. */
+  align-items: stretch;
 }
 
 .lobby .card,
 .share {
   width: 100%;
+}
+
+/* A Start button that can't be pressed yet (the guest's, or before both players are here). */
+.lobby-settings button.primary:disabled {
+  cursor: not-allowed;
+}
+
+/* The cards are columns, so Leave lobby and Start game sit at the very bottom of each, level. */
+.lobby .card {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Leave lobby: a full-width outlined button at the bottom of the lobby card. */
+button.leave,
+.lobby-settings button.start {
+  width: 100%;
+  margin-top: auto;
+}
+
+.lobby-info .share {
+  margin-bottom: 1.25rem;
+}
+
+/* The lobby link with its copy button on the right, inside one outline. The row draws the border
+   (the same as a plain input's, also on hover), and the divider between the two follows its color. */
+.copy-row {
+  display: flex;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--bg);
+  transition: border-color 0.15s ease;
+}
+
+.copy-row:hover {
+  border-color: color-mix(in srgb, var(--gold) 55%, var(--border));
+}
+
+.copy-row input {
+  min-width: 0;
+  border: 0;
+  border-radius: 0;
+}
+
+button.copy {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.9rem;
+  padding: 0;
+  border: 0;
+  border-left: 1px solid;
+  border-left-color: inherit;
+  border-radius: 0;
+  background: transparent;
+}
+
+/* Focus on either half rings the whole row, in the same place as a plain input's focus ring. */
+.copy-row:has(:focus-visible) {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.copy-row input:focus-visible,
+.copy-row button:focus-visible {
+  outline: none;
+}
+
+/* Join: like the copy button, inside the code field's outline with a divider of the same color. */
+.copy-row > button.join-button {
+  flex: none;
+  padding: 0 1.25rem;
+  border: 0;
+  border-left: 1px solid;
+  border-left-color: inherit;
+  border-radius: 0;
+  background: transparent;
+}
+
+/* A link that does what a button does (going back home), so it looks like one. */
+a.button-link {
+  display: block;
+  margin-top: 1rem;
+  padding: 0.6rem 1.25rem;
+  border: 1px solid var(--gold);
+  border-radius: var(--radius-control);
+  color: var(--gold-bright);
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+}
+
+a.button-link:hover {
+  background: color-mix(in srgb, var(--gold) 14%, var(--bg-raised));
+}
+
+button.copy.done {
+  color: var(--teal);
+}
+
+/* The invite sits inside the lobby card, under the players, so it drops its own frame. */
+.lobby-info .share {
+  margin-top: 1.25rem;
+  padding: 1.25rem 0 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+  border-radius: 0;
+  background: none;
 }
 
 .share {
@@ -313,12 +430,27 @@ button.theme-toggle {
   letter-spacing: 0.3em;
 }
 
-.qr {
-  display: block;
+/* Gold modules on the page's darkest color, with a quiet zone of about four modules all round,
+   which scanners need to find the code. */
+.qr-frame {
+  width: fit-content;
   margin: 1rem auto 0;
-  padding: 0.5rem;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
   border-radius: var(--radius-control);
-  background: #fff;
+  background: var(--bg);
+}
+
+.qr {
+  width: 150px;
+  height: 150px;
+  background: var(--gold);
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+  mask-size: contain;
 }
 
 .slots {
@@ -440,6 +572,87 @@ button.theme-toggle {
   stroke: var(--gold-bright);
 }
 
+/* The start card, with what the game is and how to play it underneath. */
+.home-page {
+  display: grid;
+  gap: 1.5rem;
+  justify-items: center;
+  width: min(28rem, 100%);
+}
+
+.home-info {
+  display: grid;
+  gap: 1.5rem;
+  align-content: stretch;
+  width: 100%;
+}
+
+/* On a wide screen the texts sit to the right of creating and joining. */
+@media (min-width: 900px) {
+  .home-page {
+    grid-template-columns: 28rem minmax(0, 32rem);
+    /* Both cards as tall as the taller one, like the lobby's two cards. */
+    align-items: stretch;
+    width: auto;
+  }
+
+  /* On a wide screen the card is as tall as the create card, so the steps get more room: a
+     bigger gap under the title and between them, fixed so they don't drift apart when the create
+     card grows. */
+  .home-info h2 {
+    margin-bottom: 1.5rem;
+  }
+
+  .home-info .steps {
+    gap: 1.75rem;
+  }
+}
+
+/* Descriptive texts are justified, with hyphens so short lines don't get wide gaps. */
+.home .tagline,
+.steps li,
+.settings .hint,
+.footer p {
+  hyphens: auto;
+  text-align: justify;
+}
+
+.home-info .card {
+  width: 100%;
+}
+
+.steps {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+/* Each step behind its number in a gold ring, like the board's marks. */
+/* The number sits level with the middle of its text, however many lines that takes. */
+.steps li {
+  display: grid;
+  grid-template-columns: 1.75rem 1fr;
+  gap: 0.6rem;
+  align-items: center;
+  counter-increment: step;
+}
+
+.steps li::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 1.5px solid var(--gold);
+  border-radius: 50%;
+  color: var(--gold);
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+}
+
 .home h1 {
   font-size: 2rem;
   text-align: center;
@@ -447,7 +660,6 @@ button.theme-toggle {
 
 .home .tagline {
   color: var(--text);
-  text-align: center;
 }
 
 .join input {
@@ -470,16 +682,6 @@ button.theme-toggle {
 .check.family .badge {
   width: 2rem;
   height: 2rem;
-}
-
-.check.family .category-icon.official {
-  width: 1.4rem;
-  height: 1.4rem;
-}
-
-.check.family .badge svg {
-  width: 16px;
-  height: 16px;
 }
 
 .check.family:has(input:checked) {
@@ -533,17 +735,63 @@ input[type="checkbox"]:disabled {
   cursor: not-allowed;
 }
 
+/* The settings sit straight in the card, with no frame of their own, like the left card's
+   players and invite. */
 .settings {
-  margin: 1rem 0;
-  padding: 1rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-control);
+  min-width: 0;
+  margin: 0 0 1rem;
+  padding: 0;
+  border: 0;
 }
 
+/* The guest sees the host's settings locked: a lock note, and greyed controls that don't light up
+   in gold, so they don't look like something to click. */
+.hint.locked {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0;
+}
+
+.hint.locked svg {
+  flex: none;
+}
+
+.settings:disabled select,
+.settings:disabled .check {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.settings:disabled input[type="checkbox"] {
+  opacity: 1;
+}
+
+.settings:disabled input[type="checkbox"]:checked {
+  border-color: var(--text);
+  background: var(--text);
+}
+
+.settings:disabled .check.family:has(input:checked) {
+  border-color: var(--border);
+  background: transparent;
+}
+
+/* "Game settings" is the card's title, like "Lobby ABC123" across from it. A floated legend
+   lays out like a normal heading instead of sitting on the fieldset's edge. */
 .settings legend {
-  padding: 0 0.5rem;
-  color: var(--gold);
+  float: left;
+  width: 100%;
+  margin: 0 0 0.5rem;
+  padding: 0;
+  color: var(--gold-bright);
   font-family: var(--font-display);
+  font-size: 2em;
+  letter-spacing: 0.03em;
+}
+
+.settings legend + * {
+  clear: both;
 }
 
 .check {
@@ -583,6 +831,28 @@ button.link {
   text-decoration: underline;
 }
 
+/* Forfeit: an outlined button in the opponent's red, so it is easy to find but not the main action. */
+/* As wide as the column, like the boxes above it. */
+.game-side > button.forfeit {
+  width: 100%;
+  padding: 0.65rem 1.4rem;
+  border: 1.5px solid var(--danger);
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+  color: var(--danger);
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* On hover it fills in red, so it is clear what the click does. */
+.game-side > button.forfeit:hover:not(:disabled),
+.game-side > button.forfeit:focus-visible {
+  background: var(--danger);
+  color: var(--bg);
+}
+
 /* Game */
 .game {
   display: grid;
@@ -605,18 +875,26 @@ button.link {
    column starts level with the board's top edge, whatever is above it. */
 @media (min-width: 900px) {
   .game {
-    /* The side column keeps at least its 14rem (plus the gap), and the board
-       takes what's left of the width, so tall but narrow screens don't scroll
-       sideways. */
-    --board: min(100% - 15.5rem, max(22rem, calc(100dvh - 17rem)));
-    grid-template-columns: var(--board) minmax(14rem, 18rem);
+    /* The board sits in the middle column, centered on the page, with equal
+       columns either side. The side column keeps at least 14rem, so on tall
+       but narrow screens the board gives up width (and moves left of center)
+       instead of the page scrolling sideways. */
+    --board: min(100% - 17rem, max(22rem, calc(100dvh - 17rem)));
+    grid-template-columns: minmax(0, 1fr) var(--board) minmax(14rem, 1fr);
     grid-template-areas:
-      "match ."
-      "turn ."
-      "board side";
+      ". match ."
+      ". board side";
     column-gap: 1.5rem;
-    justify-content: center;
     width: 100%;
+  }
+
+  /* With room to spare, both outer columns keep the side column's 14rem, so the board stays exactly
+     centered and gives up a little width instead. */
+  @media (min-width: 1200px) {
+    .game {
+      --board: min(100% - 31rem, max(22rem, calc(100dvh - 17rem)));
+      grid-template-columns: minmax(14rem, 1fr) var(--board) minmax(14rem, 1fr);
+    }
   }
 
   .game-main {
@@ -625,10 +903,6 @@ button.link {
 
   .game-main > .match {
     grid-area: match;
-  }
-
-  .game-main > .turn-label {
-    grid-area: turn;
   }
 
   /* The board, or its loading text. Not the picker: it covers the screen, and
@@ -640,35 +914,43 @@ button.link {
 
   .game-side {
     grid-area: side;
+    width: 100%;
+    max-width: 28rem;
   }
 
   .game-side > :first-child {
     margin-top: 0;
   }
-
-  /* In the narrow column a centered Forfeit link floats away from the text above it. */
-  .game-side > button.link {
-    justify-self: start;
-    padding-inline: 0;
-  }
 }
 
+/* The top padding is the room for "Best of N" above the timer. */
 .match {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   gap: 0.75rem;
   align-items: center;
+  padding-top: 1.75rem;
+  /* Extra room between the players and the board. */
+  margin-bottom: 0.9rem;
 }
 
+/* Only the timer takes up the middle, so its ring lines up with the player rings on both sides.
+   "Best of N" hangs above it without moving it. */
 .match-mid {
+  position: relative;
   display: grid;
   justify-items: center;
-  gap: 0.25rem;
 }
 
 .match-mid .format {
+  position: absolute;
+  bottom: calc(100% + 0.55rem);
+  left: 50%;
+  transform: translateX(-50%);
   color: var(--text);
-  font-size: 0.75rem;
+  line-height: 1;
+  white-space: nowrap;
+  font-size: 0.9rem;
   font-weight: 600;
 }
 
@@ -700,20 +982,27 @@ button.link {
   grid-area: avatar;
   display: grid;
   place-items: center;
-  width: 2.9rem;
-  height: 2.9rem;
-  border: 2px solid var(--gold);
+  /* As big as the turn timer between the two players. */
+  width: 3.75rem;
+  height: 3.75rem;
+  border: 1.5px solid var(--gold);
   border-radius: 50%;
   background: color-mix(in srgb, var(--side) 30%, var(--bg-raised));
   color: var(--gold-bright);
   font-family: var(--font-display);
-  font-size: 1.25rem;
+  font-size: 1.45rem;
 }
 
+/* A player who left after the series. */
+.player.gone {
+  opacity: 0.45;
+}
+
+/* The player whose turn it is: the ring takes their color and glows like the board's frame. The
+   glow is a shadow, so the circle stays the timer's size. */
 .player.active .avatar {
-  box-shadow:
-    0 0 0 3px var(--bg),
-    0 0 0 5px var(--side);
+  border-color: var(--side);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--side) 45%, transparent);
 }
 
 .player-name {
@@ -736,8 +1025,8 @@ button.link {
 .timer {
   --ring: var(--blue);
   position: relative;
-  width: 4.5rem;
-  height: 4.5rem;
+  width: 3.75rem;
+  height: 3.75rem;
 }
 
 .timer.theirs {
@@ -780,19 +1069,29 @@ button.link {
   place-items: center;
   color: var(--gold-bright);
   font-family: var(--font-display);
-  font-size: 1rem;
+  font-size: 0.9rem;
   font-variant-numeric: tabular-nums;
 }
 
-.turn-label {
-  margin: 0;
-  color: var(--text);
-  font-weight: 700;
-  text-align: center;
+/* Whose turn it is shows in that player's color on the timer ring and the board's frame. Blue is
+   the viewer, red the opponent. The turn text is only read out. */
+.game.turn-mine {
+  --turn: var(--blue);
 }
 
-.turn-label.mine {
-  color: var(--blue);
+.game.turn-theirs {
+  --turn: var(--danger);
+}
+
+.game.turn-mine .board,
+.game.turn-theirs .board {
+  border-color: var(--turn);
+  box-shadow:
+    0 0 0 2px var(--turn),
+    0 0 28px color-mix(in srgb, var(--turn) 40%, transparent);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -821,11 +1120,6 @@ button.link {
     width: 2.1rem;
     height: 2.1rem;
   }
-
-  .category-icon.official {
-    width: 1.4rem;
-    height: 1.4rem;
-  }
 }
 
 .board-row {
@@ -841,29 +1135,41 @@ button.link {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
+  /* "safe" keeps the icon in view if a long label still overflows: the label's end is cut instead. */
+  justify-content: safe center;
+  /* Spacing and text grow a little with the board, like the icon tile (.badge), up to a cap so
+     big screens don't get oversized labels. Phones set smaller fixed sizes below. */
+  gap: clamp(0.4rem, 1.2cqi, 0.75rem);
   aspect-ratio: 1;
   min-width: 0;
-  padding: 0.35rem;
+  padding: clamp(0.35rem, 1cqi, 0.6rem);
   overflow: hidden;
   background: color-mix(in srgb, var(--gold) 6%, var(--bg-raised));
   color: var(--gold-bright);
-  font-size: 0.78rem;
+  font-size: clamp(0.78rem, 2.2cqi, 1.2rem);
   font-weight: 600;
   line-height: 1.15;
   text-align: center;
   overflow-wrap: anywhere;
 }
 
+/* The label always keeps room for two lines, so the icons in a row of headers line up whether
+   their labels take one line or two. */
+.board-head-name {
+  min-height: 2lh;
+}
+
 /* A square tile in the category's color: teal for attributes, gold for lore, violet for skins. */
 .badge {
   --tint: var(--gold);
   display: grid;
+  grid-template: 100% / 100%;
   flex: none;
   place-items: center;
-  width: 3rem;
-  height: 3rem;
+  /* About 40% of a header square's width (the board is the container, and a square is a
+     quarter of it), up to 6rem. Phones set smaller fixed sizes below. */
+  width: clamp(3rem, 10cqi, 6rem);
+  height: clamp(3rem, 10cqi, 6rem);
   border: 1.5px solid color-mix(in srgb, var(--tint) 65%, var(--bg));
   background: color-mix(in srgb, var(--tint) 12%, var(--bg-raised));
   color: var(--tint);
@@ -900,10 +1206,16 @@ button.link {
   object-position: center 20%;
 }
 
+/* The icons fill most of their square, whatever size the square is. */
 .category-icon.official {
-  width: 1.9rem;
-  height: 1.9rem;
+  width: 90%;
+  height: 90%;
   object-fit: contain;
+}
+
+.badge > svg.category-icon {
+  width: 80%;
+  height: 80%;
 }
 
 /* Icons whose art fills less of its canvas than the others. */
@@ -1031,7 +1343,7 @@ button.link {
   width: 84%;
   height: 84%;
   color: var(--side);
-  opacity: 0.3;
+  opacity: 0.45;
   pointer-events: none;
 }
 
@@ -1135,20 +1447,14 @@ button.link {
   color: var(--gold);
 }
 
-.draw,
-.forfeit,
-.result {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.result {
+/* The result and a draw offer are square panels like the board, with full-width actions. */
+.result,
+.panel {
   --tone: var(--gold);
-  padding: 1.25rem;
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem;
   border: 1px solid var(--tone);
-  border-radius: var(--radius-card);
   background: color-mix(in srgb, var(--tone) 10%, var(--bg-raised));
 }
 
@@ -1161,16 +1467,57 @@ button.link {
 }
 
 .result,
-.draw p,
-.forfeit p {
+.panel {
   width: 100%;
 }
 
-.result h2 {
+.result h2,
+.panel h2 {
   width: 100%;
   margin: 0;
   color: var(--tone);
-  font-size: 1.5rem;
+  font-family: var(--font-body);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.result p {
+  margin: 0;
+}
+
+/* Rounded like every other button; the boxes around them stay square like the board. */
+.result button,
+.panel-actions button {
+  width: 100%;
+  margin: 0;
+}
+
+/* Less side padding, so two answers fit side by side on one line each in the narrow column. */
+.panel-actions button {
+  padding-inline: 0.5rem;
+}
+
+/* Two answers side by side, the same size. */
+.panel-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.forfeit-panel {
+  --tone: var(--danger);
+}
+
+button.danger {
+  border-color: var(--danger);
+  background: var(--danger);
+  color: var(--bg);
+  font-weight: 700;
+}
+
+button.danger:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--danger) 80%, var(--gold-bright));
 }
 
 @media (max-width: 480px) {
@@ -1184,13 +1531,15 @@ button.link {
   }
 
   .board-head {
+    gap: 0.2rem;
+    padding: 0.25rem;
     font-size: 0.62rem;
   }
 
   .avatar {
-    width: 2.3rem;
-    height: 2.3rem;
-    font-size: 1rem;
+    width: 3rem;
+    height: 3rem;
+    font-size: 1.15rem;
   }
 
   .player-name {
@@ -1198,22 +1547,17 @@ button.link {
   }
 
   .timer {
-    width: 3.6rem;
-    height: 3.6rem;
+    width: 3rem;
+    height: 3rem;
   }
 
   .timer-text {
-    font-size: 0.85rem;
+    font-size: 0.75rem;
   }
 
   .badge {
-    width: 1.9rem;
-    height: 2.1rem;
-  }
-
-  .badge svg {
-    width: 16px;
-    height: 16px;
+    width: 1.8rem;
+    height: 1.8rem;
   }
 
   .cell-name {
@@ -1222,5 +1566,20 @@ button.link {
 
   button {
     min-height: 2.75rem;
+  }
+}
+
+/* On the smallest phones (about 355px wide or less), the longest labels need five short lines. */
+@container (max-width: 340px) {
+  .board-head {
+    gap: 0.15rem;
+    padding: 0.15rem;
+    font-size: 0.58rem;
+    line-height: 1.1;
+  }
+
+  .badge {
+    width: 1.4rem;
+    height: 1.4rem;
   }
 }

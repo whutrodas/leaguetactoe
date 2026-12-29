@@ -49,7 +49,20 @@ export function SettingsForm({ settings, editable, onChange }: Props) {
   return (
     <fieldset className="settings" disabled={!editable}>
       <legend>{t("settings.title")}</legend>
-      {!editable && <p className="hint">{t("settings.readOnly")}</p>}
+      {!editable && (
+        <p className="hint locked">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+            <path
+              d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinejoin="round"
+            />
+          </svg>
+          {t("settings.readOnly")}
+        </p>
+      )}
 
       <label className="field">
         <span>{t("settings.turnSeconds")}</span>

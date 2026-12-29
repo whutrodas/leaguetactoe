@@ -116,6 +116,29 @@ export function createLobbyModule(
     io.in(roomOf(code)).socketsLeave(roomOf(code));
   };
 
+  /** Takes a player out of the lobby now. The host leaving closes it for both. */
+  const removeNow = (code: string, seat: 0 | 1) => {
+    if (seat === 0) {
+      if (store.leave(code, 0).ok) closeRoom(code, "host-left");
+      return;
+    }
+    const left = store.leave(code, 1);
+    if (left.ok) broadcastState(left.lobby);
+  };
+
+  /**
+   * Once the series is over there is no game to come back to, so a player who is away is gone at
+   * once: no grace period, and the other player sees right away that they left.
+   */
+  const dropAwayAfterGame = (code: string) => {
+    const lobby = store.get(code);
+    if (lobby?.status !== "finished") return;
+    // The guest first: the host leaving closes the lobby, guest included.
+    for (const player of [...lobby.players].reverse()) {
+      if (!player.connected) removeNow(code, player.seat);
+    }
+  };
+
   const handlers: Handlers = {
     "lobby:create": async (socket, { playerName, settings }) => {
       if (socket.data.code) return { ok: false, error: illegal("in-another-lobby") };
@@ -238,6 +261,7 @@ export function createLobbyModule(
   return {
     handlers,
     broadcastState,
+    dropAwayAfterGame,
 
     /** Pass as `allow` to `registerHandlers`. */
     allow: (socket: GameSocket) => eventLimiter.allow(socket.id, now()),
@@ -252,8 +276,10 @@ export function createLobbyModule(
       const { code, seat } = socket.data;
       if (code === undefined || seat === undefined) return;
       // The seat is kept for a grace period so a refresh or a network blip
-      // doesn't cost the player their place. `sweep` ends the wait.
+      // doesn't cost the player their place. `sweep` ends the wait. After the
+      // series there is nothing to keep it for, so the player leaves at once.
       const lobby = store.setConnected(code, seat, false);
+      if (lobby?.status === "finished") return dropAwayAfterGame(code);
       if (lobby) broadcastState(lobby);
     },
 
@@ -265,15 +291,8 @@ export function createLobbyModule(
           options.onAbandoned?.(lobby.code, player.seat);
           continue;
         }
-        // Before a game and after it, a player gone for good leaves the lobby,
-        // so a finished lobby doesn't keep a seat for someone who left mid-game.
-        if (player.seat === 0) {
-          store.leave(lobby.code, 0);
-          closeRoom(lobby.code, "host-left");
-        } else {
-          const left = store.leave(lobby.code, 1);
-          if (left.ok) broadcastState(left.lobby);
-        }
+        // Before a game and after it, a player gone for good leaves the lobby.
+        removeNow(lobby.code, player.seat);
       }
       eventLimiter.prune(now());
       createLimiter.prune(now());

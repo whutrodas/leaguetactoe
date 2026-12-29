@@ -23,7 +23,18 @@
     "inLobby": "你已在房间 {{code}} 中。请先离开，再创建或加入其他房间。",
     "backToLobby": "返回房间",
     "leave": "离开房间",
-    "leaving": "离开中…"
+    "leaving": "离开中…",
+    "howTo": {
+      "title": "玩法",
+      "steps": {
+        "s1": "创建房间，把链接、房间码或二维码发给你的朋友。",
+        "s2": "轮到你时，选择一个格子，说出同时符合该行和该列的英雄。",
+        "s3": "答对即可占领该格。答错或超时则轮到对方。",
+        "s4": "每个英雄每回合只能占领一个格子。连成三格即可赢得本回合。",
+        "s5": "可以只玩一回合，也可以三局两胜或五局三胜。",
+        "s6": "开启抢夺后，你还可以夺走对手的格子，每回合最多 3 次。"
+      }
+    }
   },
   "lobby": {
     "title": "房间 {{code}}",
@@ -47,9 +58,7 @@
     "waitingOpponent": "等待对手…",
     "start": "开始游戏",
     "starting": "开始中…",
-    "startNeedsOpponent": "需要有对手才能开始。",
-    "startNeedsConnected": "两位玩家都在线才能开始。",
-    "hostStarts": "房主将开始游戏。"
+    "startNeedsConnected": "两位玩家都在线才能开始。"
   },
   "notFound": {
     "title": "找不到页面",
@@ -113,7 +122,7 @@
   },
   "settings": {
     "title": "游戏设置",
-    "readOnly": "只有房主可以修改。",
+    "readOnly": "只有房主可以更改设置并开始游戏。",
     "turnSeconds": "每回合时间",
     "seconds": "{{count}} 秒",
     "steals": "抢夺",
@@ -190,18 +199,18 @@
       "revive": "可以复活"
     },
     "skin": {
-      "prestige": "至臻皮肤",
-      "worlds-winner": "全球总决赛冠军皮肤",
-      "high-noon": "西部风云皮肤",
-      "spirit-blossom": "灵魂莲华皮肤",
-      "day-job": "职场精英皮肤",
-      "project": "源计划皮肤",
-      "pool-party": "泳池派对皮肤",
-      "infernal": "地狱火皮肤",
-      "coven": "魔女皮肤",
-      "blood-moon": "腥红之月皮肤",
-      "nightbringer-and-dawnbringer": "黑夜使者和黎明使者皮肤",
-      "victorious": "胜利诸神皮肤"
+      "prestige": "拥有至臻皮肤",
+      "worlds-winner": "拥有全球总决赛冠军皮肤",
+      "high-noon": "拥有西部风云皮肤",
+      "spirit-blossom": "拥有灵魂莲华皮肤",
+      "day-job": "拥有职场精英皮肤",
+      "project": "拥有源计划皮肤",
+      "pool-party": "拥有泳池派对皮肤",
+      "infernal": "拥有地狱火皮肤",
+      "coven": "拥有魔女皮肤",
+      "blood-moon": "拥有腥红之月皮肤",
+      "nightbringer-and-dawnbringer": "拥有黑夜使者和黎明使者皮肤",
+      "victorious": "拥有胜利诸神皮肤"
     },
     "pro": {
       "worlds-final": {
@@ -288,6 +297,7 @@
     "forfeit": "认输",
     "forfeitConfirm": "确定放弃，让对手赢得系列赛吗？",
     "forfeitYes": "是的，认输",
-    "forfeitNo": "继续游戏"
+    "forfeitNo": "继续游戏",
+    "opponentLeft": "{{name}} 离开了房间。"
   }
 }
