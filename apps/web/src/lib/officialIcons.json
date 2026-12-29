@@ -41,5 +41,16 @@
   "skin.coven": "https://wiki.leagueoflegends.com/en-us/images/Coven_TFT_icon.svg",
   "skin.nightbringer-and-dawnbringer": "https://wiki.leagueoflegends.com/en-us/images/Nightbringer_TFT_icon.svg",
   "skin.victorious": "https://wiki.leagueoflegends.com/en-us/images/Victorious_TFT_icon.svg",
-  "pro.worlds-final": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/missions/worlds2023_tracker.svg"
+  "pro.worlds-final": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/missions/worlds2023_tracker.svg",
+  "kit.dash-leap": null,
+  "kit.blink": null,
+  "kit.global-ult": null,
+  "kit.stealth": null,
+  "kit.untargetable": null,
+  "kit.shield": null,
+  "kit.heal": null,
+  "kit.revive": null,
+  "skin.prestige": null,
+  "skin.blood-moon": null,
+  "skin.day-job": null
 }

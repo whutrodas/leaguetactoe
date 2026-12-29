@@ -36,11 +36,19 @@ const officialFiles = Object.fromEntries(
 );
 
 describe("CategoryIcon", () => {
-  it("has a local copy of every official icon it lists, and no others", () => {
-    const expected = Object.entries(sources).map(
-      ([key, url]) => `${key}${url.slice(url.lastIndexOf("."))}`,
-    );
-    expect(Object.keys(officialFiles).sort()).toEqual(expected.sort());
+  it("uses every local copy for the category it is named after", () => {
+    expect(Object.keys(officialFiles).length).toBeGreaterThan(30);
+    for (const [file, url] of Object.entries(officialFiles)) {
+      expect(officialIconUrl(`category.${file.replace(/\.(png|svg)$/, "")}`)).toBe(url);
+    }
+  });
+
+  it("bundles an icon of its own for every category drawn for this game", () => {
+    const drawn = Object.entries(sources).flatMap(([key, url]) => (url === null ? [key] : []));
+    expect(drawn.length).toBeGreaterThan(5);
+    const urls = drawn.map((key) => officialIconUrl(`category.${key}`));
+    expect(urls.filter((url) => !url)).toEqual([]);
+    expect(new Set(urls).size).toBe(drawn.length);
   });
 
   it("loads no category icon from another site", () => {
@@ -111,12 +119,12 @@ describe("CategoryIcon", () => {
     expect(new Set(urls).size).toBe(lore.length);
   });
 
-  it("gives every skin line a gold icon of its own", () => {
+  it("never gives two skin lines the same icon", () => {
+    // A line the data refresh just added can still be without one; it shows the drawn spark.
     const skins = labelKeys().filter((key) => key.startsWith("category.skin."));
-    expect(skins.length).toBeGreaterThan(10);
-    const urls = skins.map((key) => officialIconUrl(key));
-    expect(urls.filter((url) => url === null)).toEqual([]);
-    expect(new Set(urls).size).toBe(skins.length);
+    const urls = skins.flatMap((key) => officialIconUrl(key) ?? []);
+    expect(urls.length).toBeGreaterThan(5);
+    expect(new Set(urls).size).toBe(urls.length);
   });
 
   it("uses a gold icon of its own for every kit category", () => {

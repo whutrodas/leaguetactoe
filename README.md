@@ -102,7 +102,13 @@ A normal run only asks Leaguepedia for data once a new Worlds has finished, so i
 
 Pro player photos are not part of the weekly refresh. After adding a player to `pro-players.yaml` (with `page:` when their Leaguepedia page isn't their name), run `npm run fetch:pro-faces -w @leaguetactoe/data` to update `apps/web/src/lib/proFaces.json`.
 
-The official category icons are committed too, so the game doesn't depend on the sites they come from. After adding a category with an official icon, add its source to `apps/web/src/lib/officialIcons.json` and run `npm run fetch:icons`.
+The refresh also keeps the official category icons in `apps/web/src/assets/official-icons` in line with the categories, which change when a skin line overtakes another. It downloads every icon from its source in `apps/web/src/lib/officialIcons.json`, replaces the ones that changed and deletes the ones no category uses. For a new skin line it looks on the League of Legends Wiki for a logo, crest or Teamfight Tactics trait with exactly that name. If there is none, the category shows a drawn icon and the pull request says so. If a site is down, the current icon stays. Icons drawn for this game are `null` in the list and are never replaced.
+
+To add or change a source by hand, edit `officialIcons.json` and run:
+
+```sh
+npm run fetch:icons -w @leaguetactoe/data
+```
 
 ## Deploying
 

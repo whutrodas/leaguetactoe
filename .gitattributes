@@ -1,2 +1,4 @@
 # Generated data is written with LF; keep it LF on every OS so a refresh never shows line-ending churn.
 packages/data/data/** text eol=lf
+# The official icons stay byte for byte as downloaded, so a refresh only shows real changes.
+apps/web/src/assets/official-icons/** -text

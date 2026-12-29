@@ -1,5 +1,10 @@
 import { ATTRIBUTE_CATEGORIES } from "../categories/index.js";
-import { buildSkinCategories, skinTags, SkinDatasetSchema } from "../cosmetics/index.js";
+import {
+  buildSkinCategories,
+  skinTags,
+  SkinDatasetSchema,
+  type SkinDataset,
+} from "../cosmetics/index.js";
 import { REGION_CATEGORIES, POSITION_CATEGORIES, parseCuratedTags } from "../curated/index.js";
 import { DdragonDatasetSchema } from "../ddragon/index.js";
 import { KIT_CATEGORIES, parseKitTags } from "../kit/index.js";
@@ -9,6 +14,8 @@ import {
   buildProPlayCategories,
   parseProPlayers,
   proPlayTags,
+  type ProPlayDataset,
+  type ProPlayer,
 } from "../pro-play/index.js";
 import { ChampionSchema, type Category, type Champion } from "../schema/index.js";
 
@@ -29,6 +36,23 @@ export interface GameData {
   version: string;
   champions: Champion[];
   categories: Category[];
+}
+
+/** Every category, in the order the game lists them. */
+export function buildCategories(
+  skins: SkinDataset,
+  proPlay: ProPlayDataset,
+  players: readonly ProPlayer[],
+): Category[] {
+  return [
+    ...ATTRIBUTE_CATEGORIES,
+    ...REGION_CATEGORIES,
+    ...POSITION_CATEGORIES,
+    ...KIT_CATEGORIES,
+    ...LORE_CATEGORIES,
+    ...buildSkinCategories(skins),
+    ...buildProPlayCategories(proPlay, players),
+  ];
 }
 
 /**
@@ -58,15 +82,7 @@ export function buildGameData(files: DatasetFiles): GameData {
     }),
   );
 
-  const categories: Category[] = [
-    ...ATTRIBUTE_CATEGORIES,
-    ...REGION_CATEGORIES,
-    ...POSITION_CATEGORIES,
-    ...KIT_CATEGORIES,
-    ...LORE_CATEGORIES,
-    ...buildSkinCategories(skins),
-    ...buildProPlayCategories(proPlay, players),
-  ];
+  const categories = buildCategories(skins, proPlay, players);
 
   const seen = new Set<string>();
   for (const { id } of categories) {

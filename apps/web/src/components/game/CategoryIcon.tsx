@@ -144,8 +144,8 @@ export function glyphFor(labelKey: string): Glyph {
  * crests on the Universe site, Legends of Runeterra's icon for Runeterra itself, and the League of
  * Legends Wiki for the range types, the lore races (as Teamfight Tactics traits) and the skin
  * lines. Skin lines have no icons in the game files, so they use the line's logo where the wiki has
- * one, otherwise the Teamfight Tactics trait of the same theme. `npm run fetch:icons` downloads
- * the ones that are missing.
+ * one, otherwise the Teamfight Tactics trait of the same theme. The data refresh keeps them in
+ * line with the categories (`npm run fetch:icons -w @leaguetactoe/data`).
  */
 const OFFICIAL_ICONS = Object.fromEntries(
   Object.entries(

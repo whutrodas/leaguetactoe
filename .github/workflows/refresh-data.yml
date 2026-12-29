@@ -1,7 +1,8 @@
 name: Refresh data
 
 # Rebuilds the datasets in packages/data/data from Data Dragon, CommunityDragon
-# and Leaguepedia, and opens a pull request only when something changed.
+# and Leaguepedia, brings the official category icons in the web app in line with
+# the categories, and opens a pull request only when something changed.
 #
 # Interim: once the datasets live in the database (#80), this job writes to the
 # database instead and no longer opens pull requests.
@@ -36,6 +37,8 @@ permissions:
 
 env:
   BRANCH: chore/refresh-data
+  # What the refresh writes, and all the pull request holds.
+  PATHS: packages/data/data apps/web/src/lib/officialIcons.json apps/web/src/assets/official-icons
 
 jobs:
   refresh:
@@ -54,13 +57,15 @@ jobs:
 
       - name: Fetch datasets
         run: npm run refresh:data -w @leaguetactoe/data
+        env:
+          ICONS_REPORT: ${{ runner.temp }}/icons.md
 
       - name: Detect changes
         id: changes
         run: |
-          if [ -z "$(git status --porcelain -- packages/data/data)" ]; then
+          if [ -z "$(git status --porcelain -- $PATHS)" ]; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
-            echo "Datasets are up to date."
+            echo "Datasets and icons are up to date."
           else
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
@@ -87,23 +92,29 @@ jobs:
           title="chore: refresh datasets (patch ${patch})"
 
           {
-            echo "Automated refresh of \`packages/data/data\` from Data Dragon, CommunityDragon and Leaguepedia."
+            echo "Automated refresh of \`packages/data/data\` from Data Dragon, CommunityDragon and Leaguepedia, and of the official category icons."
             echo
             echo "The Check workflow was started on this branch; its result is in the checks below."
             echo "New data can break it, for example a new champion with no entry in \`curated-tags.yaml\`. Fix it on master, then run Refresh data again from the Actions tab to rebuild this pull request on top of the fix. Don't push to this branch: every run replaces it."
             echo
             echo "Run: ${RUN_URL}"
             echo
+            if [ -s "$RUNNER_TEMP/icons.md" ]; then
+              echo "Category icons:"
+              echo
+              cat "$RUNNER_TEMP/icons.md"
+              echo
+            fi
             echo '```'
-            git diff --stat -- packages/data/data
-            git ls-files --others --exclude-standard -- packages/data/data
+            git diff --stat -- $PATHS
+            git ls-files --others --exclude-standard -- $PATHS
             echo '```'
           } > "$RUNNER_TEMP/body.md"
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -B "$BRANCH"
-          git add packages/data/data
+          git add -A -- $PATHS
           git commit -m "$title"
           git push --force origin "$BRANCH"
 
