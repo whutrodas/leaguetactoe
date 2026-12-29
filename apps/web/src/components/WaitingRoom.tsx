@@ -69,9 +69,10 @@ export function WaitingRoom({ lobby, seat }: { lobby: LobbyState; seat: number |
         ? t("lobby.startNeedsConnected")
         : null;
 
+  // Left: the lobby, its players and the invite. Right: the settings and the start button.
   return (
     <div className="lobby">
-      <section className="card">
+      <section className="card lobby-info">
         <h1>{t("lobby.title", { code: lobby.code })}</h1>
 
         <h2>{t("lobby.players")}</h2>
@@ -108,6 +109,14 @@ export function WaitingRoom({ lobby, seat }: { lobby: LobbyState; seat: number |
           })}
         </ul>
 
+        <ShareLobby code={lobby.code} />
+
+        <button type="button" className="link" onClick={() => void leave()}>
+          {t("lobby.leave")}
+        </button>
+      </section>
+
+      <section className="card lobby-settings">
         <SettingsForm
           settings={draft ?? lobby.settings}
           editable={isHost}
@@ -130,13 +139,7 @@ export function WaitingRoom({ lobby, seat }: { lobby: LobbyState; seat: number |
             {error}
           </p>
         )}
-
-        <button type="button" className="link" onClick={() => void leave()}>
-          {t("lobby.leave")}
-        </button>
       </section>
-
-      <ShareLobby code={lobby.code} />
     </div>
   );
 }

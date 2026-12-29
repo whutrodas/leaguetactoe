@@ -293,6 +293,16 @@ button.theme-toggle {
   width: 100%;
 }
 
+/* The invite sits inside the lobby card, under the players, so it drops its own frame. */
+.lobby-info .share {
+  margin-top: 1.25rem;
+  padding: 1.25rem 0 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+  border-radius: 0;
+  background: none;
+}
+
 .share {
   padding: 1.5rem;
   border: 1px solid color-mix(in srgb, var(--gold) 28%, var(--border));
@@ -575,17 +585,25 @@ button.link {
 
 /* Forfeit: an outlined button in the opponent's red, so it is easy to find but not the main action. */
 .game-side > button.link {
+  min-width: 10rem;
   padding: 0.65rem 1.4rem;
   border: 1.5px solid var(--danger);
-  border-radius: var(--radius-control);
+  /* Square, like the board and the result panel's buttons. */
+  border-radius: 0;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
   color: var(--danger);
   font-size: 1.05rem;
   font-weight: 700;
   text-decoration: none;
 }
 
-.game-side > button.link:hover:not(:disabled) {
-  background: color-mix(in srgb, var(--danger) 12%, var(--bg-raised));
+/* On hover it fills in red, so it is clear what the click does. */
+.game-side > button.link:hover:not(:disabled),
+.game-side > button.link:focus-visible {
+  background: var(--danger);
+  color: var(--bg);
 }
 
 /* Game */
@@ -622,6 +640,15 @@ button.link {
       ". board side";
     column-gap: 1.5rem;
     width: 100%;
+  }
+
+  /* With room to spare, both outer columns keep the side column's 14rem, so the board stays exactly
+     centered and gives up a little width instead. */
+  @media (min-width: 1200px) {
+    .game {
+      --board: min(100% - 31rem, max(22rem, calc(100dvh - 17rem)));
+      grid-template-columns: minmax(14rem, 1fr) var(--board) minmax(14rem, 1fr);
+    }
   }
 
   .game-main {
