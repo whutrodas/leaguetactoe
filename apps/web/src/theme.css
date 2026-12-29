@@ -299,6 +299,32 @@ button.leave {
   margin-top: 1.25rem;
 }
 
+/* The lobby link with its copy button on the right, joined into one control. */
+.copy-row {
+  display: flex;
+}
+
+.copy-row input {
+  min-width: 0;
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+button.copy {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.9rem;
+  padding: 0;
+  border-left: 0;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+button.copy.done {
+  color: var(--teal);
+}
+
 /* The invite sits inside the lobby card, under the players, so it drops its own frame. */
 .lobby-info .share {
   margin-top: 1.25rem;

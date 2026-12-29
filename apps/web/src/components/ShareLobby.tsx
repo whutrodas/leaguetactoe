@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { lobbyUrl } from "../lib/share.js";
 import { QrCode } from "./QrCode.js";
@@ -8,6 +8,7 @@ export function ShareLobby({ code }: { code: string }) {
   const [copied, setCopied] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const url = lobbyUrl(code);
+  const linkId = useId();
 
   useEffect(() => () => clearTimeout(timer.current), []);
 
@@ -28,13 +29,37 @@ export function ShareLobby({ code }: { code: string }) {
       <p className="code" aria-label={t("share.code")}>
         {code}
       </p>
-      <label className="field">
-        <span>{t("share.link")}</span>
-        <input readOnly value={url} onFocus={(event) => event.currentTarget.select()} />
-      </label>
-      <button type="button" onClick={() => void copy()}>
-        {copied ? t("share.copied") : t("share.copy")}
-      </button>
+      <div className="field">
+        <label htmlFor={linkId}>
+          <span>{t("share.link")}</span>
+        </label>
+        <div className="copy-row">
+          <input
+            id={linkId}
+            readOnly
+            value={url}
+            onFocus={(event) => event.currentTarget.select()}
+          />
+          <button
+            type="button"
+            className={`copy${copied ? " done" : ""}`}
+            aria-label={copied ? t("share.copied") : t("share.copy")}
+            title={copied ? t("share.copied") : t("share.copy")}
+            onClick={() => void copy()}
+          >
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+              <path
+                d={copied ? "M5 12.5l4.5 4.5L19 7.5" : "M9 9h10v11H9zM15 9V4H5v11h4"}
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
       <QrCode value={url} label={t("share.qr")} />
     </section>
   );
