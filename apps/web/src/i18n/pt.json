@@ -23,7 +23,18 @@
     "inLobby": "Você está na sala {{code}}. Saia dela para criar ou entrar em outra.",
     "backToLobby": "Voltar à sala",
     "leave": "Sair da sala",
-    "leaving": "Saindo…"
+    "leaving": "Saindo…",
+    "howTo": {
+      "title": "Como jogar",
+      "steps": {
+        "s1": "Crie uma sala e envie ao seu amigo o link, o código ou o QR code.",
+        "s2": "Na sua vez, escolha uma casa e diga um campeão que se encaixe na linha e na coluna dela.",
+        "s3": "Uma resposta certa conquista a casa. Uma resposta errada, ou o tempo acabar, passa a vez.",
+        "s4": "Cada campeão só pode conquistar uma casa por rodada. Faça três em linha para vencer a rodada.",
+        "s5": "Jogue uma rodada só, ou uma melhor de 3 ou de 5.",
+        "s6": "Com roubos ativados, você também pode tomar uma casa do adversário, até 3 vezes por rodada."
+      }
+    }
   },
   "lobby": {
     "title": "Sala {{code}}",
@@ -47,9 +58,7 @@
     "waitingOpponent": "Aguardando um oponente…",
     "start": "Iniciar partida",
     "starting": "Iniciando…",
-    "startNeedsOpponent": "Você precisa de um oponente para começar.",
-    "startNeedsConnected": "Os dois jogadores precisam estar conectados para começar.",
-    "hostStarts": "O anfitrião vai iniciar a partida."
+    "startNeedsConnected": "Os dois jogadores precisam estar conectados para começar."
   },
   "notFound": {
     "title": "Página não encontrada",
@@ -113,7 +122,7 @@
   },
   "settings": {
     "title": "Configurações da partida",
-    "readOnly": "Só o anfitrião pode alterar.",
+    "readOnly": "Só o anfitrião pode mudar isto e iniciar a partida.",
     "turnSeconds": "Tempo por turno",
     "seconds": "{{count}} s",
     "steals": "Roubos",
@@ -190,18 +199,18 @@
       "revive": "Pode reviver"
     },
     "skin": {
-      "prestige": "Skin Prestígio",
-      "worlds-winner": "Skin de campeão mundial",
-      "high-noon": "Skin Velho Oeste",
-      "spirit-blossom": "Skin Florescer Espiritual",
-      "day-job": "Skin Emprego Fixo",
-      "project": "Skin PROJETO",
-      "pool-party": "Skin Curtindo o Verão",
-      "infernal": "Skin Infernal",
-      "coven": "Skin Congregação das Bruxas",
-      "blood-moon": "Skin Lua Sangrenta",
-      "nightbringer-and-dawnbringer": "Skin Emissários da Escuridão e Emissários da Luz",
-      "victorious": "Skin Vitória"
+      "prestige": "Tem uma skin Prestígio",
+      "worlds-winner": "Tem uma skin de campeão mundial",
+      "high-noon": "Tem uma skin Velho Oeste",
+      "spirit-blossom": "Tem uma skin Florescer Espiritual",
+      "day-job": "Tem uma skin Emprego Fixo",
+      "project": "Tem uma skin PROJETO",
+      "pool-party": "Tem uma skin Curtindo o Verão",
+      "infernal": "Tem uma skin Infernal",
+      "coven": "Tem uma skin Congregação das Bruxas",
+      "blood-moon": "Tem uma skin Lua Sangrenta",
+      "nightbringer-and-dawnbringer": "Tem uma skin Emissários da Escuridão ou da Luz",
+      "victorious": "Tem uma skin Vitória"
     },
     "pro": {
       "worlds-final": {
@@ -288,6 +297,7 @@
     "forfeit": "Desistir",
     "forfeitConfirm": "Desistir e deixar seu oponente vencer a série?",
     "forfeitYes": "Sim, desistir",
-    "forfeitNo": "Continuar jogando"
+    "forfeitNo": "Continuar jogando",
+    "opponentLeft": "{{name}} saiu da sala."
   }
 }

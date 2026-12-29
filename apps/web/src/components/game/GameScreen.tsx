@@ -1,5 +1,5 @@
 import type { LobbyState, Seat } from "@leaguetactoe/shared";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
 import { leaveLobby } from "../../lib/connection.js";
@@ -31,6 +31,11 @@ export function GameScreen({ lobby }: { lobby: LobbyState }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [confirmForfeit, setConfirmForfeit] = useState(false);
+  const forfeitTitle = useId();
+  const keepPlaying = useRef<HTMLButtonElement>(null);
+  // Names stay known after a player leaves, so the result and the last move can still name them.
+  const knownNames = useRef(new Map<Seat, string>());
+  for (const player of lobby.players) knownNames.current.set(player.seat, player.name);
 
   const round = state?.round ?? null;
   const turnSeconds = useSecondsLeft(
@@ -46,6 +51,12 @@ export function GameScreen({ lobby }: { lobby: LobbyState }) {
     setConfirmForfeit(false);
     setError(null);
   }, [turnKey]);
+
+  // "Keep playing" takes the focus when the forfeit question opens, so a stray Enter doesn't give
+  // the series away.
+  useEffect(() => {
+    if (confirmForfeit) keepPlaying.current?.focus();
+  }, [confirmForfeit]);
 
   const champions = useMemo(
     () => new Map((list?.champions ?? []).map((champion) => [champion.id, champion])),
@@ -66,7 +77,8 @@ export function GameScreen({ lobby }: { lobby: LobbyState }) {
 
   const { seat, series } = state;
   const opponentSeat: Seat = seat === 0 ? 1 : 0;
-  const nameOf = (s: Seat) => lobby.players.find((p) => p.seat === s)?.name ?? "";
+  const nameOf = (s: Seat) => knownNames.current.get(s) ?? "";
+  const opponentLeft = !lobby.players.some((p) => p.seat === opponentSeat);
   const playing = round.status === "playing" && series.status === "playing";
   const myTurn = playing && round.turn === seat;
   const canSteal = lobby.settings.steals && round.stealsLeft[seat] > 0;
@@ -143,7 +155,7 @@ export function GameScreen({ lobby }: { lobby: LobbyState }) {
   };
 
   return (
-    <div className="game">
+    <div className={`game${playing ? (myTurn ? " turn-mine" : " turn-theirs") : ""}`}>
       <div className="game-main">
         <header className="match">
           <PlayerCard
@@ -151,8 +163,10 @@ export function GameScreen({ lobby }: { lobby: LobbyState }) {
             wins={series.wins[0]}
             side={seat === 0 ? "mine" : "theirs"}
             active={playing && round.turn === 0}
+            gone={opponentLeft && opponentSeat === 0}
           />
           <div className="match-mid">
+            <span className="format">{t(`settings.formats.${series.format}`)}</span>
             {playing ? (
               <TurnTimer
                 secondsLeft={turnSeconds}
@@ -163,19 +177,20 @@ export function GameScreen({ lobby }: { lobby: LobbyState }) {
               // Holds the ring's space so the board doesn't jump between rounds.
               <div className="timer" aria-hidden="true" />
             )}
-            <span className="format">{t(`settings.formats.${series.format}`)}</span>
           </div>
           <PlayerCard
             name={nameOf(1)}
             wins={series.wins[1]}
             side={seat === 1 ? "mine" : "theirs"}
             active={playing && round.turn === 1}
+            gone={opponentLeft && opponentSeat === 1}
             mirrored
           />
         </header>
 
         {playing && (
-          <p className={`turn-label ${myTurn ? "mine" : "theirs"}`} aria-live="polite">
+          // Read out, not shown: the board's frame in the player's color shows whose turn it is.
+          <p className="turn-label visually-hidden" aria-live="polite">
             {myTurn ? t("game.yourTurn") : t("game.theirTurn", { name: nameOf(round.turn) })}
           </p>
         )}
@@ -231,23 +246,25 @@ export function GameScreen({ lobby }: { lobby: LobbyState }) {
         )}
 
         {playing && round.drawOffer === opponentSeat && (
-          <div className="draw">
-            <p>{t("game.drawOffered", { name: nameOf(opponentSeat) })}</p>
-            <button
-              type="button"
-              disabled={busy}
-              onClick={() => void act(() => respondToDraw(true))}
-            >
-              {t("game.accept")}
-            </button>
-            <button
-              type="button"
-              disabled={busy}
-              onClick={() => void act(() => respondToDraw(false))}
-            >
-              {t("game.decline")}
-            </button>
-          </div>
+          <section className="draw panel" aria-live="polite">
+            <h2>{t("game.drawOffered", { name: nameOf(opponentSeat) })}</h2>
+            <div className="panel-actions">
+              <button
+                type="button"
+                disabled={busy}
+                onClick={() => void act(() => respondToDraw(true))}
+              >
+                {t("game.accept")}
+              </button>
+              <button
+                type="button"
+                disabled={busy}
+                onClick={() => void act(() => respondToDraw(false))}
+              >
+                {t("game.decline")}
+              </button>
+            </div>
+          </section>
         )}
         {playing && round.drawOffer === seat && <p className="hint">{t("game.drawWaiting")}</p>}
         {myTurn && round.canOfferDraw && (
@@ -258,12 +275,15 @@ export function GameScreen({ lobby }: { lobby: LobbyState }) {
 
         {!playing && (
           <section className={`result ${resultTone}`} aria-live="polite">
-            {roundText && <h2>{roundText}</h2>}
+            {roundText && !seriesText && <h2>{roundText}</h2>}
             {seriesText && <h2>{seriesText}</h2>}
+            {series.status === "finished" && opponentLeft && (
+              <p>{t("game.opponentLeft", { name: nameOf(opponentSeat) })}</p>
+            )}
             {series.status === "playing" && nextRoundSeconds !== null && (
               <p>{t("game.nextRound", { count: nextRoundSeconds })}</p>
             )}
-            {series.status === "finished" && series.endedBy === "score" && (
+            {series.status === "finished" && series.endedBy === "score" && !opponentLeft && (
               <>
                 {state.rematch.includes(opponentSeat) && !state.rematch.includes(seat) && (
                   <p>{t("game.rematchAsked", { name: nameOf(opponentSeat) })}</p>
@@ -288,17 +308,25 @@ export function GameScreen({ lobby }: { lobby: LobbyState }) {
 
         {series.status === "playing" &&
           (confirmForfeit ? (
-            <div className="forfeit">
-              <p>{t("game.forfeitConfirm")}</p>
-              <button type="button" disabled={busy} onClick={() => void act(forfeitGame)}>
-                {t("game.forfeitYes")}
-              </button>
-              <button type="button" onClick={() => setConfirmForfeit(false)}>
-                {t("game.forfeitNo")}
-              </button>
-            </div>
+            // The question in a box beside the board, like a draw offer.
+            <section className="panel forfeit-panel" aria-labelledby={forfeitTitle}>
+              <h2 id={forfeitTitle}>{t("game.forfeitConfirm")}</h2>
+              <div className="panel-actions">
+                <button
+                  type="button"
+                  className="danger"
+                  disabled={busy}
+                  onClick={() => void act(forfeitGame)}
+                >
+                  {t("game.forfeitYes")}
+                </button>
+                <button ref={keepPlaying} type="button" onClick={() => setConfirmForfeit(false)}>
+                  {t("game.forfeitNo")}
+                </button>
+              </div>
+            </section>
           ) : (
-            <button type="button" className="link" onClick={() => setConfirmForfeit(true)}>
+            <button type="button" className="forfeit" onClick={() => setConfirmForfeit(true)}>
               {t("game.forfeit")}
             </button>
           ))}

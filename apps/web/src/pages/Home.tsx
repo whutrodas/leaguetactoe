@@ -1,5 +1,5 @@
 import { LobbyCodeSchema } from "@leaguetactoe/shared";
-import { useState, useSyncExternalStore, type FormEvent } from "react";
+import { useId, useState, useSyncExternalStore, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate } from "react-router";
 import { Logo } from "../components/Logo.js";
@@ -16,6 +16,8 @@ import { saveSession } from "../lib/session.js";
 
 type Busy = "create" | "join" | "leave" | null;
 
+const HOW_TO_STEPS = ["s1", "s2", "s3", "s4", "s5", "s6"] as const;
+
 export function Home() {
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -24,6 +26,7 @@ export function Home() {
   const [busy, setBusy] = useState<Busy>(null);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+  const codeId = useId();
   // The server keeps a player in one lobby at a time, so creating or joining
   // another waits until they leave the one they are in.
   const currentLobby = useSyncExternalStore(onCurrentLobbyChange, getCurrentLobby);
@@ -85,70 +88,95 @@ export function Home() {
   };
 
   return (
-    <section className="card home">
-      <Logo className="logo" size={64} />
-      <h1>{t("app.name")}</h1>
-      <p className="tagline">{t("app.tagline")}</p>
+    <div className="home-page">
+      <section className="card home">
+        <Logo className="logo" size={64} />
+        <h1>{t("app.name")}</h1>
+        <p className="tagline">{t("app.tagline")}</p>
 
-      {/* Enter in the nickname field saves it. */}
-      <form onSubmit={onSaveNickname}>
-        <label className="field">
-          <span>{t("home.nickname")}</span>
-          <input
-            value={nickname}
-            maxLength={24}
-            autoComplete="nickname"
-            placeholder={t("home.nicknamePlaceholder")}
-            onChange={(event) => setNickname(event.target.value)}
-          />
-        </label>
-      </form>
+        {/* Enter in the nickname field saves it. */}
+        <form onSubmit={onSaveNickname}>
+          <label className="field">
+            <span>{t("home.nickname")}</span>
+            <input
+              value={nickname}
+              maxLength={24}
+              autoComplete="nickname"
+              placeholder={t("home.nicknamePlaceholder")}
+              onChange={(event) => setNickname(event.target.value)}
+            />
+          </label>
+        </form>
 
-      {currentLobby && (
-        <div className="current-lobby">
-          <p>{t("home.inLobby", { code: currentLobby })}</p>
-          <Link to={`/l/${currentLobby}`}>{t("home.backToLobby")}</Link>
-          <button type="button" disabled={busy !== null} onClick={() => void onLeave()}>
-            {busy === "leave" ? t("home.leaving") : t("home.leave")}
+        {currentLobby && (
+          <div className="current-lobby">
+            <p>{t("home.inLobby", { code: currentLobby })}</p>
+            <Link to={`/l/${currentLobby}`} className="button-link">
+              {t("home.backToLobby")}
+            </Link>
+            <button type="button" disabled={busy !== null} onClick={() => void onLeave()}>
+              {busy === "leave" ? t("home.leaving") : t("home.leave")}
+            </button>
+          </div>
+        )}
+
+        <form onSubmit={onCreate}>
+          <button type="submit" className="primary" disabled={busy !== null || !!currentLobby}>
+            {busy === "create" ? t("home.creating") : t("home.create")}
           </button>
-        </div>
-      )}
+        </form>
 
-      <form onSubmit={onCreate}>
-        <button type="submit" className="primary" disabled={busy !== null || !!currentLobby}>
-          {busy === "create" ? t("home.creating") : t("home.create")}
-        </button>
-      </form>
+        <hr />
 
-      <hr />
+        <form onSubmit={onJoin} className="join">
+          <h2>{t("home.joinTitle")}</h2>
+          <div className="field">
+            <label htmlFor={codeId}>
+              <span>{t("home.code")}</span>
+            </label>
+            {/* The code and its Join button in one outline, like the lobby link and its copy button. */}
+            <div className="copy-row">
+              <input
+                id={codeId}
+                value={code}
+                maxLength={6}
+                autoCapitalize="characters"
+                placeholder={t("home.codePlaceholder")}
+                onChange={(event) => setCode(event.target.value.toUpperCase())}
+              />
+              <button
+                type="submit"
+                className="join-button"
+                disabled={busy !== null || !!currentLobby}
+              >
+                {busy === "join" ? t("home.joining") : t("home.join")}
+              </button>
+            </div>
+          </div>
+        </form>
 
-      <form onSubmit={onJoin} className="join">
-        <h2>{t("home.joinTitle")}</h2>
-        <label className="field">
-          <span>{t("home.code")}</span>
-          <input
-            value={code}
-            maxLength={6}
-            autoCapitalize="characters"
-            placeholder={t("home.codePlaceholder")}
-            onChange={(event) => setCode(event.target.value.toUpperCase())}
-          />
-        </label>
-        <button type="submit" disabled={busy !== null || !!currentLobby}>
-          {busy === "join" ? t("home.joining") : t("home.join")}
-        </button>
-      </form>
+        {notice && (
+          <p role="status" className="notice">
+            {notice}
+          </p>
+        )}
+        {error && (
+          <p role="alert" className="error">
+            {error}
+          </p>
+        )}
+      </section>
 
-      {notice && (
-        <p role="status" className="notice">
-          {notice}
-        </p>
-      )}
-      {error && (
-        <p role="alert" className="error">
-          {error}
-        </p>
-      )}
-    </section>
+      <div className="home-info">
+        <section className="card">
+          <h2>{t("home.howTo.title")}</h2>
+          <ol className="steps">
+            {HOW_TO_STEPS.map((step) => (
+              <li key={step}>{t(`home.howTo.steps.${step}`)}</li>
+            ))}
+          </ol>
+        </section>
+      </div>
+    </div>
   );
 }

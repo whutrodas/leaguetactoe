@@ -23,7 +23,18 @@
     "inLobby": "Estás en la sala {{code}}. Sal de ella para crear o unirte a otra.",
     "backToLobby": "Volver a la sala",
     "leave": "Salir de la sala",
-    "leaving": "Saliendo…"
+    "leaving": "Saliendo…",
+    "howTo": {
+      "title": "Cómo jugar",
+      "steps": {
+        "s1": "Crea una sala y envía a tu amigo el enlace, el código o el código QR.",
+        "s2": "En tu turno, elige una casilla y nombra un campeón que cumpla su fila y su columna.",
+        "s3": "Una respuesta correcta conquista la casilla. Una incorrecta, o quedarte sin tiempo, pasa el turno.",
+        "s4": "Cada campeón solo puede conquistar una casilla por ronda. Haz tres en raya para ganar la ronda.",
+        "s5": "Juega una sola ronda, o al mejor de 3 o de 5.",
+        "s6": "Con los robos activados, también puedes quitarle una casilla a tu rival, hasta 3 veces por ronda."
+      }
+    }
   },
   "lobby": {
     "title": "Sala {{code}}",
@@ -47,9 +58,7 @@
     "waitingOpponent": "Esperando a un rival…",
     "start": "Empezar partida",
     "starting": "Empezando…",
-    "startNeedsOpponent": "Necesitas un rival para empezar.",
-    "startNeedsConnected": "Ambos jugadores deben estar conectados para empezar.",
-    "hostStarts": "El anfitrión empezará la partida."
+    "startNeedsConnected": "Ambos jugadores deben estar conectados para empezar."
   },
   "notFound": {
     "title": "Página no encontrada",
@@ -113,7 +122,7 @@
   },
   "settings": {
     "title": "Ajustes de la partida",
-    "readOnly": "Solo el anfitrión puede cambiarlos.",
+    "readOnly": "Solo el anfitrión puede cambiar esto e iniciar la partida.",
     "turnSeconds": "Tiempo por turno",
     "seconds": "{{count}} s",
     "steals": "Robos",
@@ -190,18 +199,18 @@
       "revive": "Puede revivir"
     },
     "skin": {
-      "prestige": "Aspecto Prestigio",
-      "worlds-winner": "Aspecto de campeón del Mundial",
-      "high-noon": "Aspecto Solo ante el peligro",
-      "spirit-blossom": "Aspecto Florecer espiritual",
-      "day-job": "Aspecto Trabajo cotidiano",
-      "project": "Aspecto PROYECTO",
-      "pool-party": "Aspecto Fiesta en la piscina",
-      "infernal": "Aspecto Infernal",
-      "coven": "Aspecto Aquelarre",
-      "blood-moon": "Aspecto Luna sangrienta",
-      "nightbringer-and-dawnbringer": "Aspecto Heraldo del caos y guerrero del orden",
-      "victorious": "Aspecto Victoriosos"
+      "prestige": "Tiene un aspecto Prestigio",
+      "worlds-winner": "Tiene un aspecto de campeón del Mundial",
+      "high-noon": "Tiene un aspecto Solo ante el peligro",
+      "spirit-blossom": "Tiene un aspecto Florecer espiritual",
+      "day-job": "Tiene un aspecto Trabajo cotidiano",
+      "project": "Tiene un aspecto PROYECTO",
+      "pool-party": "Tiene un aspecto Fiesta en la piscina",
+      "infernal": "Tiene un aspecto Infernal",
+      "coven": "Tiene un aspecto Aquelarre",
+      "blood-moon": "Tiene un aspecto Luna sangrienta",
+      "nightbringer-and-dawnbringer": "Tiene un aspecto Heraldo del caos y guerrero del orden",
+      "victorious": "Tiene un aspecto Victoriosos"
     },
     "pro": {
       "worlds-final": {
@@ -288,6 +297,7 @@
     "forfeit": "Rendirse",
     "forfeitConfirm": "¿Rendirte y dejar que tu rival gane la serie?",
     "forfeitYes": "Sí, rendirme",
-    "forfeitNo": "Seguir jugando"
+    "forfeitNo": "Seguir jugando",
+    "opponentLeft": "{{name}} salió de la sala."
   }
 }

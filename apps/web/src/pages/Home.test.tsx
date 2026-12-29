@@ -45,6 +45,12 @@ const type = (label: string, value: string) =>
   fireEvent.change(screen.getByLabelText(label), { target: { value } });
 
 describe("Home", () => {
+  it("explains how to play", () => {
+    renderHome();
+    expect(screen.getByRole("heading", { name: "How to play" })).toBeTruthy();
+    expect(screen.getAllByRole("listitem")).toHaveLength(6);
+  });
+
   it("asks for a nickname before creating a lobby", () => {
     renderHome();
     fireEvent.click(screen.getByRole("button", { name: "Create lobby" }));

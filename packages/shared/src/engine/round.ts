@@ -68,6 +68,11 @@ export interface RoundState {
   readonly deadline: number | null;
   /** Champions that claimed a cell this round. A wrong guess does not use one up. */
   readonly usedChampionIds: readonly string[];
+  /**
+   * Champions guessed wrong this round. They stay playable, but the examples shown after the
+   * round leave them out. Missing from games saved before it was added.
+   */
+  readonly guessedChampionIds?: readonly string[];
   /** Number of turns played, including lost ones. */
   readonly turnCount: number;
   readonly status: RoundStatus;
@@ -148,6 +153,7 @@ export function startRound(config: RoundConfig, now: number): RoundState {
     turn: config.startingSeat,
     deadline: now + turnMs,
     usedChampionIds: [],
+    guessedChampionIds: [],
     turnCount: 0,
     status: "playing",
     winner: null,
@@ -271,7 +277,11 @@ function play(
   const colId = state.colIds[answer.cell % GRID_SIZE] as string;
 
   if (!matches(answer.championId, rowId) || !matches(answer.championId, colId)) {
-    return { ok: true, outcome: "wrong", state: passTurn(spent, now) };
+    const guessed = spent.guessedChampionIds ?? [];
+    const withGuess = guessed.includes(answer.championId)
+      ? spent
+      : { ...spent, guessedChampionIds: [...guessed, answer.championId] };
+    return { ok: true, outcome: "wrong", state: passTurn(withGuess, now) };
   }
 
   const outcome = steal ? "stolen" : "claimed";

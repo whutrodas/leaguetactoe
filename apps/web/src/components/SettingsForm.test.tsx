@@ -64,6 +64,6 @@ describe("SettingsForm", () => {
     expect((screen.getByLabelText("Series format") as HTMLSelectElement).matches(":disabled")).toBe(
       true,
     );
-    expect(screen.getByText("Only the host can change these.")).toBeTruthy();
+    expect(screen.getByText("Only the host can change these and start the game.")).toBeTruthy();
   });
 });

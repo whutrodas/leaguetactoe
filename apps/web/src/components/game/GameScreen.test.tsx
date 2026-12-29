@@ -255,6 +255,8 @@ describe("GameScreen", () => {
       }),
     );
     expect(screen.getByText("You won the series!")).toBeTruthy();
+    // The series result is the only headline once the series is over.
+    expect(screen.queryByText("You won the round!")).toBeNull();
     expect(screen.getByText("Bo wants a rematch.")).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Rematch" }));
     await waitFor(() => expect(request).toHaveBeenCalledWith("game:rematch", {}));
@@ -280,6 +282,45 @@ describe("GameScreen", () => {
     expect(request).not.toHaveBeenCalled();
     fireEvent.click(screen.getByRole("button", { name: "Yes, forfeit" }));
     await waitFor(() => expect(request).toHaveBeenCalledWith("game:forfeit", {}));
+  });
+
+  it("asks in a box in place of the button, with the focus on keeping playing", () => {
+    renderGame();
+    server("game:state", game());
+    fireEvent.click(screen.getByRole("button", { name: "Forfeit" }));
+    expect(
+      screen.getByRole("region", { name: "Give up and let your opponent win the series?" }),
+    ).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Forfeit" })).toBeNull();
+    expect(document.activeElement?.textContent).toBe("Keep playing");
+    fireEvent.click(screen.getByRole("button", { name: "Keep playing" }));
+    expect(screen.getByRole("button", { name: "Forfeit" })).toBeTruthy();
+    expect(request).not.toHaveBeenCalled();
+  });
+
+  it("says when the opponent left after the series, and offers no rematch", () => {
+    const view = renderGame();
+    server(
+      "game:state",
+      game({
+        series: { status: "finished", winner: 0, endedBy: "score", wins: [2, 0] },
+        round: { status: "won", winner: 0, deadline: null },
+      }),
+    );
+    expect(screen.getByRole("button", { name: "Rematch" })).toBeTruthy();
+    const alone = { ...lobby(), status: "finished" as const, players: lobby().players.slice(0, 1) };
+    view.rerender(
+      <I18nextProvider i18n={i18n}>
+        <MemoryRouter>
+          <GameScreen lobby={alone} />
+        </MemoryRouter>
+      </I18nextProvider>,
+    );
+    expect(screen.getByText("Bo left the lobby.")).toBeTruthy();
+    // The name stays on the card, faded.
+    expect((screen.getByText("Bo").parentElement as HTMLElement).className).toContain("gone");
+    expect(screen.queryByRole("button", { name: "Rematch" })).toBeNull();
+    expect(screen.getByRole("button", { name: "Back to home" })).toBeTruthy();
   });
 
   it("answers a draw offer", async () => {

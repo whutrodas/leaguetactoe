@@ -23,7 +23,18 @@
     "inLobby": "{{code}} odasındasın. Başka bir oda oluşturmak veya katılmak için önce ayrıl.",
     "backToLobby": "Odaya dön",
     "leave": "Odadan ayrıl",
-    "leaving": "Ayrılınıyor…"
+    "leaving": "Ayrılınıyor…",
+    "howTo": {
+      "title": "Nasıl oynanır",
+      "steps": {
+        "s1": "Bir oda oluştur ve arkadaşına bağlantıyı, kodu ya da QR kodunu gönder.",
+        "s2": "Sıra sendeyken bir kare seç ve hem satırına hem sütununa uyan bir şampiyonun adını ver.",
+        "s3": "Doğru cevap kareyi alır. Yanlış cevap ya da sürenin bitmesi sırayı karşıya geçirir.",
+        "s4": "Her şampiyon bir turda yalnızca bir kare alabilir. Turu kazanmak için üçünü yan yana getir.",
+        "s5": "Tek tur ya da 3 veya 5 maçlık seri oyna.",
+        "s6": "Çalma açıksa rakibinin bir karesini de alabilirsin, turda en fazla 3 kez."
+      }
+    }
   },
   "lobby": {
     "title": "Oda {{code}}",
@@ -47,9 +58,7 @@
     "waitingOpponent": "Rakip bekleniyor…",
     "start": "Oyunu başlat",
     "starting": "Başlatılıyor…",
-    "startNeedsOpponent": "Başlamak için bir rakip gerekli.",
-    "startNeedsConnected": "Başlamak için iki oyuncunun da bağlı olması gerekir.",
-    "hostStarts": "Oyunu kurucu başlatacak."
+    "startNeedsConnected": "Başlamak için iki oyuncunun da bağlı olması gerekir."
   },
   "notFound": {
     "title": "Sayfa bulunamadı",
@@ -113,7 +122,7 @@
   },
   "settings": {
     "title": "Oyun ayarları",
-    "readOnly": "Bunları yalnızca kurucu değiştirebilir.",
+    "readOnly": "Bunları yalnızca kurucu değiştirebilir ve oyunu başlatabilir.",
     "turnSeconds": "Tur başına süre",
     "seconds": "{{count}} sn",
     "steals": "Çalma",
@@ -190,18 +199,18 @@
       "revive": "Diriltebilir"
     },
     "skin": {
-      "prestige": "Prestij görünümü",
-      "worlds-winner": "Dünya Finalleri şampiyonu görünümü",
-      "high-noon": "Vahşi Batılı görünümü",
-      "spirit-blossom": "Ruh Çiçeği görünümü",
-      "day-job": "Meslek görünümü",
-      "project": "KOD ADI görünümü",
-      "pool-party": "Havuz Partisi görünümü",
-      "infernal": "Zebani görünümü",
-      "coven": "Cadılar Meclisi görünümü",
-      "blood-moon": "Kanlı Ay görünümü",
-      "nightbringer-and-dawnbringer": "Gecegetiren ve Şafakgetiren görünümü",
-      "victorious": "Şanlı görünümü"
+      "prestige": "Prestij görünümüne sahip",
+      "worlds-winner": "Dünya Finalleri şampiyonu görünümüne sahip",
+      "high-noon": "Vahşi Batılı görünümüne sahip",
+      "spirit-blossom": "Ruh Çiçeği görünümüne sahip",
+      "day-job": "Meslek görünümüne sahip",
+      "project": "KOD ADI görünümüne sahip",
+      "pool-party": "Havuz Partisi görünümüne sahip",
+      "infernal": "Zebani görünümüne sahip",
+      "coven": "Cadılar Meclisi görünümüne sahip",
+      "blood-moon": "Kanlı Ay görünümüne sahip",
+      "nightbringer-and-dawnbringer": "Gecegetiren ve Şafakgetiren görünümüne sahip",
+      "victorious": "Şanlı görünümüne sahip"
     },
     "pro": {
       "worlds-final": {
@@ -288,6 +297,7 @@
     "forfeit": "Pes et",
     "forfeitConfirm": "Pes edip rakibinin seriyi kazanmasına izin vermek istiyor musun?",
     "forfeitYes": "Evet, pes et",
-    "forfeitNo": "Oynamaya devam et"
+    "forfeitNo": "Oynamaya devam et",
+    "opponentLeft": "{{name}} odadan ayrıldı."
   }
 }
