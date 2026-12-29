@@ -1,0 +1,19 @@
+name: Temporary icon host check
+on:
+  push:
+    branches: [tmp/check-icon-hosts]
+permissions:
+  contents: read
+jobs:
+  icons:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run fetch:icons -w @leaguetactoe/data
+      - run: git status --porcelain
