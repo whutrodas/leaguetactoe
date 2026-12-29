@@ -583,7 +583,7 @@ button.copy.done {
 .home-info {
   display: grid;
   gap: 1.5rem;
-  align-content: start;
+  align-content: stretch;
   width: 100%;
 }
 
@@ -591,14 +591,14 @@ button.copy.done {
 @media (min-width: 900px) {
   .home-page {
     grid-template-columns: 28rem minmax(0, 32rem);
-    align-items: start;
+    /* Both cards as tall as the taller one, like the lobby's two cards. */
+    align-items: stretch;
     width: auto;
   }
 }
 
 /* Descriptive texts are justified, with hyphens so short lines don't get wide gaps. */
 .home .tagline,
-.home-info p,
 .steps li,
 .settings .hint,
 .footer p {
@@ -608,10 +608,6 @@ button.copy.done {
 
 .home-info .card {
   width: 100%;
-}
-
-.home-info p {
-  margin: 0;
 }
 
 .steps {

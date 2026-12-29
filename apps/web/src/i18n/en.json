@@ -24,10 +24,6 @@
     "backToLobby": "Back to the lobby",
     "leave": "Leave lobby",
     "leaving": "Leaving…",
-    "about": {
-      "title": "What is League Tac Toe?",
-      "body": "A League of Legends themed tic-tac-toe. Every row and every column is a category, and you claim a square by naming a champion that fits both of its categories. Get three in a row to win."
-    },
     "howTo": {
       "title": "How to play",
       "steps": {

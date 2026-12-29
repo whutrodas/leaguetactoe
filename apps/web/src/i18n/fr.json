@@ -24,10 +24,6 @@
     "backToLobby": "Retour au salon",
     "leave": "Quitter le salon",
     "leaving": "Départ…",
-    "about": {
-      "title": "Qu'est-ce que League Tac Toe ?",
-      "body": "Un morpion aux couleurs de League of Legends. Chaque ligne et chaque colonne est une catégorie, et vous prenez une case en citant un champion qui correspond à ses deux catégories. Alignez-en trois pour gagner."
-    },
     "howTo": {
       "title": "Comment jouer",
       "steps": {

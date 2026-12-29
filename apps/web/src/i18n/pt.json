@@ -24,10 +24,6 @@
     "backToLobby": "Voltar à sala",
     "leave": "Sair da sala",
     "leaving": "Saindo…",
-    "about": {
-      "title": "O que é League Tac Toe?",
-      "body": "Um jogo da velha com o tema de League of Legends. Cada linha e cada coluna é uma categoria, e você conquista uma casa dizendo um campeão que se encaixe nas duas categorias dela. Faça três em linha para vencer."
-    },
     "howTo": {
       "title": "Como jogar",
       "steps": {

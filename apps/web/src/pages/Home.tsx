@@ -169,10 +169,6 @@ export function Home() {
 
       <div className="home-info">
         <section className="card">
-          <h2>{t("home.about.title")}</h2>
-          <p>{t("home.about.body")}</p>
-        </section>
-        <section className="card">
           <h2>{t("home.howTo.title")}</h2>
           <ol className="steps">
             {HOW_TO_STEPS.map((step) => (

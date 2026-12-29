@@ -24,10 +24,6 @@
     "backToLobby": "Volver a la sala",
     "leave": "Salir de la sala",
     "leaving": "Saliendo…",
-    "about": {
-      "title": "¿Qué es League Tac Toe?",
-      "body": "Un tres en raya con temática de League of Legends. Cada fila y cada columna es una categoría, y conquistas una casilla nombrando un campeón que cumpla sus dos categorías. Haz tres en raya para ganar."
-    },
     "howTo": {
       "title": "Cómo jugar",
       "steps": {

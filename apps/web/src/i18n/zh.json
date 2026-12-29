@@ -24,10 +24,6 @@
     "backToLobby": "返回房间",
     "leave": "离开房间",
     "leaving": "离开中…",
-    "about": {
-      "title": "什么是 League Tac Toe？",
-      "body": "一款以英雄联盟为主题的井字棋。每一行和每一列都是一个类别，说出同时符合某格两个类别的英雄即可占领该格。连成三格即可获胜。"
-    },
     "howTo": {
       "title": "玩法",
       "steps": {

@@ -24,10 +24,6 @@
     "backToLobby": "Odaya dön",
     "leave": "Odadan ayrıl",
     "leaving": "Ayrılınıyor…",
-    "about": {
-      "title": "League Tac Toe nedir?",
-      "body": "League of Legends temalı bir XOX oyunu. Her satır ve her sütun bir kategoridir; bir kareyi, iki kategorisine de uyan bir şampiyonun adını vererek alırsın. Kazanmak için üçünü yan yana getir."
-    },
     "howTo": {
       "title": "Nasıl oynanır",
       "steps": {
