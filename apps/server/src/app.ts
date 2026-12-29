@@ -112,7 +112,10 @@ export function createApp(config: ServerConfig, options: AppOptions = {}): App {
     scheduler: options.scheduler,
     onLobbyChanged: (code) => {
       const changed = store.get(code);
-      if (changed) lobby.broadcastState(changed);
+      if (!changed) return;
+      lobby.broadcastState(changed);
+      // A player who left during the last round is gone as soon as the series ends.
+      lobby.dropAwayAfterGame(code);
     },
     onChanged: markChanged,
   });

@@ -285,7 +285,8 @@ button.theme-toggle {
   gap: 1.5rem;
   width: min(56rem, 100%);
   grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
-  align-items: start;
+  /* Both cards as tall as the taller one, so their edges line up. */
+  align-items: stretch;
 }
 
 .lobby .card,
@@ -340,8 +341,42 @@ button.copy {
 }
 
 .copy-row input:focus-visible,
-button.copy:focus-visible {
+.copy-row button:focus-visible {
   outline: none;
+}
+
+/* Join: filled gold, the same action color as Create lobby, joined to the code field. */
+.copy-row > button.join-button {
+  flex: none;
+  padding: 0 1.25rem;
+  border: 0;
+  border-left: 1px solid;
+  border-left-color: inherit;
+  border-radius: 0;
+  background: var(--gold);
+  color: var(--bg);
+  font-weight: 700;
+}
+
+.copy-row > button.join-button:hover:not(:disabled) {
+  background: var(--gold-bright);
+}
+
+/* A link that does what a button does (going back home), so it looks like one. */
+a.button-link {
+  display: block;
+  margin-top: 1rem;
+  padding: 0.6rem 1.25rem;
+  border: 1px solid var(--gold);
+  border-radius: var(--radius-control);
+  color: var(--gold-bright);
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+}
+
+a.button-link:hover {
+  background: color-mix(in srgb, var(--gold) 14%, var(--bg-raised));
 }
 
 button.copy.done {
@@ -378,12 +413,27 @@ button.copy.done {
   letter-spacing: 0.3em;
 }
 
-.qr {
-  display: block;
+/* Gold modules on the page's darkest color, with a quiet zone of about four modules all round,
+   which scanners need to find the code. */
+.qr-frame {
+  width: fit-content;
   margin: 1rem auto 0;
-  padding: 0.5rem;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
   border-radius: var(--radius-control);
-  background: #fff;
+  background: var(--bg);
+}
+
+.qr {
+  width: 150px;
+  height: 150px;
+  background: var(--gold);
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+  mask-size: contain;
 }
 
 .slots {
@@ -505,6 +555,60 @@ button.copy.done {
   stroke: var(--gold-bright);
 }
 
+/* The start card, with what the game is and how to play it underneath. */
+.home-page {
+  display: grid;
+  gap: 1.5rem;
+  justify-items: center;
+  width: min(56rem, 100%);
+}
+
+.home-info {
+  display: grid;
+  gap: 1.5rem;
+  width: 100%;
+  grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+}
+
+.home-info .card {
+  width: 100%;
+}
+
+.home-info p {
+  margin: 0;
+}
+
+.steps {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+/* Each step behind its number in a gold ring, like the board's marks. */
+.steps li {
+  display: grid;
+  grid-template-columns: 1.75rem 1fr;
+  gap: 0.6rem;
+  align-items: start;
+  counter-increment: step;
+}
+
+.steps li::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 1.5px solid var(--gold);
+  border-radius: 50%;
+  color: var(--gold);
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+}
+
 .home h1 {
   font-size: 2rem;
   text-align: center;
@@ -595,6 +699,39 @@ input[type="checkbox"]:disabled {
   border-radius: var(--radius-control);
 }
 
+/* The guest sees the host's settings locked: a lock note, and greyed controls that don't light up
+   in gold, so they don't look like something to click. */
+.hint.locked {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0;
+}
+
+.hint.locked svg {
+  flex: none;
+}
+
+.settings:disabled select,
+.settings:disabled .check {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.settings:disabled input[type="checkbox"] {
+  opacity: 1;
+}
+
+.settings:disabled input[type="checkbox"]:checked {
+  border-color: var(--text);
+  background: var(--text);
+}
+
+.settings:disabled .check.family:has(input:checked) {
+  border-color: var(--border);
+  background: transparent;
+}
+
 .settings legend {
   padding: 0 0.5rem;
   color: var(--gold);
@@ -639,12 +776,10 @@ button.link {
 }
 
 /* Forfeit: an outlined button in the opponent's red, so it is easy to find but not the main action. */
-.game-side > button.link {
+.game-side > button.forfeit {
   min-width: 10rem;
   padding: 0.65rem 1.4rem;
   border: 1.5px solid var(--danger);
-  /* Square, like the board and the result panel's buttons. */
-  border-radius: 0;
   transition:
     background-color 0.15s ease,
     color 0.15s ease;
@@ -655,8 +790,8 @@ button.link {
 }
 
 /* On hover it fills in red, so it is clear what the click does. */
-.game-side > button.link:hover:not(:disabled),
-.game-side > button.link:focus-visible {
+.game-side > button.forfeit:hover:not(:disabled),
+.game-side > button.forfeit:focus-visible {
   background: var(--danger);
   color: var(--bg);
 }
@@ -736,7 +871,7 @@ button.link {
   }
 
   /* In the narrow column a centered Forfeit button floats away from the text above it. */
-  .game-side > button.link {
+  .game-side > button.forfeit {
     justify-self: start;
   }
 }
@@ -756,6 +891,7 @@ button.link {
 
 .match-mid .format {
   color: var(--text);
+  line-height: 1;
   font-size: 0.75rem;
   font-weight: 600;
 }
@@ -788,14 +924,20 @@ button.link {
   grid-area: avatar;
   display: grid;
   place-items: center;
-  width: 2.9rem;
-  height: 2.9rem;
+  /* As big as the turn timer between the two players. */
+  width: 4.5rem;
+  height: 4.5rem;
   border: 2px solid var(--gold);
   border-radius: 50%;
   background: color-mix(in srgb, var(--side) 30%, var(--bg-raised));
   color: var(--gold-bright);
   font-family: var(--font-display);
-  font-size: 1.25rem;
+  font-size: 1.75rem;
+}
+
+/* A player who left after the series. */
+.player.gone {
+  opacity: 0.45;
 }
 
 .player.active .avatar {
@@ -872,15 +1014,37 @@ button.link {
   font-variant-numeric: tabular-nums;
 }
 
+/* Whose turn it is shows in that player's color three times over: the label, the timer ring and
+   the board's frame. Blue is the viewer, red the opponent. */
+.game.turn-mine {
+  --turn: var(--blue);
+}
+
+.game.turn-theirs {
+  --turn: var(--danger);
+}
+
 .turn-label {
+  justify-self: center;
   margin: 0;
-  color: var(--text);
+  padding: 0.3rem 1.1rem;
+  border: 1.5px solid var(--turn, var(--border));
+  border-radius: var(--radius-control);
+  background: color-mix(in srgb, var(--turn, var(--border)) 14%, var(--bg-raised));
+  color: var(--turn, var(--text));
   font-weight: 700;
   text-align: center;
 }
 
-.turn-label.mine {
-  color: var(--blue);
+.game.turn-mine .board,
+.game.turn-theirs .board {
+  border-color: var(--turn);
+  box-shadow:
+    0 0 0 2px var(--turn),
+    0 0 28px color-mix(in srgb, var(--turn) 40%, transparent);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -940,6 +1104,12 @@ button.link {
   line-height: 1.15;
   text-align: center;
   overflow-wrap: anywhere;
+}
+
+/* The label always keeps room for two lines, so the icons in a row of headers line up whether
+   their labels take one line or two. */
+.board-head-name {
+  min-height: 2lh;
 }
 
 /* A square tile in the category's color: teal for attributes, gold for lore, violet for skins. */
@@ -1230,16 +1400,9 @@ button.link {
   color: var(--gold);
 }
 
-.draw,
-.forfeit {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-/* Square corners like the board, with the actions stacked at full width. */
-.result {
+/* The result and a draw offer are square panels like the board, with full-width actions. */
+.result,
+.panel {
   --tone: var(--gold);
   display: grid;
   gap: 0.75rem;
@@ -1257,12 +1420,12 @@ button.link {
 }
 
 .result,
-.draw p,
-.forfeit p {
+.panel {
   width: 100%;
 }
 
-.result h2 {
+.result h2,
+.panel h2 {
   width: 100%;
   margin: 0;
   color: var(--tone);
@@ -1276,10 +1439,59 @@ button.link {
   margin: 0;
 }
 
-.result button {
+.result button,
+.panel-actions button {
   width: 100%;
   margin: 0;
   border-radius: 0;
+}
+
+/* Two answers side by side, the same size. */
+.panel-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+button.danger {
+  border-color: var(--danger);
+  background: var(--danger);
+  color: var(--bg);
+  font-weight: 700;
+}
+
+button.danger:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--danger) 80%, var(--gold-bright));
+}
+
+/* A box over the dimmed page, for a question that must be answered before going on. */
+.modal-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgb(0 0 0 / 0.6);
+}
+
+.modal {
+  display: grid;
+  gap: 1rem;
+  width: min(26rem, 100%);
+  padding: 1.25rem;
+  border: 1px solid var(--danger);
+  background: var(--bg-raised);
+  box-shadow: 0 8px 32px rgb(0 0 0 / 0.45);
+}
+
+.modal h2 {
+  margin: 0;
+  color: var(--gold-bright);
+  font-family: var(--font-body);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.35;
 }
 
 @media (max-width: 480px) {
@@ -1299,9 +1511,9 @@ button.link {
   }
 
   .avatar {
-    width: 2.3rem;
-    height: 2.3rem;
-    font-size: 1rem;
+    width: 3.6rem;
+    height: 3.6rem;
+    font-size: 1.35rem;
   }
 
   .player-name {

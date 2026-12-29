@@ -23,7 +23,21 @@
     "inLobby": "{{code}} odasındasın. Başka bir oda oluşturmak veya katılmak için önce ayrıl.",
     "backToLobby": "Odaya dön",
     "leave": "Odadan ayrıl",
-    "leaving": "Ayrılınıyor…"
+    "leaving": "Ayrılınıyor…",
+    "about": {
+      "title": "League Tac Toe nedir?",
+      "body": "League of Legends hayranları için bir XOX bilgi oyunu. Her kare bir satır ile bir sütunun kesiştiği yerdedir; bir sınıf, bir bölge, bir kostüm serisi ya da bir profesyonel oyuncunun imza şampiyonları gibi. İkisine de uyan bir şampiyonun adını vererek kareyi al. Arkadaşınla tarayıcıda oyna; hesap ya da indirme gerekmez."
+    },
+    "howTo": {
+      "title": "Nasıl oynanır",
+      "steps": {
+        "s1": "Bir oda oluştur ve arkadaşına bağlantıyı, kodu ya da QR kodunu gönder.",
+        "s2": "Sıra sendeyken bir kare seç ve hem satırına hem sütununa uyan bir şampiyonun adını ver.",
+        "s3": "Doğru cevap kareyi alır. Yanlış cevap ya da sürenin bitmesi sırayı karşıya geçirir.",
+        "s4": "Her şampiyon bir turda yalnızca bir kare alabilir. Turu kazanmak için üçünü yan yana getir.",
+        "s5": "Tek tur ya da 3 veya 5 maçlık seri oyna. Çalma açıksa rakibinin bir karesini alabilirsin."
+      }
+    }
   },
   "lobby": {
     "title": "Oda {{code}}",
@@ -47,9 +61,7 @@
     "waitingOpponent": "Rakip bekleniyor…",
     "start": "Oyunu başlat",
     "starting": "Başlatılıyor…",
-    "startNeedsOpponent": "Başlamak için bir rakip gerekli.",
-    "startNeedsConnected": "Başlamak için iki oyuncunun da bağlı olması gerekir.",
-    "hostStarts": "Oyunu kurucu başlatacak."
+    "startNeedsConnected": "Başlamak için iki oyuncunun da bağlı olması gerekir."
   },
   "notFound": {
     "title": "Sayfa bulunamadı",
@@ -113,7 +125,7 @@
   },
   "settings": {
     "title": "Oyun ayarları",
-    "readOnly": "Bunları yalnızca kurucu değiştirebilir.",
+    "readOnly": "Bunları yalnızca kurucu değiştirebilir ve oyunu başlatabilir.",
     "turnSeconds": "Tur başına süre",
     "seconds": "{{count}} sn",
     "steals": "Çalma",
@@ -288,6 +300,7 @@
     "forfeit": "Pes et",
     "forfeitConfirm": "Pes edip rakibinin seriyi kazanmasına izin vermek istiyor musun?",
     "forfeitYes": "Evet, pes et",
-    "forfeitNo": "Oynamaya devam et"
+    "forfeitNo": "Oynamaya devam et",
+    "opponentLeft": "{{name}} odadan ayrıldı."
   }
 }

@@ -23,7 +23,21 @@
     "inLobby": "You're in lobby {{code}}. Leave it to create or join another one.",
     "backToLobby": "Back to the lobby",
     "leave": "Leave lobby",
-    "leaving": "Leaving…"
+    "leaving": "Leaving…",
+    "about": {
+      "title": "What is League Tac Toe?",
+      "body": "A tic-tac-toe trivia game for League of Legends fans. Each square sits where a row and a column meet, like a class, a region, a skin line or a pro player's signature picks. Claim it by naming a champion that fits both. Play a friend in your browser, with no account or download."
+    },
+    "howTo": {
+      "title": "How to play",
+      "steps": {
+        "s1": "Create a lobby and send your friend the link, the code or the QR code.",
+        "s2": "On your turn, pick a square and name a champion that fits both its row and its column.",
+        "s3": "A right answer claims the square. A wrong answer, or running out of time, passes the turn.",
+        "s4": "Each champion can claim only one square per round. Get three in a row to win the round.",
+        "s5": "Play one round or a best of 3 or 5. With steals on, you can take a square from your opponent."
+      }
+    }
   },
   "lobby": {
     "title": "Lobby {{code}}",
@@ -47,9 +61,7 @@
     "waitingOpponent": "Waiting for an opponent…",
     "start": "Start game",
     "starting": "Starting…",
-    "startNeedsOpponent": "You need an opponent to start.",
-    "startNeedsConnected": "Both players must be connected to start.",
-    "hostStarts": "The host will start the game."
+    "startNeedsConnected": "Both players must be connected to start."
   },
   "notFound": {
     "title": "Page not found",
@@ -113,7 +125,7 @@
   },
   "settings": {
     "title": "Game settings",
-    "readOnly": "Only the host can change these.",
+    "readOnly": "Only the host can change these and start the game.",
     "turnSeconds": "Time per turn",
     "seconds": "{{count}} s",
     "steals": "Steals",
@@ -288,6 +300,7 @@
     "forfeit": "Forfeit",
     "forfeitConfirm": "Give up and let your opponent win the series?",
     "forfeitYes": "Yes, forfeit",
-    "forfeitNo": "Keep playing"
+    "forfeitNo": "Keep playing",
+    "opponentLeft": "{{name}} left the lobby."
   }
 }

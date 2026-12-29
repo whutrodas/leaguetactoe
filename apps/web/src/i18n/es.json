@@ -23,7 +23,21 @@
     "inLobby": "Estás en la sala {{code}}. Sal de ella para crear o unirte a otra.",
     "backToLobby": "Volver a la sala",
     "leave": "Salir de la sala",
-    "leaving": "Saliendo…"
+    "leaving": "Saliendo…",
+    "about": {
+      "title": "¿Qué es League Tac Toe?",
+      "body": "Un tres en raya de preguntas para fans de League of Legends. Cada casilla está donde se cruzan una fila y una columna, como una clase, una región, una línea de aspectos o los campeones insignia de un jugador profesional. Conquístala nombrando un campeón que cumpla las dos. Juega contra un amigo en el navegador, sin cuenta ni descargas."
+    },
+    "howTo": {
+      "title": "Cómo jugar",
+      "steps": {
+        "s1": "Crea una sala y envía a tu amigo el enlace, el código o el código QR.",
+        "s2": "En tu turno, elige una casilla y nombra un campeón que cumpla su fila y su columna.",
+        "s3": "Una respuesta correcta conquista la casilla. Una incorrecta, o quedarte sin tiempo, pasa el turno.",
+        "s4": "Cada campeón solo puede conquistar una casilla por ronda. Haz tres en raya para ganar la ronda.",
+        "s5": "Juega una ronda o al mejor de 3 o de 5. Con los robos activados, puedes quitarle una casilla a tu rival."
+      }
+    }
   },
   "lobby": {
     "title": "Sala {{code}}",
@@ -47,9 +61,7 @@
     "waitingOpponent": "Esperando a un rival…",
     "start": "Empezar partida",
     "starting": "Empezando…",
-    "startNeedsOpponent": "Necesitas un rival para empezar.",
-    "startNeedsConnected": "Ambos jugadores deben estar conectados para empezar.",
-    "hostStarts": "El anfitrión empezará la partida."
+    "startNeedsConnected": "Ambos jugadores deben estar conectados para empezar."
   },
   "notFound": {
     "title": "Página no encontrada",
@@ -113,7 +125,7 @@
   },
   "settings": {
     "title": "Ajustes de la partida",
-    "readOnly": "Solo el anfitrión puede cambiarlos.",
+    "readOnly": "Solo el anfitrión puede cambiar esto e iniciar la partida.",
     "turnSeconds": "Tiempo por turno",
     "seconds": "{{count}} s",
     "steals": "Robos",
@@ -288,6 +300,7 @@
     "forfeit": "Rendirse",
     "forfeitConfirm": "¿Rendirte y dejar que tu rival gane la serie?",
     "forfeitYes": "Sí, rendirme",
-    "forfeitNo": "Seguir jugando"
+    "forfeitNo": "Seguir jugando",
+    "opponentLeft": "{{name}} salió de la sala."
   }
 }

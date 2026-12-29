@@ -660,7 +660,7 @@ describe("round end, forfeit and rematch", () => {
     expect(t.states.host.at(-1)?.series).toMatchObject({ winner: 0, forfeitedBy: 1 });
   });
 
-  it("closes a finished lobby once a host who left mid-game is gone for good", async () => {
+  it("closes the lobby as soon as the series ends when the host left in its last round", async () => {
     const t = await table();
     const closed = record<{ reason: string }>(t.guest, "lobby:closed");
     await start(t);
@@ -678,16 +678,30 @@ describe("round end, forfeit and rematch", () => {
       if (cell < 2) await miss();
     }
     expect(game.series).toMatchObject({ status: "finished", endedBy: "score", winner: 1 });
-    expect(app.store.get(t.code)?.status).toBe("finished");
-
-    app.sweep();
-    expect(app.store.get(t.code)?.players).toHaveLength(2);
-
-    time += RECONNECT_GRACE_MS;
-    app.sweep();
     await new Promise((r) => setTimeout(r, 20));
     expect(app.store.get(t.code)).toBeUndefined();
     expect(closed).toEqual([{ reason: "host-left" }]);
+  });
+
+  it("frees the seat at once when the guest drops after the series", async () => {
+    const t = await table();
+    await start(t);
+    await winRound(t);
+    expect(app.store.get(t.code)?.status).toBe("finished");
+    const hostSees = next<LobbyState>(t.host, "lobby:state");
+    t.guest.disconnect();
+    expect((await hostSees).players.map((p) => p.name)).toEqual(["Ana"]);
+    expect(app.store.get(t.code)?.players).toHaveLength(1);
+  });
+
+  it("closes the lobby at once when the host drops after the series", async () => {
+    const t = await table();
+    await start(t);
+    await winRound(t);
+    const closed = next<{ reason: string }>(t.guest, "lobby:closed");
+    t.host.disconnect();
+    expect(await closed).toEqual({ reason: "host-left" });
+    expect(app.store.get(t.code)).toBeUndefined();
   });
 
   it("lets a player who left undo it with session:resume before the grace ends", async () => {

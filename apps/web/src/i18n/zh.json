@@ -23,7 +23,21 @@
     "inLobby": "你已在房间 {{code}} 中。请先离开，再创建或加入其他房间。",
     "backToLobby": "返回房间",
     "leave": "离开房间",
-    "leaving": "离开中…"
+    "leaving": "离开中…",
+    "about": {
+      "title": "什么是 League Tac Toe？",
+      "body": "一款为英雄联盟玩家打造的井字棋问答游戏。每个格子位于一行和一列的交汇处，比如职业、地区、皮肤系列或职业选手的招牌英雄。说出同时符合两者的英雄即可占领该格。无需账号或下载，在浏览器里就能和朋友对战。"
+    },
+    "howTo": {
+      "title": "玩法",
+      "steps": {
+        "s1": "创建房间，把链接、房间码或二维码发给你的朋友。",
+        "s2": "轮到你时，选择一个格子，说出同时符合该行和该列的英雄。",
+        "s3": "答对即可占领该格。答错或超时则轮到对方。",
+        "s4": "每个英雄每回合只能占领一个格子。连成三格即可赢得本回合。",
+        "s5": "可以只玩一回合，也可以三局两胜或五局三胜。开启抢夺后，你可以夺走对手的格子。"
+      }
+    }
   },
   "lobby": {
     "title": "房间 {{code}}",
@@ -47,9 +61,7 @@
     "waitingOpponent": "等待对手…",
     "start": "开始游戏",
     "starting": "开始中…",
-    "startNeedsOpponent": "需要有对手才能开始。",
-    "startNeedsConnected": "两位玩家都在线才能开始。",
-    "hostStarts": "房主将开始游戏。"
+    "startNeedsConnected": "两位玩家都在线才能开始。"
   },
   "notFound": {
     "title": "找不到页面",
@@ -113,7 +125,7 @@
   },
   "settings": {
     "title": "游戏设置",
-    "readOnly": "只有房主可以修改。",
+    "readOnly": "只有房主可以更改设置并开始游戏。",
     "turnSeconds": "每回合时间",
     "seconds": "{{count}} 秒",
     "steals": "抢夺",
@@ -288,6 +300,7 @@
     "forfeit": "认输",
     "forfeitConfirm": "确定放弃，让对手赢得系列赛吗？",
     "forfeitYes": "是的，认输",
-    "forfeitNo": "继续游戏"
+    "forfeitNo": "继续游戏",
+    "opponentLeft": "{{name}} 离开了房间。"
   }
 }

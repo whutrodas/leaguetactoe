@@ -85,7 +85,7 @@ describe("waiting room as host", () => {
     expect((screen.getByLabelText("Lobby link") as HTMLInputElement).value).toBe(
       `${window.location.origin}/l/ABC234`,
     );
-    expect(await screen.findByAltText("QR code for the lobby link")).toBeTruthy();
+    expect(await screen.findByRole("img", { name: "QR code for the lobby link" })).toBeTruthy();
   });
 
   it("copies the link", async () => {
@@ -104,6 +104,8 @@ describe("waiting room as host", () => {
     expect(screen.getByText("Waiting for an opponent…")).toBeTruthy();
     const start = screen.getByRole("button", { name: "Start game" }) as HTMLButtonElement;
     expect(start.disabled).toBe(true);
+    // The empty seat already says it: no second "you need an opponent" line.
+    expect(screen.queryByText(/need an opponent/)).toBeNull();
 
     server("lobby:state", withGuest);
     expect(screen.getByText("Bo")).toBeTruthy();
@@ -220,7 +222,7 @@ describe("waiting room as guest", () => {
       true,
     );
     expect(screen.queryByRole("button", { name: "Start game" })).toBeNull();
-    expect(screen.getByText("The host will start the game.")).toBeTruthy();
+    expect(screen.getByText("Only the host can change these and start the game.")).toBeTruthy();
   });
 });
 
@@ -269,7 +271,7 @@ describe("opening a lobby link", () => {
     // The server announces the lobby before it answers the join.
     server("lobby:state", withGuest);
     expect(screen.queryByRole("button", { name: "Start game" })).toBeNull();
-    expect(screen.getByText("The host will start the game.")).toBeTruthy();
+    expect(screen.getByText("Only the host can change these and start the game.")).toBeTruthy();
   });
 
   it("takes back a seat saved for another lobby, which must be left first", async () => {

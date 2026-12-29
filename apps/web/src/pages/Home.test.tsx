@@ -45,6 +45,13 @@ const type = (label: string, value: string) =>
   fireEvent.change(screen.getByLabelText(label), { target: { value } });
 
 describe("Home", () => {
+  it("explains what the game is and how to play it", () => {
+    renderHome();
+    expect(screen.getByRole("heading", { name: "What is League Tac Toe?" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "How to play" })).toBeTruthy();
+    expect(screen.getAllByRole("listitem")).toHaveLength(5);
+  });
+
   it("asks for a nickname before creating a lobby", () => {
     renderHome();
     fireEvent.click(screen.getByRole("button", { name: "Create lobby" }));

@@ -61,13 +61,10 @@ export function WaitingRoom({ lobby, seat }: { lobby: LobbyState; seat: number |
     void navigate("/");
   };
 
-  const startHint = !isHost
-    ? t("lobby.hostStarts")
-    : lobby.players.length < 2
-      ? t("lobby.startNeedsOpponent")
-      : !everyoneHere
-        ? t("lobby.startNeedsConnected")
-        : null;
+  // An empty seat already says "Waiting for an opponent", and the guest's settings say that only
+  // the host starts, so the only hint left is for a player who dropped.
+  const startHint =
+    isHost && lobby.players.length === 2 && !everyoneHere ? t("lobby.startNeedsConnected") : null;
 
   // Left: the lobby, its players and the invite. Right: the settings and the start button.
   return (

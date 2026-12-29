@@ -23,7 +23,21 @@
     "inLobby": "Vous êtes dans le salon {{code}}. Quittez-le pour en créer ou en rejoindre un autre.",
     "backToLobby": "Retour au salon",
     "leave": "Quitter le salon",
-    "leaving": "Départ…"
+    "leaving": "Départ…",
+    "about": {
+      "title": "Qu'est-ce que League Tac Toe ?",
+      "body": "Un morpion de culture générale pour les fans de League of Legends. Chaque case se trouve au croisement d'une ligne et d'une colonne, comme une classe, une région, une gamme de skins ou les champions fétiches d'un joueur pro. Prenez-la en citant un champion qui correspond aux deux. Affrontez un ami dans votre navigateur, sans compte ni téléchargement."
+    },
+    "howTo": {
+      "title": "Comment jouer",
+      "steps": {
+        "s1": "Créez un salon et envoyez à votre ami le lien, le code ou le QR code.",
+        "s2": "À votre tour, choisissez une case et citez un champion qui correspond à sa ligne et à sa colonne.",
+        "s3": "Une bonne réponse prend la case. Une mauvaise réponse, ou le temps écoulé, passe le tour.",
+        "s4": "Chaque champion ne peut prendre qu'une case par manche. Alignez-en trois pour gagner la manche.",
+        "s5": "Jouez une manche ou en 2 ou 3 manches gagnantes. Avec les vols activés, vous pouvez prendre une case à votre adversaire."
+      }
+    }
   },
   "lobby": {
     "title": "Salon {{code}}",
@@ -47,9 +61,7 @@
     "waitingOpponent": "En attente d'un adversaire…",
     "start": "Lancer la partie",
     "starting": "Lancement…",
-    "startNeedsOpponent": "Il faut un adversaire pour commencer.",
-    "startNeedsConnected": "Les deux joueurs doivent être connectés pour commencer.",
-    "hostStarts": "L'hôte lancera la partie."
+    "startNeedsConnected": "Les deux joueurs doivent être connectés pour commencer."
   },
   "notFound": {
     "title": "Page introuvable",
@@ -113,7 +125,7 @@
   },
   "settings": {
     "title": "Paramètres de la partie",
-    "readOnly": "Seul l'hôte peut les modifier.",
+    "readOnly": "Seul l'hôte peut modifier ces réglages et lancer la partie.",
     "turnSeconds": "Temps par tour",
     "seconds": "{{count}} s",
     "steals": "Vols",
@@ -288,6 +300,7 @@
     "forfeit": "Abandonner",
     "forfeitConfirm": "Abandonner et laisser votre adversaire gagner la série ?",
     "forfeitYes": "Oui, abandonner",
-    "forfeitNo": "Continuer à jouer"
+    "forfeitNo": "Continuer à jouer",
+    "opponentLeft": "{{name}} a quitté le salon."
   }
 }
