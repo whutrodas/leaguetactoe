@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render } from "@testing-library/react";
 import en from "../../i18n/en.json";
+import sources from "../../lib/officialIcons.json";
 import faces from "../../lib/proFaces.json";
 import { afterEach, describe, expect, it } from "vitest";
 import {
@@ -23,20 +24,38 @@ const labelKeys = (): string[] => {
   return keys;
 };
 
+/** The committed official icons: file name to the URL (or inlined data) the build gives it. */
+const officialFiles = Object.fromEntries(
+  Object.entries(
+    import.meta.glob<string>("../../assets/official-icons/*", {
+      eager: true,
+      query: "?url",
+      import: "default",
+    }),
+  ).map(([path, url]) => [path.replace(/^.*\//, ""), url]),
+);
+
 describe("CategoryIcon", () => {
-  it("uses the game's own icon for classes and positions", () => {
-    const { container } = render(<CategoryIcon labelKey="category.class.mage" />);
-    expect(container.querySelector("img")?.getAttribute("src")).toMatch(/role-icon-mage\.png$/);
-    expect(officialIconUrl("category.position.mid")).toMatch(/position-middle\.svg$/);
-    expect(officialIconUrl("category.position.support")).toMatch(/position-utility\.svg$/);
-    expect(officialIconUrl("category.region.demacia")).toMatch(/demacia_crest_icon\.png$/);
-    expect(officialIconUrl("category.region.ionia")).toMatch(/iona_crest_icon\.png$/);
-    expect(officialIconUrl("category.region.void")).toMatch(/void_crest_icon\.png$/);
-    expect(officialIconUrl("category.region.ixtal")).toMatch(/ixtal_crest_icon\.png$/);
-    expect(officialIconUrl("category.region.zaun")).not.toBe(
-      officialIconUrl("category.region.piltover"),
+  it("has a local copy of every official icon it lists, and no others", () => {
+    const expected = Object.entries(sources).map(
+      ([key, url]) => `${key}${url.slice(url.lastIndexOf("."))}`,
     );
-    expect(officialIconUrl("category.region.runeterra")).toMatch(/icon-runeterra\.png$/);
+    expect(Object.keys(officialFiles).sort()).toEqual(expected.sort());
+  });
+
+  it("loads no category icon from another site", () => {
+    const urls = labelKeys().flatMap((key) => officialIconUrl(key) ?? []);
+    expect(urls.length).toBeGreaterThan(50);
+    expect(urls.filter((url) => /^(https?:)?\/\//.test(url))).toEqual([]);
+  });
+
+  it("uses the game's own icon for classes, positions and regions", () => {
+    const { container } = render(<CategoryIcon labelKey="category.class.mage" />);
+    expect(container.querySelector("img")?.getAttribute("src")).toBe(
+      officialFiles["class.mage.png"],
+    );
+    expect(officialIconUrl("category.position.mid")).toBe(officialFiles["position.mid.svg"]);
+    expect(officialIconUrl("category.region.ionia")).toBe(officialFiles["region.ionia.png"]);
     expect(officialIconUrl("category.nothing.here")).toBeNull();
   });
 
@@ -81,16 +100,15 @@ describe("CategoryIcon", () => {
     );
   });
 
-  it("uses Riot's own art for the Worlds final, and the wiki's for ranges and lore", () => {
-    expect(officialIconUrl("category.pro.worlds-final")).toMatch(
-      /^https:\/\/raw\.communitydragon\.org\//,
-    );
+  it("uses an official icon for the Worlds final, the ranges and each lore race", () => {
+    const url = (key: string) => officialIconUrl(`category.${key}`);
+    expect(url("pro.worlds-final")).toBe(officialFiles["pro.worlds-final.svg"]);
+    expect(url("range.melee")).toBe(officialFiles["range.melee.png"]);
+    expect(url("range.ranged")).toBe(officialFiles["range.ranged.png"]);
     const lore = labelKeys().filter((key) => key.startsWith("category.lore."));
     const urls = lore.map((key) => officialIconUrl(key));
-    expect(urls.every((url) => url?.startsWith("https://wiki.leagueoflegends.com/"))).toBe(true);
+    expect(urls).toEqual(lore.map((key) => officialFiles[`${key.replace("category.", "")}.svg`]));
     expect(new Set(urls).size).toBe(lore.length);
-    expect(officialIconUrl("category.range.melee")).toMatch(/\/Melee_role\.png$/);
-    expect(officialIconUrl("category.range.ranged")).toMatch(/\/Ranged_role\.png$/);
   });
 
   it("gives every skin line a gold icon of its own", () => {
