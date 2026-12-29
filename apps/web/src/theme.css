@@ -299,15 +299,25 @@ button.leave {
   margin-top: 1.25rem;
 }
 
-/* The lobby link with its copy button on the right, joined into one control. */
+/* The lobby link with its copy button on the right, inside one outline. The row draws the border
+   (the same as a plain input's, also on hover), and the divider between the two follows its color. */
 .copy-row {
   display: flex;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--bg);
+  transition: border-color 0.15s ease;
+}
+
+.copy-row:hover {
+  border-color: color-mix(in srgb, var(--gold) 55%, var(--border));
 }
 
 .copy-row input {
   min-width: 0;
-  border-top-right-radius: 0;
-  border-bottom-right-radius: 0;
+  border: 0;
+  border-radius: 0;
 }
 
 button.copy {
@@ -316,9 +326,22 @@ button.copy {
   place-items: center;
   width: 2.9rem;
   padding: 0;
-  border-left: 0;
-  border-top-left-radius: 0;
-  border-bottom-left-radius: 0;
+  border: 0;
+  border-left: 1px solid;
+  border-left-color: inherit;
+  border-radius: 0;
+  background: transparent;
+}
+
+/* Focus on either half rings the whole row, in the same place as a plain input's focus ring. */
+.copy-row:has(:focus-visible) {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.copy-row input:focus-visible,
+button.copy:focus-visible {
+  outline: none;
 }
 
 button.copy.done {
