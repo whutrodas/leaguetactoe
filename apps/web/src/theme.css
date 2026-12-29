@@ -596,16 +596,15 @@ button.copy.done {
     width: auto;
   }
 
-  /* The steps spread out to fill the card, so the last one ends near the bottom of the create
-     card instead of leaving a gap. */
-  .home-info .card {
-    display: flex;
-    flex-direction: column;
+  /* On a wide screen the card is as tall as the create card, so the steps get more room: a
+     bigger gap under the title and between them, fixed so they don't drift apart when the create
+     card grows. */
+  .home-info h2 {
+    margin-bottom: 1.5rem;
   }
 
   .home-info .steps {
-    flex: 1;
-    align-content: space-between;
+    gap: 1.75rem;
   }
 }
 
@@ -632,11 +631,12 @@ button.copy.done {
 }
 
 /* Each step behind its number in a gold ring, like the board's marks. */
+/* The number sits level with the middle of its text, however many lines that takes. */
 .steps li {
   display: grid;
   grid-template-columns: 1.75rem 1fr;
   gap: 0.6rem;
-  align-items: start;
+  align-items: center;
   counter-increment: step;
 }
 
