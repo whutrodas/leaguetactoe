@@ -62,11 +62,11 @@ test("two players create a lobby, join it and play a Bo1 to a win", async ({ bro
     }
   }
 
-  // The winner sees the win; the loser sees who won.
-  await expect(winner.getByText("You won the round!")).toBeVisible();
+  // The series is over, so each side sees only the series result, not the round's.
   await expect(winner.getByText("You won the series!")).toBeVisible();
-  await expect(loser.getByText(`${winnerName} won the round.`)).toBeVisible();
   await expect(loser.getByText("You lost the series.")).toBeVisible();
+  await expect(winner.getByText("You won the round!")).toHaveCount(0);
+  await expect(loser.getByText(`${winnerName} won the round.`)).toHaveCount(0);
 
   // A series that ended on the score can be replayed.
   await expect(winner.getByRole("button", { name: "Rematch" })).toBeVisible();

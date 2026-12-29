@@ -190,18 +190,18 @@
       "revive": "Can revive"
     },
     "skin": {
-      "prestige": "Prestige skin",
-      "worlds-winner": "Worlds winner skin",
-      "high-noon": "High Noon skin",
-      "spirit-blossom": "Spirit Blossom skin",
-      "day-job": "Day Job skin",
-      "project": "PROJECT skin",
-      "pool-party": "Pool Party skin",
-      "infernal": "Infernal skin",
-      "coven": "Coven skin",
-      "blood-moon": "Blood Moon skin",
-      "nightbringer-and-dawnbringer": "Nightbringer or Dawnbringer skin",
-      "victorious": "Victorious skin"
+      "prestige": "Has a Prestige skin",
+      "worlds-winner": "Has a Worlds winner skin",
+      "high-noon": "Has a High Noon skin",
+      "spirit-blossom": "Has a Spirit Blossom skin",
+      "day-job": "Has a Day Job skin",
+      "project": "Has a PROJECT skin",
+      "pool-party": "Has a Pool Party skin",
+      "infernal": "Has an Infernal skin",
+      "coven": "Has a Coven skin",
+      "blood-moon": "Has a Blood Moon skin",
+      "nightbringer-and-dawnbringer": "Has a Nightbringer or Dawnbringer skin",
+      "victorious": "Has a Victorious skin"
     },
     "pro": {
       "worlds-final": {

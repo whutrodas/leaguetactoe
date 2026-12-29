@@ -255,6 +255,8 @@ describe("GameScreen", () => {
       }),
     );
     expect(screen.getByText("You won the series!")).toBeTruthy();
+    // The series result is the only headline once the series is over.
+    expect(screen.queryByText("You won the round!")).toBeNull();
     expect(screen.getByText("Bo wants a rematch.")).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Rematch" }));
     await waitFor(() => expect(request).toHaveBeenCalledWith("game:rematch", {}));

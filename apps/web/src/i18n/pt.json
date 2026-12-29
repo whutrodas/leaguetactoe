@@ -190,18 +190,18 @@
       "revive": "Pode reviver"
     },
     "skin": {
-      "prestige": "Skin Prestígio",
-      "worlds-winner": "Skin de campeão mundial",
-      "high-noon": "Skin Velho Oeste",
-      "spirit-blossom": "Skin Florescer Espiritual",
-      "day-job": "Skin Emprego Fixo",
-      "project": "Skin PROJETO",
-      "pool-party": "Skin Curtindo o Verão",
-      "infernal": "Skin Infernal",
-      "coven": "Skin Congregação das Bruxas",
-      "blood-moon": "Skin Lua Sangrenta",
-      "nightbringer-and-dawnbringer": "Skin Emissários da Escuridão e Emissários da Luz",
-      "victorious": "Skin Vitória"
+      "prestige": "Tem uma skin Prestígio",
+      "worlds-winner": "Tem uma skin de campeão mundial",
+      "high-noon": "Tem uma skin Velho Oeste",
+      "spirit-blossom": "Tem uma skin Florescer Espiritual",
+      "day-job": "Tem uma skin Emprego Fixo",
+      "project": "Tem uma skin PROJETO",
+      "pool-party": "Tem uma skin Curtindo o Verão",
+      "infernal": "Tem uma skin Infernal",
+      "coven": "Tem uma skin Congregação das Bruxas",
+      "blood-moon": "Tem uma skin Lua Sangrenta",
+      "nightbringer-and-dawnbringer": "Tem uma skin Emissários da Escuridão ou da Luz",
+      "victorious": "Tem uma skin Vitória"
     },
     "pro": {
       "worlds-final": {

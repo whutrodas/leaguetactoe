@@ -190,18 +190,18 @@
       "revive": "부활 가능"
     },
     "skin": {
-      "prestige": "프레스티지 스킨",
-      "worlds-winner": "월드 챔피언십 우승 스킨",
-      "high-noon": "하이 눈 스킨",
-      "spirit-blossom": "영혼의 꽃 스킨",
-      "day-job": "직업의 세계 스킨",
-      "project": "프로젝트 스킨",
-      "pool-party": "수영장 파티 스킨",
-      "infernal": "지옥 스킨",
-      "coven": "악의 여단 스킨",
-      "blood-moon": "핏빛달 스킨",
-      "nightbringer-and-dawnbringer": "어둠의 인도자와 빛의 인도자 스킨",
-      "victorious": "승리 스킨"
+      "prestige": "프레스티지 스킨 보유",
+      "worlds-winner": "월드 챔피언십 우승 스킨 보유",
+      "high-noon": "하이 눈 스킨 보유",
+      "spirit-blossom": "영혼의 꽃 스킨 보유",
+      "day-job": "직업의 세계 스킨 보유",
+      "project": "프로젝트 스킨 보유",
+      "pool-party": "수영장 파티 스킨 보유",
+      "infernal": "지옥 스킨 보유",
+      "coven": "악의 여단 스킨 보유",
+      "blood-moon": "핏빛달 스킨 보유",
+      "nightbringer-and-dawnbringer": "어둠의 인도자와 빛의 인도자 스킨 보유",
+      "victorious": "승리 스킨 보유"
     },
     "pro": {
       "worlds-final": {
