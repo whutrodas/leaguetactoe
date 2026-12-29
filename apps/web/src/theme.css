@@ -595,6 +595,18 @@ button.copy.done {
     align-items: stretch;
     width: auto;
   }
+
+  /* The steps spread out to fill the card, so the last one ends near the bottom of the create
+     card instead of leaving a gap. */
+  .home-info .card {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .home-info .steps {
+    flex: 1;
+    align-content: space-between;
+  }
 }
 
 /* Descriptive texts are justified, with hyphens so short lines don't get wide gaps. */
