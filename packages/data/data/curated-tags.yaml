@@ -9,7 +9,7 @@
 #              Universe's region first.
 #   positions: top, jungle, mid, bot or support, most common first. A lane counts when
 #              at least 10% of the champion's own games are in it, on the champion's
-#              Lolalytics page (Emerald+, ranked solo/duo, all regions). Last checked
+#              Lolalytics page (all ranks, ranked solo/duo, all regions). Last checked
 #              for every champion on patch 16.24 (2026-12-29).
 Aatrox: { regions: [runeterra, shurima], positions: [top, jungle] }
 Ahri: { regions: [ionia], positions: [mid] }
@@ -18,17 +18,17 @@ Akshan: { regions: [shurima], positions: [mid] }
 Alistar: { regions: [runeterra, noxus], positions: [support] }
 Ambessa: { regions: [noxus], positions: [top, jungle] }
 Amumu: { regions: [shurima], positions: [jungle, support] }
-Anivia: { regions: [freljord], positions: [mid, top, support] }
-Annie: { regions: [runeterra, noxus], positions: [mid] }
+Anivia: { regions: [freljord], positions: [mid, support, top] }
+Annie: { regions: [runeterra, noxus], positions: [mid, support] }
 Aphelios: { regions: [targon], positions: [bot] }
 Ashe: { regions: [freljord], positions: [bot, support] }
 AurelionSol: { regions: [runeterra, targon], positions: [mid, bot] }
 Aurora: { regions: [freljord], positions: [mid, top] }
-Azir: { regions: [shurima], positions: [mid, top] }
+Azir: { regions: [shurima], positions: [mid] }
 Bard: { regions: [runeterra], positions: [support] }
 Belveth: { regions: [void], positions: [jungle] }
 Blitzcrank: { regions: [zaun], positions: [support] }
-Brand: { regions: [runeterra, freljord], positions: [support, mid, bot] }
+Brand: { regions: [runeterra, freljord], positions: [support, mid] }
 Braum: { regions: [freljord], positions: [support] }
 Briar: { regions: [noxus], positions: [jungle] }
 Caitlyn: { regions: [piltover], positions: [bot] }
@@ -46,7 +46,7 @@ Evelynn: { regions: [runeterra], positions: [jungle] }
 Ezreal: { regions: [piltover], positions: [bot, mid] }
 Fiddlesticks: { regions: [runeterra], positions: [jungle, support, top] }
 Fiora: { regions: [demacia], positions: [top] }
-Fizz: { regions: [bilgewater, bandle-city], positions: [mid, jungle] }
+Fizz: { regions: [bilgewater, bandle-city], positions: [mid] }
 Galio: { regions: [demacia], positions: [mid, support] }
 Gangplank: { regions: [bilgewater], positions: [top] }
 Garen: { regions: [demacia], positions: [top] }
@@ -59,7 +59,7 @@ Heimerdinger: { regions: [piltover, bandle-city], positions: [top, mid] }
 Hwei: { regions: [ionia], positions: [mid, bot, support] }
 Illaoi: { regions: [bilgewater], positions: [top] }
 Irelia: { regions: [ionia], positions: [top, mid] }
-Ivern: { regions: [ionia], positions: [jungle, support] }
+Ivern: { regions: [ionia], positions: [jungle, support, top] }
 Janna: { regions: [zaun], positions: [support] }
 JarvanIV: { regions: [demacia], positions: [jungle] }
 Jax: { regions: [runeterra], positions: [top, jungle] }
@@ -75,7 +75,7 @@ Kassadin: { regions: [void], positions: [mid] }
 Katarina: { regions: [noxus], positions: [mid, bot] }
 Kayle: { regions: [demacia], positions: [top, mid] }
 Kayn: { regions: [ionia, noxus], positions: [jungle] }
-Kennen: { regions: [ionia, bandle-city], positions: [top, bot, mid] }
+Kennen: { regions: [ionia, bandle-city], positions: [top, mid, bot] }
 Khazix: { regions: [void], positions: [jungle] }
 Kindred: { regions: [runeterra], positions: [jungle] }
 Kled: { regions: [noxus], positions: [top] }
@@ -89,11 +89,11 @@ Locke: { regions: [demacia], positions: [mid, jungle] }
 Lucian: { regions: [runeterra, demacia], positions: [bot] }
 Lulu: { regions: [bandle-city], positions: [support] }
 Lux: { regions: [demacia], positions: [support, mid] }
-Malphite: { regions: [ixtal, shurima], positions: [top] }
+Malphite: { regions: [ixtal, shurima], positions: [top, jungle, support] }
 Malzahar: { regions: [void], positions: [mid] }
 Maokai: { regions: [shadow-isles], positions: [support, top, jungle] }
 MasterYi: { regions: [ionia], positions: [jungle] }
-Mel: { regions: [noxus, piltover], positions: [mid, bot] }
+Mel: { regions: [noxus, piltover], positions: [mid, bot, support] }
 Milio: { regions: [ixtal], positions: [support] }
 MissFortune: { regions: [bilgewater], positions: [bot] }
 MonkeyKing: { regions: [ionia], positions: [jungle, top] }
@@ -101,17 +101,17 @@ Mordekaiser: { regions: [noxus], positions: [top] }
 Morgana: { regions: [demacia], positions: [support] }
 Naafiri: { regions: [shurima], positions: [jungle, mid] }
 Nami: { regions: [runeterra], positions: [support] }
-Nasus: { regions: [shurima], positions: [top, mid] }
+Nasus: { regions: [shurima], positions: [top] }
 Nautilus: { regions: [bilgewater], positions: [support] }
 Neeko: { regions: [ixtal], positions: [support, mid] }
-Nidalee: { regions: [ixtal], positions: [jungle] }
+Nidalee: { regions: [ixtal], positions: [jungle, support] }
 Nilah: { regions: [bilgewater], positions: [bot] }
 Nocturne: { regions: [runeterra], positions: [jungle] }
-Nunu: { regions: [freljord], positions: [jungle, mid] }
-Olaf: { regions: [freljord], positions: [top] }
+Nunu: { regions: [freljord], positions: [jungle] }
+Olaf: { regions: [freljord], positions: [top, jungle] }
 Orianna: { regions: [piltover], positions: [mid] }
 Ornn: { regions: [freljord], positions: [top] }
-Pantheon: { regions: [targon], positions: [top, support, mid] }
+Pantheon: { regions: [targon], positions: [support, top, mid, jungle] }
 Poppy: { regions: [demacia], positions: [support, top, jungle] }
 Pyke: { regions: [bilgewater], positions: [support] }
 Qiyana: { regions: [ixtal], positions: [jungle, mid] }
@@ -127,7 +127,7 @@ Riven: { regions: [noxus, ionia], positions: [top, mid] }
 Rumble: { regions: [bandle-city], positions: [top] }
 Ryze: { regions: [runeterra], positions: [mid, top] }
 Samira: { regions: [noxus], positions: [bot] }
-Sejuani: { regions: [freljord], positions: [jungle, top] }
+Sejuani: { regions: [freljord], positions: [jungle] }
 Senna: { regions: [runeterra, shadow-isles], positions: [support] }
 Seraphine: { regions: [piltover], positions: [support] }
 Sett: { regions: [ionia], positions: [top] }
@@ -141,25 +141,25 @@ Skarner: { regions: [ixtal], positions: [jungle, support, top] }
 Smolder: { regions: [runeterra], positions: [bot] }
 Sona: { regions: [demacia], positions: [support] }
 Soraka: { regions: [targon], positions: [support] }
-Swain: { regions: [noxus], positions: [support, bot, mid, top] }
+Swain: { regions: [noxus], positions: [support, bot] }
 Sylas: { regions: [demacia], positions: [mid, jungle] }
 Syndra: { regions: [ionia], positions: [mid] }
 TahmKench: { regions: [runeterra, bilgewater], positions: [support, top] }
 Taliyah: { regions: [shurima], positions: [jungle, mid] }
 Talon: { regions: [noxus], positions: [jungle, mid] }
 Taric: { regions: [targon], positions: [support] }
-Teemo: { regions: [bandle-city], positions: [top, jungle] }
+Teemo: { regions: [bandle-city], positions: [top, jungle, support] }
 Thresh: { regions: [shadow-isles], positions: [support] }
 Tristana: { regions: [bandle-city], positions: [bot] }
 Trundle: { regions: [freljord], positions: [top, jungle] }
-Tryndamere: { regions: [freljord], positions: [top, mid] }
+Tryndamere: { regions: [freljord], positions: [top, jungle] }
 TwistedFate: { regions: [bilgewater], positions: [mid] }
 Twitch: { regions: [zaun], positions: [bot] }
 Udyr: { regions: [freljord], positions: [jungle, top] }
 Urgot: { regions: [zaun], positions: [top] }
-Varus: { regions: [ionia], positions: [bot] }
+Varus: { regions: [ionia], positions: [bot, top] }
 Vayne: { regions: [demacia], positions: [bot, top] }
-Veigar: { regions: [bandle-city], positions: [mid, bot] }
+Veigar: { regions: [bandle-city], positions: [mid, bot, support] }
 Velkoz: { regions: [void], positions: [support, mid, bot] }
 Vex: { regions: [shadow-isles], positions: [mid] }
 Vi: { regions: [piltover, zaun], positions: [jungle] }
@@ -169,8 +169,8 @@ Vladimir: { regions: [noxus], positions: [mid, top] }
 Volibear: { regions: [freljord], positions: [top, jungle] }
 Warwick: { regions: [zaun], positions: [jungle, top] }
 Xayah: { regions: [ionia], positions: [bot] }
-Xerath: { regions: [shurima], positions: [mid, support] }
-XinZhao: { regions: [demacia], positions: [jungle, mid] }
+Xerath: { regions: [shurima], positions: [support, mid] }
+XinZhao: { regions: [demacia], positions: [jungle] }
 Yasuo: { regions: [ionia], positions: [mid, top, bot] }
 Yone: { regions: [ionia], positions: [mid, top] }
 Yorick: { regions: [shadow-isles], positions: [top] }
