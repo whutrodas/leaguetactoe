@@ -106,6 +106,24 @@ describe("ChatPanel feed", () => {
     expect(screen.getByText("Bo lost connection")).toBeTruthy();
   });
 
+  it("says only that a guess was wrong, not what was guessed or where", () => {
+    renderPanel();
+    server("chat:history", {
+      entries: [
+        logEntry(0, {
+          type: "turn",
+          outcome: "wrong",
+          seat: 1,
+          championId: "Ahri",
+          row: "category.class.assassin",
+          col: "category.class.mage",
+        }),
+      ],
+    });
+    expect(screen.getByText("Bo guessed wrong")).toBeTruthy();
+    expect(screen.queryByText(/Ahri|Assassin|Mage/)).toBeNull();
+  });
+
   it("uses the player's language for the log and champion names", async () => {
     await i18n.changeLanguage("fr");
     renderPanel();

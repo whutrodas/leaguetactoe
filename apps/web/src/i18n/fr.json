@@ -315,7 +315,7 @@
       "turn": {
         "claimed": "{{name}} a pris {{row}} × {{col}} avec {{champion}}",
         "stolen": "{{name}} a volé {{row}} × {{col}} avec {{champion}}",
-        "wrong": "{{name}} a essayé {{champion}} pour {{row}} × {{col}} : raté",
+        "wrong": "{{name}} s'est trompé",
         "already-used": "{{name}} a essayé {{champion}}, déjà utilisé",
         "timeout": "{{name}} a manqué de temps"
       },

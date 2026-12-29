@@ -315,7 +315,7 @@
       "turn": {
         "claimed": "{{name}}님이 {{champion}}(으)로 {{row}} × {{col}} 칸을 차지했습니다",
         "stolen": "{{name}}님이 {{champion}}(으)로 {{row}} × {{col}} 칸을 빼앗았습니다",
-        "wrong": "{{name}}님이 {{row}} × {{col}}에 {{champion}} 선택: 오답",
+        "wrong": "{{name}}님이 오답을 냈습니다",
         "already-used": "{{name}}님이 {{champion}}을(를) 선택했지만 이미 사용된 챔피언입니다",
         "timeout": "{{name}}님의 시간이 초과되었습니다"
       },

@@ -49,10 +49,13 @@ export function ChatPanel({
   lobby,
   seat,
   startOpen = startsOpen(),
+  collapsible = true,
 }: {
   lobby: LobbyState;
   seat: number | null;
   startOpen?: boolean;
+  /** False for a chat with a card of its own: it is always open and has a plain title. */
+  collapsible?: boolean;
 }) {
   const { t, i18n } = useTranslation();
   const { entries, unread, muted, open } = useChatSnapshot();
@@ -71,10 +74,11 @@ export function ChatPanel({
   const opponentName = opponentSeat === null ? "" : nameOf(opponentSeat);
 
   // The panel owns whether the chat counts as open, for the unread count.
+  const wantsOpen = startOpen || !collapsible;
   useEffect(() => {
-    chatStore.setOpen(startOpen);
+    chatStore.setOpen(wantsOpen);
     return () => chatStore.setOpen(false);
-  }, [startOpen]);
+  }, [wantsOpen]);
 
   const champions = useMemo(
     () => new Map((list?.champions ?? []).map((champion) => [champion.id, champion])),
@@ -113,23 +117,27 @@ export function ChatPanel({
 
   const feedId = `${ids}-feed`;
   return (
-    <section className="chat" aria-label={t("chat.title")}>
+    <section className={`chat${collapsible ? "" : " chat-card"}`} aria-label={t("chat.title")}>
       <header className="chat-head">
-        <button
-          type="button"
-          className="chat-toggle"
-          aria-expanded={open}
-          aria-controls={feedId}
-          onClick={() => chatStore.setOpen(!open)}
-        >
-          <span>{t("chat.title")}</span>
-          {!open && unread > 0 && (
-            <span className="chat-badge" aria-label={t("chat.unread", { count: unread })}>
-              {unread}
-            </span>
-          )}
-        </button>
-        {open && opponentSeat !== null && (
+        {collapsible ? (
+          <button
+            type="button"
+            className="chat-toggle"
+            aria-expanded={open}
+            aria-controls={feedId}
+            onClick={() => chatStore.setOpen(!open)}
+          >
+            <span>{t("chat.title")}</span>
+            {!open && unread > 0 && (
+              <span className="chat-badge" aria-label={t("chat.unread", { count: unread })}>
+                {unread}
+              </span>
+            )}
+          </button>
+        ) : (
+          <h2>{t("chat.title")}</h2>
+        )}
+        {open && opponentName && (
           <button
             type="button"
             className="chat-mute"
@@ -141,7 +149,7 @@ export function ChatPanel({
         )}
       </header>
 
-      <div id={feedId} hidden={!open}>
+      <div id={feedId} className="chat-body" hidden={!open}>
         {muted && <p className="hint">{t("chat.mutedNote", { name: opponentName })}</p>}
         <ol className="chat-feed" role="log" aria-live="polite" ref={feed}>
           {shown.length === 0 && <li className="chat-empty">{t("chat.empty")}</li>}

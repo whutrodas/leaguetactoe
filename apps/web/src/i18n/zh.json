@@ -315,7 +315,7 @@
       "turn": {
         "claimed": "{{name}}用{{champion}}占领了{{row}} × {{col}}",
         "stolen": "{{name}}用{{champion}}抢下了{{row}} × {{col}}",
-        "wrong": "{{name}}为{{row}} × {{col}}选了{{champion}}：错误",
+        "wrong": "{{name}}答错了",
         "already-used": "{{name}}选了{{champion}}，但该英雄已被使用",
         "timeout": "{{name}}超时了"
       },

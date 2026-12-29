@@ -315,7 +315,7 @@
       "turn": {
         "claimed": "{{name}}が{{champion}}で{{row}} × {{col}}を獲得",
         "stolen": "{{name}}が{{champion}}で{{row}} × {{col}}を奪取",
-        "wrong": "{{name}}は{{row}} × {{col}}に{{champion}}を選択：不正解",
+        "wrong": "{{name}}は不正解",
         "already-used": "{{name}}は{{champion}}を選択しましたが、すでに使用済みです",
         "timeout": "{{name}}は時間切れです"
       },

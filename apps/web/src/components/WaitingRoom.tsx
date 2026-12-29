@@ -109,8 +109,6 @@ export function WaitingRoom({ lobby, seat }: { lobby: LobbyState; seat: number |
 
         <ShareLobby code={lobby.code} />
 
-        {seat !== null && <ChatPanel lobby={lobby} seat={seat} startOpen />}
-
         <button type="button" className="leave" onClick={() => void leave()}>
           {t("lobby.leave")}
         </button>
@@ -140,6 +138,12 @@ export function WaitingRoom({ lobby, seat }: { lobby: LobbyState; seat: number |
           {starting ? t("lobby.starting") : t("lobby.start")}
         </button>
       </section>
+
+      {seat !== null && (
+        <section className="card lobby-chat">
+          <ChatPanel lobby={lobby} seat={seat} collapsible={false} />
+        </section>
+      )}
     </div>
   );
 }

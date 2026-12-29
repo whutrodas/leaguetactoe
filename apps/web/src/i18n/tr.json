@@ -315,7 +315,7 @@
       "turn": {
         "claimed": "{{name}}, {{champion}} ile {{row}} × {{col}} hücresini aldı",
         "stolen": "{{name}}, {{champion}} ile {{row}} × {{col}} hücresini çaldı",
-        "wrong": "{{name}}, {{row}} × {{col}} için {{champion}} dedi: yanlış",
+        "wrong": "{{name}} yanlış tahmin etti",
         "already-used": "{{name}}, {{champion}} dedi ama zaten kullanılmıştı",
         "timeout": "{{name}} süresini doldurdu"
       },

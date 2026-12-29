@@ -156,8 +156,6 @@ const OFFICIAL_ICONS = Object.fromEntries(
     }),
   ).map(([path, url]) => [path.replace(/^.*\//, "").replace(/\.(png|svg)$/, ""), url]),
 );
-/** Icons whose art sits small inside its canvas, so they are shown larger to match the rest. */
-const SMALL_ART = new Set(["lore.undead"]);
 const keyOf = (labelKey: string) =>
   labelKey
     .replace(/^category\./, "")
@@ -230,7 +228,7 @@ export function CategoryIcon({ labelKey }: { labelKey: string }) {
   if (official) {
     return (
       <img
-        className={`category-icon official ${toneOf(labelKey)}${SMALL_ART.has(keyOf(labelKey)) ? " small-art" : ""}`}
+        className={`category-icon official ${toneOf(labelKey)}`}
         src={official}
         alt=""
         width={24}

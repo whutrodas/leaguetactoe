@@ -290,7 +290,8 @@ button.theme-toggle {
 .lobby {
   display: grid;
   gap: 1.5rem;
-  width: min(56rem, 100%);
+  /* Room for three cards: the lobby, the settings and the chat. */
+  width: min(84rem, 100%);
   grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
   /* Both cards as tall as the taller one, so their edges line up. */
   align-items: stretch;
@@ -590,7 +591,11 @@ button.copy.done {
 /* On a wide screen the texts sit to the right of creating and joining. */
 @media (min-width: 900px) {
   .home-page {
-    grid-template-columns: 28rem minmax(0, 32rem);
+    /* Equal columns, so the gap between the two cards sits in the middle of the screen. */
+    grid-template-columns: repeat(2, minmax(0, 30rem));
+    justify-content: center;
+    /* Each card fills its column, so the gap between them is the middle of the screen. */
+    justify-items: stretch;
     /* Both cards as tall as the taller one, like the lobby's two cards. */
     align-items: stretch;
     width: auto;
@@ -624,6 +629,9 @@ button.copy.done {
 .steps {
   display: grid;
   gap: 0.6rem;
+  /* Every row as tall as the tallest, so the numbers are the same distance apart
+     whether a step takes one line or two. */
+  grid-auto-rows: 1fr;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -833,7 +841,7 @@ button.link {
 
 /* Forfeit: an outlined button in the opponent's red, so it is easy to find but not the main action. */
 /* As wide as the column, like the boxes above it. */
-.game-side > button.forfeit {
+.game-side .forfeit {
   width: 100%;
   padding: 0.65rem 1.4rem;
   border: 1.5px solid var(--danger);
@@ -847,8 +855,8 @@ button.link {
 }
 
 /* On hover it fills in red, so it is clear what the click does. */
-.game-side > button.forfeit:hover:not(:disabled),
-.game-side > button.forfeit:focus-visible {
+.game-side button.forfeit:hover:not(:disabled),
+.game-side button.forfeit:focus-visible {
   background: var(--danger);
   color: var(--bg);
 }
@@ -862,12 +870,35 @@ button.link {
   width: var(--board);
 }
 
-.game-main,
-.game-side {
+.game-main {
   display: grid;
   gap: 0.75rem;
   align-content: start;
   min-width: 0;
+}
+
+/* The side column: the status boxes on top, the chat filling the rest, then the buttons. */
+.game-side {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.side-top,
+.side-bottom {
+  display: grid;
+  gap: 0.75rem;
+}
+
+/* An empty group takes no room, and no gap. */
+.side-top:empty,
+.side-bottom:empty {
+  display: none;
+}
+
+.game-side > .chat {
+  flex: 1 1 auto;
 }
 
 /* On a wide screen the hints, draw offers and forfeit sit beside the board.
@@ -918,8 +949,10 @@ button.link {
     max-width: 28rem;
   }
 
-  .game-side > :first-child {
-    margin-top: 0;
+  /* As tall as the board, so the chat fills the space between the boxes and the buttons. */
+  .game-side {
+    align-self: stretch;
+    min-height: 0;
   }
 }
 
@@ -1216,11 +1249,6 @@ button.link {
 .badge > svg.category-icon {
   width: 80%;
   height: 80%;
-}
-
-/* Icons whose art fills less of its canvas than the others. */
-.category-icon.official.small-art {
-  transform: scale(1.4);
 }
 
 /* In the light theme, gold icons are darkened so they read on the pale tiles. Full-color artwork is
@@ -1586,7 +1614,8 @@ button.danger:hover:not(:disabled) {
 
 /* Chat: the room's feed of messages and the server's log, with a message box. */
 .chat {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: 0.5rem;
   padding: 0.75rem;
   border: 1px solid var(--border);
@@ -1654,11 +1683,33 @@ button.danger:hover:not(:disabled) {
   color: var(--danger);
 }
 
+/* The part under the title, which grows to fill the chat's height. */
+.chat-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-height: 0;
+}
+
+.chat-body[hidden] {
+  display: none;
+}
+
+/* A closed chat is just its title, even where an open one fills the column. */
+.chat:has(> .chat-body[hidden]) {
+  flex: 0 0 auto;
+}
+
+/* The feed is as tall as its space allows and scrolls. A fixed height with room to grow means a
+   long feed never makes the box (or the row it is in) taller. */
 .chat-feed {
   display: flex;
+  flex: 1 1 auto;
   flex-direction: column;
   gap: 0.3rem;
-  max-height: 14rem;
+  height: 14rem;
+  min-height: 0;
   margin: 0;
   padding: 0.25rem 0.1rem;
   overflow-y: auto;
@@ -1690,7 +1741,38 @@ button.danger:hover:not(:disabled) {
 
 .chat-form {
   display: flex;
+  flex: none;
   gap: 0.4rem;
+}
+
+/* With a card of its own in the lobby: no second frame, and it fills the card. */
+.chat-card {
+  flex: 1 1 auto;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.chat-card h2 {
+  margin: 0;
+}
+
+.lobby-chat .chat-feed {
+  height: 0;
+  min-height: 14rem;
+}
+
+/* Beside the board, the chat is as tall as the board: the feed takes what the boxes above and the
+   buttons below leave. */
+@media (min-width: 900px) {
+  .game-side > .chat {
+    min-height: 0;
+  }
+
+  .game-side .chat-feed {
+    height: 0;
+    min-height: 6rem;
+  }
 }
 
 .chat-form input {
