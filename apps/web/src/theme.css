@@ -891,6 +891,8 @@ button.link {
   gap: 0.75rem;
   align-items: center;
   padding-top: 1.1rem;
+  /* Extra room between the players and the board. */
+  margin-bottom: 0.9rem;
 }
 
 /* Only the timer takes up the middle, so its ring lines up with the player rings on both sides.
@@ -942,14 +944,14 @@ button.link {
   display: grid;
   place-items: center;
   /* As big as the turn timer between the two players. */
-  width: 4.5rem;
-  height: 4.5rem;
+  width: 3.75rem;
+  height: 3.75rem;
   border: 2px solid var(--gold);
   border-radius: 50%;
   background: color-mix(in srgb, var(--side) 30%, var(--bg-raised));
   color: var(--gold-bright);
   font-family: var(--font-display);
-  font-size: 1.75rem;
+  font-size: 1.45rem;
 }
 
 /* A player who left after the series. */
@@ -984,8 +986,8 @@ button.link {
 .timer {
   --ring: var(--blue);
   position: relative;
-  width: 4.5rem;
-  height: 4.5rem;
+  width: 3.75rem;
+  height: 3.75rem;
 }
 
 .timer.theirs {
@@ -1028,7 +1030,7 @@ button.link {
   place-items: center;
   color: var(--gold-bright);
   font-family: var(--font-display);
-  font-size: 1rem;
+  font-size: 0.9rem;
   font-variant-numeric: tabular-nums;
 }
 
@@ -1496,9 +1498,9 @@ button.danger:hover:not(:disabled) {
   }
 
   .avatar {
-    width: 3.6rem;
-    height: 3.6rem;
-    font-size: 1.35rem;
+    width: 3rem;
+    height: 3rem;
+    font-size: 1.15rem;
   }
 
   .player-name {
@@ -1506,12 +1508,12 @@ button.danger:hover:not(:disabled) {
   }
 
   .timer {
-    width: 3.6rem;
-    height: 3.6rem;
+    width: 3rem;
+    height: 3rem;
   }
 
   .timer-text {
-    font-size: 0.85rem;
+    font-size: 0.75rem;
   }
 
   .badge {
