@@ -14,6 +14,7 @@ import {
   useSecondsLeft,
 } from "../../lib/game.js";
 import { championName, useChampions } from "../../lib/champions.js";
+import { ChatPanel } from "../chat/ChatPanel.js";
 import { Board } from "./Board.js";
 import { ChampionPicker } from "./ChampionPicker.js";
 import { PlayerCard } from "./PlayerCard.js";
@@ -330,6 +331,8 @@ export function GameScreen({ lobby }: { lobby: LobbyState }) {
               {t("game.forfeit")}
             </button>
           ))}
+
+        <ChatPanel lobby={lobby} seat={seat} />
       </aside>
     </div>
   );

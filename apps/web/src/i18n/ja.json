@@ -105,7 +105,8 @@
       "name-taken": "相手のプレイヤーがすでにその名前を使っています。",
       "in-another-lobby": "先に現在のロビーから退出してください。",
       "disconnected": "接続が切れました。もう一度お試しください。",
-      "settings-locked": "ゲーム開始後は設定を変更できません。"
+      "settings-locked": "ゲーム開始後は設定を変更できません。",
+      "chat-links": "チャットではリンクを送れません。"
     }
   },
   "footer": {
@@ -299,5 +300,39 @@
     "forfeitYes": "はい、降参します",
     "forfeitNo": "続ける",
     "opponentLeft": "{{name}}がロビーを退出しました。"
+  },
+  "chat": {
+    "title": "チャット",
+    "label": "メッセージ",
+    "placeholder": "メッセージを入力",
+    "send": "送信",
+    "mute": "{{name}}をミュート",
+    "unmute": "{{name}}のミュートを解除",
+    "mutedNote": "{{name}}のメッセージは非表示です。",
+    "unread": "新着メッセージ{{count}}件",
+    "empty": "まだメッセージはありません。あいさつしましょう！",
+    "log": {
+      "turn": {
+        "claimed": "{{name}}が{{champion}}で{{row}} × {{col}}を獲得",
+        "stolen": "{{name}}が{{champion}}で{{row}} × {{col}}を奪取",
+        "wrong": "{{name}}は{{row}} × {{col}}に{{champion}}を選択：不正解",
+        "already-used": "{{name}}は{{champion}}を選択しましたが、すでに使用済みです",
+        "timeout": "{{name}}は時間切れです"
+      },
+      "draw-offered": "{{name}}が引き分けを提案",
+      "draw-accepted": "{{name}}が引き分けを承諾",
+      "draw-declined": "{{name}}が引き分けを拒否",
+      "round-started": "ラウンド{{round}}開始",
+      "round-won": "{{name}}がラウンド{{round}}に勝利",
+      "round-draw": "ラウンド{{round}}は引き分け",
+      "series-won": "{{name}}がシリーズに勝利",
+      "forfeit": "{{name}}が降参",
+      "presence": {
+        "joined": "{{name}}が参加",
+        "left": "{{name}}が退出",
+        "away": "{{name}}の接続が切れました",
+        "back": "{{name}}が戻りました"
+      }
+    }
   }
 }

@@ -1583,3 +1583,123 @@ button.danger:hover:not(:disabled) {
     height: 1.4rem;
   }
 }
+
+/* Chat: the room's feed of messages and the server's log, with a message box. */
+.chat {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--bg-raised);
+  text-align: left;
+}
+
+.chat-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.chat-toggle,
+.chat-mute {
+  width: auto;
+  margin: 0;
+  padding: 0.3rem 0.6rem;
+  font-size: 0.85rem;
+}
+
+.chat-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-color: transparent;
+  background: transparent;
+  color: var(--gold);
+  font-family: var(--font-display);
+  font-size: 1rem;
+}
+
+/* A chevron that points down when the chat is closed and up when it is open. */
+.chat-toggle::after {
+  content: "";
+  width: 0.45rem;
+  height: 0.45rem;
+  border-right: 2px solid currentcolor;
+  border-bottom: 2px solid currentcolor;
+  transform: translateY(-0.1rem) rotate(45deg);
+  transition: transform 0.15s ease;
+}
+
+.chat-toggle[aria-expanded="true"]::after {
+  transform: translateY(0.1rem) rotate(-135deg);
+}
+
+.chat-badge {
+  min-width: 1.4rem;
+  padding: 0 0.4rem;
+  border-radius: 999px;
+  background: var(--gold);
+  color: var(--bg);
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.4rem;
+  text-align: center;
+}
+
+.chat-mute[aria-pressed="true"] {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.chat-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  max-height: 14rem;
+  margin: 0;
+  padding: 0.25rem 0.1rem;
+  overflow-y: auto;
+  list-style: none;
+  font-size: 0.9rem;
+  /* Long words and pasted strings wrap instead of widening the column. */
+  overflow-wrap: anywhere;
+}
+
+.chat-message strong {
+  color: var(--danger);
+}
+
+.chat-message.mine strong {
+  color: var(--blue);
+}
+
+.chat-message span {
+  color: var(--gold-bright);
+}
+
+.chat-log,
+.chat-empty {
+  padding-left: 0.5rem;
+  border-left: 2px solid var(--border);
+  color: var(--text);
+  font-size: 0.82rem;
+}
+
+.chat-form {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.chat-form input {
+  min-width: 0;
+  flex: 1;
+}
+
+.chat-form button {
+  width: auto;
+  margin: 0;
+  padding: 0.5rem 0.9rem;
+}

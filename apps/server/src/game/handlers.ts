@@ -1,5 +1,5 @@
 import { GridGenerationError } from "@leaguetactoe/data";
-import type { ErrorInfo, RevealedCell, Seat } from "@leaguetactoe/shared";
+import type { ErrorInfo, LogEvent, RevealedCell, Seat } from "@leaguetactoe/shared";
 import type { GameServer } from "../app.js";
 import { fail, type GameSocket, type Handlers } from "../handlers.js";
 import { roomOf, socketsIn } from "../lobby/handlers.js";
@@ -26,6 +26,8 @@ export interface GameModuleOptions {
   onLobbyChanged?: (code: string) => void;
   /** Called after any change to a game, for example to save it. */
   onChanged?: (code: string) => void;
+  /** Called with each thing worth showing in the room's log: plays, timeouts, results. */
+  log?: (code: string, event: LogEvent) => void;
 }
 
 interface Running {
@@ -36,7 +38,31 @@ interface Running {
    * a player who comes back sees the same examples. Null while a round is on.
    */
   reveal: RevealedCell[] | null;
+  /** What the game log already has, so each thing is logged once. */
+  logged: Logged;
 }
+
+interface Logged {
+  /** Rounds whose end is in the log. */
+  rounds: number;
+  /** `roundsPlayed` when the current round's start was logged, or null. */
+  started: number | null;
+  /** The series result (a score win or a forfeit) is in the log. */
+  ended: boolean;
+}
+
+/** A game's log state when nothing of it has been logged yet. */
+const unlogged = (): Logged => ({ rounds: 0, started: null, ended: false });
+
+/** A restored game's log state: what is on screen already counts as logged. */
+const alreadyLogged = (game: Game): Logged => ({
+  rounds: game.series.roundsPlayed,
+  started:
+    game.series.status === "playing" && game.round.status === "playing"
+      ? game.series.roundsPlayed
+      : null,
+  ended: game.series.status === "finished",
+});
 
 /**
  * Runs the games: starts them from lobbies, applies each player's actions with
@@ -82,10 +108,65 @@ export function createGameModule(
     );
   };
 
+  /**
+   * Writes what an action changed to the room's log: the turn's result, and
+   * whatever the game moved on to (a round or the series ending, the next round
+   * starting). It compares the game with what was logged before, so each is
+   * logged once, whatever caused it: a play, a timer, a forfeit or a player
+   * who never came back.
+   */
+  const record = (code: string, running: Running, outcome: GameOutcome) => {
+    const log = options.log;
+    if (!log) return;
+    const { game, logged } = running;
+    const { series, round } = game;
+    if (outcome.turn) {
+      const { seat, cell, championId, outcome: result } = outcome.turn;
+      const labels = cell === null ? null : game.cellLabels(cell);
+      log(code, {
+        type: "turn",
+        outcome: result,
+        seat,
+        championId,
+        row: labels?.row ?? null,
+        col: labels?.col ?? null,
+      });
+    }
+    // A rematch starts counting rounds again.
+    if (series.roundsPlayed < logged.rounds) logged.rounds = series.roundsPlayed;
+    if (series.status === "playing") logged.ended = false;
+    if (series.roundsPlayed > logged.rounds) {
+      logged.rounds = series.roundsPlayed;
+      if (round.status === "won" && round.winner !== null) {
+        log(code, { type: "round-won", seat: round.winner, round: series.roundsPlayed });
+      } else if (round.status === "draw") {
+        log(code, { type: "round-draw", round: series.roundsPlayed });
+      }
+    }
+    if (series.status === "finished" && !logged.ended) {
+      logged.ended = true;
+      logged.started = null;
+      if (series.endedBy === "forfeit" && series.forfeitedBy !== null) {
+        log(code, { type: "forfeit", seat: series.forfeitedBy });
+      } else if (series.winner !== null) {
+        log(code, { type: "series-won", seat: series.winner });
+      }
+    }
+    if (
+      series.status === "playing" &&
+      round.status === "playing" &&
+      logged.started !== series.roundsPlayed
+    ) {
+      logged.started = series.roundsPlayed;
+      log(code, { type: "round-started", round: series.roundsPlayed + 1 });
+    }
+  };
+
   /** Sends what happened, then the new state, then moves the timer. */
   const afterAction = (code: string, outcome: GameOutcome) => {
     const running = games.get(code);
     if (!running) return;
+    record(code, running, outcome);
     if (outcome.turn) io.to(roomOf(code)).emit("game:turn-result", outcome.turn);
     if (outcome.changed) {
       broadcastState(code);
@@ -140,7 +221,7 @@ export function createGameModule(
   };
 
   const act =
-    (run: (game: Game, seat: Seat) => GameOutcome) =>
+    (run: (game: Game, seat: Seat) => GameOutcome, onOk?: (code: string, seat: Seat) => void) =>
     (socket: GameSocket): { ok: true } | { ok: false; error: ErrorInfo } => {
       const found = inGame(socket);
       if ("error" in found) return { ok: false, error: found.error };
@@ -149,6 +230,8 @@ export function createGameModule(
       const expired = found.game.tick(now());
       if (expired.changed) afterAction(found.code, expired);
       const outcome = run(found.game, found.seat);
+      // Before `afterAction`, so a draw offer is logged ahead of what it led to.
+      if (outcome.ok) onOk?.(found.code, found.seat);
       afterAction(found.code, outcome);
       return outcome.ok ? { ok: true } : { ok: false, error: outcome.error };
     };
@@ -178,7 +261,9 @@ export function createGameModule(
         }
         throw error;
       }
-      games.set(code, { game, reveal: null });
+      const running: Running = { game, reveal: null, logged: unlogged() };
+      games.set(code, running);
+      record(code, running, { ok: true, changed: true, turn: null });
       options.onChanged?.(code);
       store.setStatus(code, "playing");
       options.onLobbyChanged?.(code);
@@ -191,7 +276,11 @@ export function createGameModule(
       act((game, seat) => game.answer(seat, cell, championId, now()))(socket),
     "game:steal": (socket, { cell, championId }) =>
       act((game, seat) => game.steal(seat, cell, championId, now()))(socket),
-    "game:draw-offer": (socket) => act((game, seat) => game.offerDraw(seat, now()))(socket),
+    "game:draw-offer": (socket) =>
+      act(
+        (game, seat) => game.offerDraw(seat, now()),
+        (code, seat) => options.log?.(code, { type: "draw-offered", seat }),
+      )(socket),
     "game:forfeit": (socket) => act((game, seat) => game.forfeit(seat))(socket),
     "game:rematch": (socket) => {
       // Like `lobby:start`: a new series needs both players there. A guest who
@@ -204,7 +293,11 @@ export function createGameModule(
       return act((game, seat) => game.voteRematch(seat, now(), random))(socket);
     },
     "game:draw-respond": (socket, { accept }) =>
-      act((game, seat) => game.respondToDraw(seat, accept, now()))(socket),
+      act(
+        (game, seat) => game.respondToDraw(seat, accept, now()),
+        (code, seat) =>
+          options.log?.(code, { type: accept ? "draw-accepted" : "draw-declined", seat }),
+      )(socket),
   };
 
   return {
@@ -234,7 +327,7 @@ export function createGameModule(
     restore: (code: string, saved: { game: GameSnapshot; reveal: RevealedCell[] | null }) => {
       const game = Game.fromSnapshot(saved.game, indexed, now());
       if (!game) return false;
-      games.set(code, { game, reveal: saved.reveal });
+      games.set(code, { game, reveal: saved.reveal, logged: alreadyLogged(game) });
       reschedule(code);
       return true;
     },

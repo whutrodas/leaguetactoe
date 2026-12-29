@@ -105,7 +105,8 @@
       "name-taken": "另一位玩家已在使用这个名字。",
       "in-another-lobby": "请先离开当前房间。",
       "disconnected": "连接已断开，请重试。",
-      "settings-locked": "游戏开始后无法更改设置。"
+      "settings-locked": "游戏开始后无法更改设置。",
+      "chat-links": "聊天中不允许发送链接。"
     }
   },
   "footer": {
@@ -299,5 +300,39 @@
     "forfeitYes": "是的，认输",
     "forfeitNo": "继续游戏",
     "opponentLeft": "{{name}} 离开了房间。"
+  },
+  "chat": {
+    "title": "聊天",
+    "label": "消息",
+    "placeholder": "输入消息",
+    "send": "发送",
+    "mute": "屏蔽{{name}}",
+    "unmute": "取消屏蔽{{name}}",
+    "mutedNote": "已隐藏{{name}}的消息。",
+    "unread": "{{count}}条新消息",
+    "empty": "还没有消息，打个招呼吧！",
+    "log": {
+      "turn": {
+        "claimed": "{{name}}用{{champion}}占领了{{row}} × {{col}}",
+        "stolen": "{{name}}用{{champion}}抢下了{{row}} × {{col}}",
+        "wrong": "{{name}}为{{row}} × {{col}}选了{{champion}}：错误",
+        "already-used": "{{name}}选了{{champion}}，但该英雄已被使用",
+        "timeout": "{{name}}超时了"
+      },
+      "draw-offered": "{{name}}提议平局",
+      "draw-accepted": "{{name}}接受了平局",
+      "draw-declined": "{{name}}拒绝了平局",
+      "round-started": "第{{round}}局开始",
+      "round-won": "{{name}}赢得了第{{round}}局",
+      "round-draw": "第{{round}}局平局",
+      "series-won": "{{name}}赢得了系列赛",
+      "forfeit": "{{name}}认输了",
+      "presence": {
+        "joined": "{{name}}加入了",
+        "left": "{{name}}离开了",
+        "away": "{{name}}断线了",
+        "back": "{{name}}回来了"
+      }
+    }
   }
 }

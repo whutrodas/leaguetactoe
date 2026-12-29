@@ -30,13 +30,32 @@ test("two players create a lobby, join it and play a Bo1 to a win", async ({ bro
   await guest.goto(`/l/${code}`);
   await guest.getByLabel("Nickname").fill("Bo");
   await guest.getByRole("button", { name: "Join" }).click();
-  await expect(host.getByRole("listitem").filter({ hasText: "Bo" })).toBeVisible();
-  await expect(guest.getByRole("listitem").filter({ hasText: "Ana" })).toBeVisible();
+  // The players list, not the chat's log, which also says who joined.
+  await expect(
+    host.locator(".slots").getByRole("listitem").filter({ hasText: "Bo" }),
+  ).toBeVisible();
+  await expect(
+    guest.locator(".slots").getByRole("listitem").filter({ hasText: "Ana" }),
+  ).toBeVisible();
+
+  // They talk in the waiting room.
+  await host.getByLabel("Message").fill("hello from Ana");
+  await host.getByRole("button", { name: "Send" }).click();
+  await expect(guest.getByRole("log").getByText("hello from Ana")).toBeVisible();
+  await guest.getByLabel("Message").fill("hi Ana, I'm ready");
+  await guest.getByRole("button", { name: "Send" }).click();
+  await expect(host.getByRole("log").getByText("hi Ana, I'm ready")).toBeVisible();
 
   // The host starts the game with the default settings (Bo1, 30 s).
   await host.getByRole("button", { name: "Start game" }).click();
   await expect(host.getByRole("grid")).toBeVisible();
   await expect(guest.getByRole("grid")).toBeVisible();
+
+  // The chat came along into the game, and the log says the round began.
+  for (const page of [host, guest]) {
+    await expect(page.getByRole("log").getByText("hello from Ana")).toBeVisible();
+    await expect(page.getByRole("log").getByText("Round 1 started")).toBeVisible();
+  }
 
   // Both players see the same grid.
   const rows = await headers(host, "rowheader");
@@ -67,6 +86,11 @@ test("two players create a lobby, join it and play a Bo1 to a win", async ({ bro
   await expect(loser.getByText("You lost the series.")).toBeVisible();
   await expect(winner.getByText("You won the round!")).toHaveCount(0);
   await expect(loser.getByText(`${winnerName} won the round.`)).toHaveCount(0);
+
+  // The log recorded the win, for both players.
+  for (const page of [host, guest]) {
+    await expect(page.getByRole("log").getByText(`${winnerName} won the series`)).toBeVisible();
+  }
 
   // A series that ended on the score can be replayed.
   await expect(winner.getByRole("button", { name: "Rematch" })).toBeVisible();

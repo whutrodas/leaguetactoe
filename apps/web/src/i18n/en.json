@@ -105,7 +105,8 @@
       "name-taken": "The other player already uses that name.",
       "in-another-lobby": "Leave your current lobby first.",
       "disconnected": "You were disconnected. Please try again.",
-      "settings-locked": "Settings can't change once the game has started."
+      "settings-locked": "Settings can't change once the game has started.",
+      "chat-links": "Links aren't allowed in chat."
     }
   },
   "footer": {
@@ -299,5 +300,39 @@
     "forfeitYes": "Yes, forfeit",
     "forfeitNo": "Keep playing",
     "opponentLeft": "{{name}} left the lobby."
+  },
+  "chat": {
+    "title": "Chat",
+    "label": "Message",
+    "placeholder": "Write a message",
+    "send": "Send",
+    "mute": "Mute {{name}}",
+    "unmute": "Unmute {{name}}",
+    "mutedNote": "{{name}}'s messages are hidden.",
+    "unread": "{{count}} new messages",
+    "empty": "No messages yet. Say hi!",
+    "log": {
+      "turn": {
+        "claimed": "{{name}} claimed {{row}} × {{col}} with {{champion}}",
+        "stolen": "{{name}} stole {{row}} × {{col}} with {{champion}}",
+        "wrong": "{{name}} tried {{champion}} for {{row}} × {{col}}: wrong",
+        "already-used": "{{name}} tried {{champion}}, which was already used",
+        "timeout": "{{name}} ran out of time"
+      },
+      "draw-offered": "{{name}} offered a draw",
+      "draw-accepted": "{{name}} accepted the draw",
+      "draw-declined": "{{name}} declined the draw",
+      "round-started": "Round {{round}} started",
+      "round-won": "{{name}} won round {{round}}",
+      "round-draw": "Round {{round}} ended in a draw",
+      "series-won": "{{name}} won the series",
+      "forfeit": "{{name}} forfeited",
+      "presence": {
+        "joined": "{{name}} joined",
+        "left": "{{name}} left",
+        "away": "{{name}} lost connection",
+        "back": "{{name}} is back"
+      }
+    }
   }
 }

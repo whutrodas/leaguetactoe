@@ -5,6 +5,7 @@ import { useNavigate } from "react-router";
 import { leaveLobby } from "../lib/connection.js";
 import { startGame, updateSettings } from "../lib/lobby.js";
 import { errorText, type RefusedRequest } from "../lib/errors.js";
+import { ChatPanel } from "./chat/ChatPanel.js";
 import { SettingsForm } from "./SettingsForm.js";
 import { ShareLobby } from "./ShareLobby.js";
 
@@ -107,6 +108,8 @@ export function WaitingRoom({ lobby, seat }: { lobby: LobbyState; seat: number |
         </ul>
 
         <ShareLobby code={lobby.code} />
+
+        {seat !== null && <ChatPanel lobby={lobby} seat={seat} startOpen />}
 
         <button type="button" className="leave" onClick={() => void leave()}>
           {t("lobby.leave")}

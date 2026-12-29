@@ -58,6 +58,10 @@ export interface LobbyModuleOptions {
   onClosed?: (code: string) => void;
   /** Called after a player took their seat back, so they get the game state. */
   onResumed?: (socket: GameSocket) => void;
+  /** Called after a player joined or took their seat back, so they get the chat history. */
+  onEntered?: (socket: GameSocket) => void;
+  /** Called when a player joins, leaves, drops off or comes back, for the room's log. */
+  onPresence?: (code: string, seat: 0 | 1, change: "joined" | "left" | "away" | "back") => void;
   /** Called when a player in a running game stayed away past the grace period. */
   onAbandoned?: (code: string, seat: Seat) => void;
   /** Lobbies one address can create in a minute. Default `CREATE_LIMIT`. */
@@ -123,7 +127,10 @@ export function createLobbyModule(
       return;
     }
     const left = store.leave(code, 1);
-    if (left.ok) broadcastState(left.lobby);
+    if (left.ok) {
+      options.onPresence?.(code, 1, "left");
+      broadcastState(left.lobby);
+    }
   };
 
   /**
@@ -182,6 +189,8 @@ export function createLobbyModule(
       const joined = store.join(code, playerName);
       if (!joined.ok) return joined;
       enter(socket, joined.lobby, joined.player.seat);
+      options.onPresence?.(code, joined.player.seat, "joined");
+      options.onEntered?.(socket);
       broadcastState(joined.lobby);
       return {
         ok: true,
@@ -201,7 +210,10 @@ export function createLobbyModule(
         void socket.leave(roomOf(code));
         socket.data.code = undefined;
         socket.data.seat = undefined;
-        if (lobby) broadcastState(lobby);
+        if (lobby) {
+          options.onPresence?.(code, seat, "away");
+          broadcastState(lobby);
+        }
         return { ok: true };
       }
       const left = store.leave(code, seat);
@@ -212,6 +224,7 @@ export function createLobbyModule(
         void socket.leave(roomOf(code));
         socket.data.code = undefined;
         socket.data.seat = undefined;
+        options.onPresence?.(code, seat, "left");
         broadcastState(left.lobby);
       }
       return { ok: true };
@@ -229,7 +242,7 @@ export function createLobbyModule(
       if (socket.data.code) return { ok: false, error: illegal("in-another-lobby") };
       const resumed = store.resume(code, token);
       if (!resumed.ok) return resumed;
-      const { lobby, player } = resumed;
+      const { lobby, player, wasAway } = resumed;
       // A refresh can reach the server before it noticed the old connection
       // dropped. The new connection takes over; the old one is detached first
       // so its disconnect doesn't mark the player as away again.
@@ -241,6 +254,9 @@ export function createLobbyModule(
         }
       }
       enter(socket, lobby, player.seat);
+      // A refresh that beat the old connection's disconnect was never "away".
+      if (wasAway) options.onPresence?.(code, player.seat, "back");
+      options.onEntered?.(socket);
       broadcastState(lobby);
       options.onResumed?.(socket);
       return { ok: true, data: { code, seat: player.seat, token: player.token } };
@@ -280,7 +296,10 @@ export function createLobbyModule(
       // series there is nothing to keep it for, so the player leaves at once.
       const lobby = store.setConnected(code, seat, false);
       if (lobby?.status === "finished") return dropAwayAfterGame(code);
-      if (lobby) broadcastState(lobby);
+      if (lobby) {
+        options.onPresence?.(code, seat, "away");
+        broadcastState(lobby);
+      }
     },
 
     /** Removes idle lobbies and tells their players. Run on a timer. */

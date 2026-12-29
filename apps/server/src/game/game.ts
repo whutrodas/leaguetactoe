@@ -96,6 +96,7 @@ const REJECTIONS: Record<GameErrorReason, string> = {
   "in-another-lobby": "Leave your current lobby first",
   disconnected: "Disconnected",
   "settings-locked": "Settings can't change once the game has started",
+  "chat-links": "Links are not allowed in chat",
 };
 
 /** An `illegal-action` error with its reason, so clients can translate it. */
@@ -245,6 +246,13 @@ export class Game {
     if (this.series.status === "finished") return null;
     // Between rounds the next wake-up is the start of the next round.
     return this.round.status === "playing" ? this.round.deadline : this.nextRoundAt;
+  }
+
+  /** The label keys of a cell's row and column categories, for the game log. */
+  cellLabels(cell: number): { row: string; col: string } | null {
+    const row = this.grid.rows[Math.floor(cell / 3)];
+    const col = this.grid.cols[cell % 3];
+    return row && col ? { row: row.labelKey, col: col.labelKey } : null;
   }
 
   /** One example answer for each cell nobody claimed, or null while the round is on. */

@@ -105,7 +105,8 @@
       "name-taken": "L'autre joueur utilise déjà ce nom.",
       "in-another-lobby": "Quittez d'abord votre salon actuel.",
       "disconnected": "Vous avez été déconnecté. Veuillez réessayer.",
-      "settings-locked": "Les paramètres ne peuvent plus changer une fois la partie lancée."
+      "settings-locked": "Les paramètres ne peuvent plus changer une fois la partie lancée.",
+      "chat-links": "Les liens ne sont pas autorisés dans le chat."
     }
   },
   "footer": {
@@ -299,5 +300,39 @@
     "forfeitYes": "Oui, abandonner",
     "forfeitNo": "Continuer à jouer",
     "opponentLeft": "{{name}} a quitté le salon."
+  },
+  "chat": {
+    "title": "Chat",
+    "label": "Message",
+    "placeholder": "Écrire un message",
+    "send": "Envoyer",
+    "mute": "Masquer {{name}}",
+    "unmute": "Afficher {{name}}",
+    "mutedNote": "Les messages de {{name}} sont masqués.",
+    "unread": "{{count}} nouveaux messages",
+    "empty": "Aucun message pour l'instant. Dites bonjour !",
+    "log": {
+      "turn": {
+        "claimed": "{{name}} a pris {{row}} × {{col}} avec {{champion}}",
+        "stolen": "{{name}} a volé {{row}} × {{col}} avec {{champion}}",
+        "wrong": "{{name}} a essayé {{champion}} pour {{row}} × {{col}} : raté",
+        "already-used": "{{name}} a essayé {{champion}}, déjà utilisé",
+        "timeout": "{{name}} a manqué de temps"
+      },
+      "draw-offered": "{{name}} propose un match nul",
+      "draw-accepted": "{{name}} a accepté le match nul",
+      "draw-declined": "{{name}} a refusé le match nul",
+      "round-started": "La manche {{round}} commence",
+      "round-won": "{{name}} a gagné la manche {{round}}",
+      "round-draw": "La manche {{round}} se termine par un match nul",
+      "series-won": "{{name}} a gagné la série",
+      "forfeit": "{{name}} a abandonné",
+      "presence": {
+        "joined": "{{name}} a rejoint la partie",
+        "left": "{{name}} est parti",
+        "away": "{{name}} a perdu la connexion",
+        "back": "{{name}} est de retour"
+      }
+    }
   }
 }
