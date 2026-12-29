@@ -111,7 +111,7 @@ export function WaitingRoom({ lobby, seat }: { lobby: LobbyState; seat: number |
 
         <ShareLobby code={lobby.code} />
 
-        <button type="button" className="link" onClick={() => void leave()}>
+        <button type="button" className="leave" onClick={() => void leave()}>
           {t("lobby.leave")}
         </button>
       </section>

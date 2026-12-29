@@ -293,6 +293,12 @@ button.theme-toggle {
   width: 100%;
 }
 
+/* Leave lobby: a full-width outlined button at the bottom of the lobby card. */
+button.leave {
+  width: 100%;
+  margin-top: 1.25rem;
+}
+
 /* The invite sits inside the lobby card, under the players, so it drops its own frame. */
 .lobby-info .share {
   margin-top: 1.25rem;
