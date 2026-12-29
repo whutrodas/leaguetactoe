@@ -52,16 +52,10 @@ export function GameScreen({ lobby }: { lobby: LobbyState }) {
     setError(null);
   }, [turnKey]);
 
-  // The forfeit question is a modal: Escape closes it, and "Keep playing" has the focus, so a
-  // stray Enter doesn't give the series away.
+  // "Keep playing" takes the focus when the forfeit question opens, so a stray Enter doesn't give
+  // the series away.
   useEffect(() => {
-    if (!confirmForfeit) return;
-    keepPlaying.current?.focus();
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setConfirmForfeit(false);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    if (confirmForfeit) keepPlaying.current?.focus();
   }, [confirmForfeit]);
 
   const champions = useMemo(
@@ -195,7 +189,8 @@ export function GameScreen({ lobby }: { lobby: LobbyState }) {
         </header>
 
         {playing && (
-          <p className={`turn-label ${myTurn ? "mine" : "theirs"}`} aria-live="polite">
+          // Read out, not shown: the board's frame in the player's color shows whose turn it is.
+          <p className="turn-label visually-hidden" aria-live="polite">
             {myTurn ? t("game.yourTurn") : t("game.theirTurn", { name: nameOf(round.turn) })}
           </p>
         )}
@@ -312,37 +307,31 @@ export function GameScreen({ lobby }: { lobby: LobbyState }) {
           </section>
         )}
 
-        {series.status === "playing" && (
-          <button type="button" className="forfeit" onClick={() => setConfirmForfeit(true)}>
-            {t("game.forfeit")}
-          </button>
-        )}
+        {series.status === "playing" &&
+          (confirmForfeit ? (
+            // The question in a box beside the board, like a draw offer.
+            <section className="panel forfeit-panel" aria-labelledby={forfeitTitle}>
+              <h2 id={forfeitTitle}>{t("game.forfeitConfirm")}</h2>
+              <div className="panel-actions">
+                <button
+                  type="button"
+                  className="danger"
+                  disabled={busy}
+                  onClick={() => void act(forfeitGame)}
+                >
+                  {t("game.forfeitYes")}
+                </button>
+                <button ref={keepPlaying} type="button" onClick={() => setConfirmForfeit(false)}>
+                  {t("game.forfeitNo")}
+                </button>
+              </div>
+            </section>
+          ) : (
+            <button type="button" className="forfeit" onClick={() => setConfirmForfeit(true)}>
+              {t("game.forfeit")}
+            </button>
+          ))}
       </aside>
-
-      {series.status === "playing" && confirmForfeit && (
-        // A click on the dimmed backdrop, outside the box, closes it like "Keep playing".
-        <div
-          className="modal-layer"
-          onClick={(event) => event.target === event.currentTarget && setConfirmForfeit(false)}
-        >
-          <div className="modal" role="dialog" aria-modal="true" aria-labelledby={forfeitTitle}>
-            <h2 id={forfeitTitle}>{t("game.forfeitConfirm")}</h2>
-            <div className="panel-actions">
-              <button
-                type="button"
-                className="danger"
-                disabled={busy}
-                onClick={() => void act(forfeitGame)}
-              >
-                {t("game.forfeitYes")}
-              </button>
-              <button ref={keepPlaying} type="button" onClick={() => setConfirmForfeit(false)}>
-                {t("game.forfeitNo")}
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }

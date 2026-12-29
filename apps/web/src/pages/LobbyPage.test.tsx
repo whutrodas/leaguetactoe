@@ -221,7 +221,9 @@ describe("waiting room as guest", () => {
     expect((screen.getByLabelText("Series format") as HTMLSelectElement).matches(":disabled")).toBe(
       true,
     );
-    expect(screen.queryByRole("button", { name: "Start game" })).toBeNull();
+    expect((screen.getByRole("button", { name: "Start game" }) as HTMLButtonElement).disabled).toBe(
+      true,
+    );
     expect(screen.getByText("Only the host can change these and start the game.")).toBeTruthy();
   });
 });
@@ -270,7 +272,9 @@ describe("opening a lobby link", () => {
     fireEvent.click(screen.getByRole("button", { name: "Join" }));
     // The server announces the lobby before it answers the join.
     server("lobby:state", withGuest);
-    expect(screen.queryByRole("button", { name: "Start game" })).toBeNull();
+    expect((screen.getByRole("button", { name: "Start game" }) as HTMLButtonElement).disabled).toBe(
+      true,
+    );
     expect(screen.getByText("Only the host can change these and start the game.")).toBeTruthy();
   });
 

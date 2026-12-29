@@ -294,6 +294,11 @@ button.theme-toggle {
   width: 100%;
 }
 
+/* A Start button that can't be pressed yet (the guest's, or before both players are here). */
+.lobby-settings button.primary:disabled {
+  cursor: not-allowed;
+}
+
 /* Leave lobby: a full-width outlined button at the bottom of the lobby card. */
 button.leave {
   width: 100%;
@@ -345,7 +350,7 @@ button.copy {
   outline: none;
 }
 
-/* Join: filled gold, the same action color as Create lobby, joined to the code field. */
+/* Join: like the copy button, inside the code field's outline with a divider of the same color. */
 .copy-row > button.join-button {
   flex: none;
   padding: 0 1.25rem;
@@ -353,13 +358,7 @@ button.copy {
   border-left: 1px solid;
   border-left-color: inherit;
   border-radius: 0;
-  background: var(--gold);
-  color: var(--bg);
-  font-weight: 700;
-}
-
-.copy-row > button.join-button:hover:not(:disabled) {
-  background: var(--gold-bright);
+  background: transparent;
 }
 
 /* A link that does what a button does (going back home), so it looks like one. */
@@ -560,14 +559,33 @@ button.copy.done {
   display: grid;
   gap: 1.5rem;
   justify-items: center;
-  width: min(56rem, 100%);
+  width: min(28rem, 100%);
 }
 
 .home-info {
   display: grid;
   gap: 1.5rem;
+  align-content: start;
   width: 100%;
-  grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+}
+
+/* On a wide screen the texts sit to the right of creating and joining. */
+@media (min-width: 900px) {
+  .home-page {
+    grid-template-columns: 28rem minmax(0, 32rem);
+    align-items: start;
+    width: auto;
+  }
+}
+
+/* Descriptive texts are justified, with hyphens so short lines don't get wide gaps. */
+.home .tagline,
+.home-info p,
+.steps li,
+.settings .hint,
+.footer p {
+  hyphens: auto;
+  text-align: justify;
 }
 
 .home-info .card {
@@ -616,7 +634,6 @@ button.copy.done {
 
 .home .tagline {
   color: var(--text);
-  text-align: center;
 }
 
 .join input {
@@ -776,8 +793,9 @@ button.link {
 }
 
 /* Forfeit: an outlined button in the opponent's red, so it is easy to find but not the main action. */
+/* As wide as its label, at the start of the column. */
 .game-side > button.forfeit {
-  min-width: 10rem;
+  justify-self: start;
   padding: 0.65rem 1.4rem;
   border: 1.5px solid var(--danger);
   transition:
@@ -826,7 +844,6 @@ button.link {
     grid-template-columns: minmax(0, 1fr) var(--board) minmax(14rem, 1fr);
     grid-template-areas:
       ". match ."
-      ". turn ."
       ". board side";
     column-gap: 1.5rem;
     width: 100%;
@@ -849,10 +866,6 @@ button.link {
     grid-area: match;
   }
 
-  .game-main > .turn-label {
-    grid-area: turn;
-  }
-
   /* The board, or its loading text. Not the picker: it covers the screen, and
      align-self would shrink it to the top. */
   .game-main > :not(.match, .turn-label, .picker-layer) {
@@ -868,11 +881,6 @@ button.link {
 
   .game-side > :first-child {
     margin-top: 0;
-  }
-
-  /* In the narrow column a centered Forfeit button floats away from the text above it. */
-  .game-side > button.forfeit {
-    justify-self: start;
   }
 }
 
@@ -940,10 +948,11 @@ button.link {
   opacity: 0.45;
 }
 
+/* The player whose turn it is gets a ring in their color, drawn inside the circle so it stays the
+   timer's size. */
 .player.active .avatar {
-  box-shadow:
-    0 0 0 3px var(--bg),
-    0 0 0 5px var(--side);
+  border-color: var(--side);
+  box-shadow: inset 0 0 0 2px var(--side);
 }
 
 .player-name {
@@ -1014,26 +1023,14 @@ button.link {
   font-variant-numeric: tabular-nums;
 }
 
-/* Whose turn it is shows in that player's color three times over: the label, the timer ring and
-   the board's frame. Blue is the viewer, red the opponent. */
+/* Whose turn it is shows in that player's color on the timer ring and the board's frame. Blue is
+   the viewer, red the opponent. The turn text is only read out. */
 .game.turn-mine {
   --turn: var(--blue);
 }
 
 .game.turn-theirs {
   --turn: var(--danger);
-}
-
-.turn-label {
-  justify-self: center;
-  margin: 0;
-  padding: 0.3rem 1.1rem;
-  border: 1.5px solid var(--turn, var(--border));
-  border-radius: var(--radius-control);
-  background: color-mix(in srgb, var(--turn, var(--border)) 14%, var(--bg-raised));
-  color: var(--turn, var(--text));
-  font-weight: 700;
-  text-align: center;
 }
 
 .game.turn-mine .board,
@@ -1446,11 +1443,20 @@ button.link {
   border-radius: 0;
 }
 
+/* Less side padding, so two answers fit side by side on one line each in the narrow column. */
+.panel-actions button {
+  padding-inline: 0.5rem;
+}
+
 /* Two answers side by side, the same size. */
 .panel-actions {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 0.5rem;
+}
+
+.forfeit-panel {
+  --tone: var(--danger);
 }
 
 button.danger {
@@ -1462,36 +1468,6 @@ button.danger {
 
 button.danger:hover:not(:disabled) {
   background: color-mix(in srgb, var(--danger) 80%, var(--gold-bright));
-}
-
-/* A box over the dimmed page, for a question that must be answered before going on. */
-.modal-layer {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  display: grid;
-  place-items: center;
-  padding: 1rem;
-  background: rgb(0 0 0 / 0.6);
-}
-
-.modal {
-  display: grid;
-  gap: 1rem;
-  width: min(26rem, 100%);
-  padding: 1.25rem;
-  border: 1px solid var(--danger);
-  background: var(--bg-raised);
-  box-shadow: 0 8px 32px rgb(0 0 0 / 0.45);
-}
-
-.modal h2 {
-  margin: 0;
-  color: var(--gold-bright);
-  font-family: var(--font-body);
-  font-size: 1.15rem;
-  font-weight: 700;
-  line-height: 1.35;
 }
 
 @media (max-width: 480px) {

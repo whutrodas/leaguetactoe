@@ -284,17 +284,17 @@ describe("GameScreen", () => {
     await waitFor(() => expect(request).toHaveBeenCalledWith("game:forfeit", {}));
   });
 
-  it("asks in a modal that Escape closes, with the focus on keeping playing", () => {
+  it("asks in a box in place of the button, with the focus on keeping playing", () => {
     renderGame();
     server("game:state", game());
     fireEvent.click(screen.getByRole("button", { name: "Forfeit" }));
-    const dialog = screen.getByRole("dialog", {
-      name: "Give up and let your opponent win the series?",
-    });
+    expect(
+      screen.getByRole("region", { name: "Give up and let your opponent win the series?" }),
+    ).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Forfeit" })).toBeNull();
     expect(document.activeElement?.textContent).toBe("Keep playing");
-    expect(dialog).toBeTruthy();
-    fireEvent.keyDown(window, { key: "Escape" });
-    expect(screen.queryByRole("dialog")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Keep playing" }));
+    expect(screen.getByRole("button", { name: "Forfeit" })).toBeTruthy();
     expect(request).not.toHaveBeenCalled();
   });
 

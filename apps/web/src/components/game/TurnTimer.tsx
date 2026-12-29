@@ -1,6 +1,8 @@
 import { useTranslation } from "react-i18next";
 
-const RADIUS = 30;
+// The ring's outer edge (radius plus half the 5-unit stroke) reaches the 72-unit box, so the ring
+// is exactly as big as the player rings beside it.
+const RADIUS = 33.5;
 const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
 
 interface Props {
