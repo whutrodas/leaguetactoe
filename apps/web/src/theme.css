@@ -622,6 +622,7 @@ button.copy.done {
   text-align: justify;
 }
 
+.home-page .card,
 .home-info .card {
   width: 100%;
 }

@@ -31,7 +31,7 @@
         "s2": "En tu turno, elige una casilla y nombra un campeón que cumpla su fila y su columna.",
         "s3": "Una respuesta correcta conquista la casilla. Una incorrecta, o quedarte sin tiempo, pasa el turno.",
         "s4": "Cada campeón solo puede conquistar una casilla por ronda. Haz tres en raya para ganar la ronda.",
-        "s5": "Juega una sola ronda, o al mejor de 3 o de 5.",
+        "s5": "Juega una sola ronda, o al mejor de 3 o de 5, o sin fin.",
         "s6": "Con los robos activados, también puedes quitarle una casilla a tu rival, hasta 3 veces por ronda."
       }
     }

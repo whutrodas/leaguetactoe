@@ -31,7 +31,7 @@
         "s2": "On your turn, pick a square and name a champion that fits both its row and its column.",
         "s3": "A right answer claims the square. A wrong answer, or running out of time, passes the turn.",
         "s4": "Each champion can claim only one square per round. Get three in a row to win the round.",
-        "s5": "Play a single round, or a best of 3 or 5.",
+        "s5": "Play a single round, a best of 3 or 5, or endless.",
         "s6": "With steals on, you can also take a square your opponent holds, up to 3 times per round."
       }
     }

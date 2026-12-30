@@ -31,7 +31,7 @@
         "s2": "Sıra sendeyken bir kare seç ve hem satırına hem sütununa uyan bir şampiyonun adını ver.",
         "s3": "Doğru cevap kareyi alır. Yanlış cevap ya da sürenin bitmesi sırayı karşıya geçirir.",
         "s4": "Her şampiyon bir turda yalnızca bir kare alabilir. Turu kazanmak için üçünü yan yana getir.",
-        "s5": "Tek tur ya da 3 veya 5 maçlık seri oyna.",
+        "s5": "Tek tur ya da 3 veya 5 maçlık seri ya da sonsuz oyna.",
         "s6": "Çalma açıksa rakibinin bir karesini de alabilirsin, turda en fazla 3 kez."
       }
     }

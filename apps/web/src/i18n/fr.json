@@ -31,7 +31,7 @@
         "s2": "À votre tour, choisissez une case et citez un champion qui correspond à sa ligne et à sa colonne.",
         "s3": "Une bonne réponse prend la case. Une mauvaise réponse, ou le temps écoulé, passe le tour.",
         "s4": "Chaque champion ne peut prendre qu'une case par manche. Alignez-en trois pour gagner la manche.",
-        "s5": "Jouez une seule manche, ou en 2 ou 3 manches gagnantes.",
+        "s5": "Jouez une seule manche, ou en 2 ou 3 manches gagnantes, ou sans fin.",
         "s6": "Avec les vols activés, vous pouvez aussi prendre une case à votre adversaire, jusqu'à 3 fois par manche."
       }
     }

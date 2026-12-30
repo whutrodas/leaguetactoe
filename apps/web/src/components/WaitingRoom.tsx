@@ -67,9 +67,34 @@ export function WaitingRoom({ lobby, seat }: { lobby: LobbyState; seat: number |
   const startHint =
     isHost && lobby.players.length === 2 && !everyoneHere ? t("lobby.startNeedsConnected") : null;
 
-  // Left: the lobby, its players and the invite. Right: the settings and the start button.
+  // Left: the settings and the start button. Middle: the lobby, its players and the invite. Right: the chat.
   return (
     <div className="lobby">
+      <section className="card lobby-settings">
+        <SettingsForm
+          settings={draft ?? lobby.settings}
+          editable={isHost}
+          onChange={(s) => void change(s)}
+        />
+
+        {startHint && <p className="hint">{startHint}</p>}
+        {error && (
+          <p role="alert" className="error">
+            {error}
+          </p>
+        )}
+        {/* Last in the card, level with Leave lobby in the other card. The guest sees it too,
+            disabled: only the host starts. */}
+        <button
+          type="button"
+          className="primary start"
+          disabled={!isHost || !everyoneHere || starting}
+          onClick={() => void start()}
+        >
+          {starting ? t("lobby.starting") : t("lobby.start")}
+        </button>
+      </section>
+
       <section className="card lobby-info">
         <h1>{t("lobby.title", { code: lobby.code })}</h1>
 
@@ -111,31 +136,6 @@ export function WaitingRoom({ lobby, seat }: { lobby: LobbyState; seat: number |
 
         <button type="button" className="leave" onClick={() => void leave()}>
           {t("lobby.leave")}
-        </button>
-      </section>
-
-      <section className="card lobby-settings">
-        <SettingsForm
-          settings={draft ?? lobby.settings}
-          editable={isHost}
-          onChange={(s) => void change(s)}
-        />
-
-        {startHint && <p className="hint">{startHint}</p>}
-        {error && (
-          <p role="alert" className="error">
-            {error}
-          </p>
-        )}
-        {/* Last in the card, level with Leave lobby in the other card. The guest sees it too,
-            disabled: only the host starts. */}
-        <button
-          type="button"
-          className="primary start"
-          disabled={!isHost || !everyoneHere || starting}
-          onClick={() => void start()}
-        >
-          {starting ? t("lobby.starting") : t("lobby.start")}
         </button>
       </section>
 
