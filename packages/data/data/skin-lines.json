@@ -1,5 +1,5 @@
 {
-  "patch": "16.23",
+  "patch": "16.24",
   "skinLines": [
     {
       "id": 22,
@@ -2463,6 +2463,7 @@
         "Malzahar",
         "Singed",
         "Syndra",
+        "Volibear",
         "Ziggs"
       ]
     },
@@ -2503,6 +2504,7 @@
         "Teemo",
         "Tristana",
         "Veigar",
+        "Yorick",
         "Zilean"
       ]
     },
@@ -2979,6 +2981,7 @@
         "Morgana",
         "Orianna",
         "Rengar",
+        "Riven",
         "Sejuani",
         "Sivir",
         "Sona",
@@ -3046,6 +3049,7 @@
         "Lulu",
         "MasterYi",
         "Milio",
+        "Nami",
         "Neeko",
         "Orianna",
         "Poppy",
