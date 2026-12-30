@@ -31,7 +31,7 @@
         "s2": "Sıra sendeyken bir kare seç ve hem satırına hem sütununa uyan bir şampiyonun adını ver.",
         "s3": "Doğru cevap kareyi alır. Yanlış cevap ya da sürenin bitmesi sırayı karşıya geçirir.",
         "s4": "Her şampiyon bir turda yalnızca bir kare alabilir. Turu kazanmak için üçünü yan yana getir.",
-        "s5": "Tek tur ya da 3 veya 5 maçlık seri oyna.",
+        "s5": "Tek tur ya da 3 veya 5 maçlık seri ya da sonsuz oyna.",
         "s6": "Çalma açıksa rakibinin bir karesini de alabilirsin, turda en fazla 3 kez."
       }
     }
@@ -105,7 +105,8 @@
       "name-taken": "Diğer oyuncu bu adı zaten kullanıyor.",
       "in-another-lobby": "Önce mevcut lobinden çık.",
       "disconnected": "Bağlantın koptu. Lütfen tekrar dene.",
-      "settings-locked": "Oyun başladıktan sonra ayarlar değiştirilemez."
+      "settings-locked": "Oyun başladıktan sonra ayarlar değiştirilemez.",
+      "chat-links": "Sohbette bağlantılara izin verilmez."
     }
   },
   "footer": {
@@ -299,5 +300,39 @@
     "forfeitYes": "Evet, pes et",
     "forfeitNo": "Oynamaya devam et",
     "opponentLeft": "{{name}} odadan ayrıldı."
+  },
+  "chat": {
+    "title": "Sohbet",
+    "label": "Mesaj",
+    "placeholder": "Bir mesaj yaz",
+    "send": "Gönder",
+    "mute": "{{name}} adlı oyuncuyu sustur",
+    "unmute": "{{name}} adlı oyuncunun sesini aç",
+    "mutedNote": "{{name}} adlı oyuncunun mesajları gizli.",
+    "unread": "{{count}} yeni mesaj",
+    "empty": "Henüz mesaj yok. Merhaba de!",
+    "log": {
+      "turn": {
+        "claimed": "{{name}}, {{champion}} ile {{row}} × {{col}} hücresini aldı",
+        "stolen": "{{name}}, {{champion}} ile {{row}} × {{col}} hücresini çaldı",
+        "wrong": "{{name}} yanlış tahmin etti",
+        "already-used": "{{name}}, {{champion}} dedi ama zaten kullanılmıştı",
+        "timeout": "{{name}} süresini doldurdu"
+      },
+      "draw-offered": "{{name}} beraberlik teklif etti",
+      "draw-accepted": "{{name}} beraberliği kabul etti",
+      "draw-declined": "{{name}} beraberliği reddetti",
+      "round-started": "{{round}}. tur başladı",
+      "round-won": "{{name}} {{round}}. turu kazandı",
+      "round-draw": "{{round}}. tur berabere bitti",
+      "series-won": "{{name}} seriyi kazandı",
+      "forfeit": "{{name}} pes etti",
+      "presence": {
+        "joined": "{{name}} katıldı",
+        "left": "{{name}} ayrıldı",
+        "away": "{{name}} bağlantısını kaybetti",
+        "back": "{{name}} geri döndü"
+      }
+    }
   }
 }

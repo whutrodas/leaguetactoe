@@ -31,7 +31,7 @@
         "s2": "En tu turno, elige una casilla y nombra un campeón que cumpla su fila y su columna.",
         "s3": "Una respuesta correcta conquista la casilla. Una incorrecta, o quedarte sin tiempo, pasa el turno.",
         "s4": "Cada campeón solo puede conquistar una casilla por ronda. Haz tres en raya para ganar la ronda.",
-        "s5": "Juega una sola ronda, o al mejor de 3 o de 5.",
+        "s5": "Juega una sola ronda, o al mejor de 3 o de 5, o sin fin.",
         "s6": "Con los robos activados, también puedes quitarle una casilla a tu rival, hasta 3 veces por ronda."
       }
     }
@@ -105,7 +105,8 @@
       "name-taken": "El otro jugador ya usa ese nombre.",
       "in-another-lobby": "Sal primero de tu sala actual.",
       "disconnected": "Se perdió la conexión. Inténtalo de nuevo.",
-      "settings-locked": "Los ajustes no se pueden cambiar una vez empezada la partida."
+      "settings-locked": "Los ajustes no se pueden cambiar una vez empezada la partida.",
+      "chat-links": "No se permiten enlaces en el chat."
     }
   },
   "footer": {
@@ -299,5 +300,39 @@
     "forfeitYes": "Sí, rendirme",
     "forfeitNo": "Seguir jugando",
     "opponentLeft": "{{name}} salió de la sala."
+  },
+  "chat": {
+    "title": "Chat",
+    "label": "Mensaje",
+    "placeholder": "Escribe un mensaje",
+    "send": "Enviar",
+    "mute": "Silenciar a {{name}}",
+    "unmute": "Dejar de silenciar a {{name}}",
+    "mutedNote": "Los mensajes de {{name}} están ocultos.",
+    "unread": "{{count}} mensajes nuevos",
+    "empty": "Aún no hay mensajes. ¡Saluda!",
+    "log": {
+      "turn": {
+        "claimed": "{{name}} reclamó {{row}} × {{col}} con {{champion}}",
+        "stolen": "{{name}} robó {{row}} × {{col}} con {{champion}}",
+        "wrong": "{{name}} falló",
+        "already-used": "{{name}} probó {{champion}}, que ya estaba usado",
+        "timeout": "A {{name}} se le acabó el tiempo"
+      },
+      "draw-offered": "{{name}} ofreció un empate",
+      "draw-accepted": "{{name}} aceptó el empate",
+      "draw-declined": "{{name}} rechazó el empate",
+      "round-started": "Comenzó la ronda {{round}}",
+      "round-won": "{{name}} ganó la ronda {{round}}",
+      "round-draw": "La ronda {{round}} terminó en empate",
+      "series-won": "{{name}} ganó la serie",
+      "forfeit": "{{name}} se rindió",
+      "presence": {
+        "joined": "{{name}} se unió",
+        "left": "{{name}} se fue",
+        "away": "{{name}} perdió la conexión",
+        "back": "{{name}} volvió"
+      }
+    }
   }
 }

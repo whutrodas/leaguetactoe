@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
+  CHAT_MAX_LENGTH,
+  ChatEntrySchema,
+  ChatHistorySchema,
   DEFAULT_LOBBY_SETTINGS,
   GameStateSchema,
   LobbySettingsSchema,
@@ -41,8 +44,8 @@ describe("parseClientPayload", () => {
   });
 
   it("has a schema for every client and server event", () => {
-    expect(Object.keys(clientEvents)).toHaveLength(12);
-    expect(Object.keys(serverEvents)).toHaveLength(5);
+    expect(Object.keys(clientEvents)).toHaveLength(13);
+    expect(Object.keys(serverEvents)).toHaveLength(7);
   });
 });
 
@@ -93,5 +96,64 @@ describe("game state", () => {
     expect(
       GameStateSchema.safeParse({ ...state, round: { ...round, answers: [[]] } }).success,
     ).toBe(false);
+  });
+});
+
+describe("chat", () => {
+  it("trims a message and rejects an empty or too long one", () => {
+    expect(parseClientPayload("chat:send", { text: "  gg  " })).toEqual({
+      ok: true,
+      payload: { text: "gg" },
+    });
+    for (const text of ["", "   ", "x".repeat(CHAT_MAX_LENGTH + 1)]) {
+      expect(parseClientPayload("chat:send", { text }), JSON.stringify(text)).toMatchObject({
+        ok: false,
+        error: { code: "invalid-payload" },
+      });
+    }
+    expect(parseClientPayload("chat:send", { text: "x".repeat(CHAT_MAX_LENGTH) }).ok).toBe(true);
+  });
+
+  it("accepts every kind of feed entry and nothing else", () => {
+    const at = 1000;
+    const entries = [
+      { id: 0, at, kind: "message", seat: 1, text: "hi" },
+      {
+        id: 1,
+        at,
+        kind: "log",
+        event: {
+          type: "turn",
+          outcome: "claimed",
+          seat: 0,
+          championId: "Ahri",
+          row: "a",
+          col: "b",
+        },
+      },
+      {
+        id: 2,
+        at,
+        kind: "log",
+        event: {
+          type: "turn",
+          outcome: "timeout",
+          seat: 0,
+          championId: null,
+          row: null,
+          col: null,
+        },
+      },
+      { id: 3, at, kind: "log", event: { type: "presence", seat: 1, change: "away" } },
+      { id: 4, at, kind: "log", event: { type: "round-won", seat: 1, round: 2 } },
+    ];
+    for (const entry of entries) expect(ChatEntrySchema.safeParse(entry).success).toBe(true);
+    expect(
+      ChatEntrySchema.safeParse({ id: 5, at, kind: "message", seat: 2, text: "x" }).success,
+    ).toBe(false);
+    expect(
+      ChatEntrySchema.safeParse({ id: 5, at, kind: "log", event: { type: "nope" } }).success,
+    ).toBe(false);
+    expect(ChatHistorySchema.safeParse({ entries }).success).toBe(true);
   });
 });

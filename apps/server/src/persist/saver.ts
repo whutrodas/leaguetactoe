@@ -1,4 +1,4 @@
-import type { RevealedCell } from "@leaguetactoe/shared";
+import type { ChatEntry, RevealedCell } from "@leaguetactoe/shared";
 import type { GameSnapshot } from "../game/game.js";
 import type { Lobby } from "../lobby/store.js";
 
@@ -45,6 +45,8 @@ export interface LobbySnapshot {
   version: typeof SNAPSHOT_VERSION;
   lobby: Lobby;
   game: { game: GameSnapshot; reveal: RevealedCell[] | null } | null;
+  /** The room's chat and log. Missing in snapshots saved before chat existed. */
+  chat?: ChatEntry[];
 }
 
 /** Bump when the saved shape changes; older snapshots are then ignored. */

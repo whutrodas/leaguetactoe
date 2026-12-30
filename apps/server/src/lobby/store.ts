@@ -209,7 +209,10 @@ export class LobbyStore {
    * joining. A wrong code and a wrong token look the same, so a guess reveals
    * nothing about which lobbies exist.
    */
-  resume(code: string, token: string): StoreResult<{ lobby: Lobby; player: LobbyPlayer }> {
+  resume(
+    code: string,
+    token: string,
+  ): StoreResult<{ lobby: Lobby; player: LobbyPlayer; wasAway: boolean }> {
     const lobby = this.lobbies.get(code);
     const given = Buffer.from(token);
     const player = lobby?.players.find((p) => {
@@ -217,10 +220,11 @@ export class LobbyStore {
       return known.length === given.length && timingSafeEqual(known, given);
     });
     if (!lobby || !player) return fail("lobby-not-found", "That session is no longer available");
+    const wasAway = !player.connected;
     player.connected = true;
     player.disconnectedAt = undefined;
     lobby.lastActivity = this.now();
-    return { ok: true, lobby, player };
+    return { ok: true, lobby, player, wasAway };
   }
 
   /**

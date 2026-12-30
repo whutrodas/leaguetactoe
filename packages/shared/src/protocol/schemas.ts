@@ -223,6 +223,8 @@ export const GAME_ERROR_REASONS = [
   "in-another-lobby",
   "disconnected",
   "settings-locked",
+  // Chat
+  "chat-links",
 ] as const;
 export const GameErrorReasonSchema = z.enum(GAME_ERROR_REASONS);
 export type GameErrorReason = z.infer<typeof GameErrorReasonSchema>;

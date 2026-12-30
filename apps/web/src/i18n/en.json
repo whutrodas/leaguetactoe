@@ -31,7 +31,7 @@
         "s2": "On your turn, pick a square and name a champion that fits both its row and its column.",
         "s3": "A right answer claims the square. A wrong answer, or running out of time, passes the turn.",
         "s4": "Each champion can claim only one square per round. Get three in a row to win the round.",
-        "s5": "Play a single round, or a best of 3 or 5.",
+        "s5": "Play a single round, a best of 3 or 5, or endless.",
         "s6": "With steals on, you can also take a square your opponent holds, up to 3 times per round."
       }
     }
@@ -105,7 +105,8 @@
       "name-taken": "The other player already uses that name.",
       "in-another-lobby": "Leave your current lobby first.",
       "disconnected": "You were disconnected. Please try again.",
-      "settings-locked": "Settings can't change once the game has started."
+      "settings-locked": "Settings can't change once the game has started.",
+      "chat-links": "Links aren't allowed in chat."
     }
   },
   "footer": {
@@ -299,5 +300,39 @@
     "forfeitYes": "Yes, forfeit",
     "forfeitNo": "Keep playing",
     "opponentLeft": "{{name}} left the lobby."
+  },
+  "chat": {
+    "title": "Chat",
+    "label": "Message",
+    "placeholder": "Write a message",
+    "send": "Send",
+    "mute": "Mute {{name}}",
+    "unmute": "Unmute {{name}}",
+    "mutedNote": "{{name}}'s messages are hidden.",
+    "unread": "{{count}} new messages",
+    "empty": "No messages yet. Say hi!",
+    "log": {
+      "turn": {
+        "claimed": "{{name}} claimed {{row}} × {{col}} with {{champion}}",
+        "stolen": "{{name}} stole {{row}} × {{col}} with {{champion}}",
+        "wrong": "{{name}} guessed wrong",
+        "already-used": "{{name}} tried {{champion}}, which was already used",
+        "timeout": "{{name}} ran out of time"
+      },
+      "draw-offered": "{{name}} offered a draw",
+      "draw-accepted": "{{name}} accepted the draw",
+      "draw-declined": "{{name}} declined the draw",
+      "round-started": "Round {{round}} started",
+      "round-won": "{{name}} won round {{round}}",
+      "round-draw": "Round {{round}} ended in a draw",
+      "series-won": "{{name}} won the series",
+      "forfeit": "{{name}} forfeited",
+      "presence": {
+        "joined": "{{name}} joined",
+        "left": "{{name}} left",
+        "away": "{{name}} lost connection",
+        "back": "{{name}} is back"
+      }
+    }
   }
 }

@@ -3,6 +3,7 @@ import type { AddressInfo } from "node:net";
 import type { ClientToServerEvents, ServerToClientEvents } from "@leaguetactoe/shared";
 import { Server } from "socket.io";
 import type { ServerConfig } from "./config.js";
+import { createChatModule } from "./chat/chat.js";
 import { registerHandlers, type Handlers, type SocketData } from "./handlers.js";
 import { createLobbyModule, forwardedAddress, forwardedFor } from "./lobby/handlers.js";
 import { LobbyStore } from "./lobby/store.js";
@@ -100,16 +101,24 @@ export function createApp(config: ServerConfig, options: AppOptions = {}): App {
         snapshot: (code) => {
           const saved = store.get(code);
           if (!saved) return undefined;
-          return { version: SNAPSHOT_VERSION, lobby: saved, game: game.snapshot(code) };
+          return {
+            version: SNAPSHOT_VERSION,
+            lobby: saved,
+            game: game.snapshot(code),
+            chat: chat.snapshot(code),
+          };
         },
       })
     : undefined;
   const markChanged = (code: string) => saver?.markChanged(code);
 
+  const chat = createChatModule(io, { now: options.now, onChanged: markChanged });
+
   const game = createGameModule(io, store, indexed, {
     now: options.now,
     random: options.random,
     scheduler: options.scheduler,
+    log: chat.log,
     onLobbyChanged: (code) => {
       const changed = store.get(code);
       if (!changed) return;
@@ -128,9 +137,11 @@ export function createApp(config: ServerConfig, options: AppOptions = {}): App {
     if (!saved || store.get(code)) return;
     const restored = store.restore(saved.lobby);
     if (!restored) return;
+    if (saved.chat) chat.restore(code, saved.chat);
     if (saved.game && !game.restore(code, saved.game)) {
       // The game can't be rebuilt (the dataset changed): drop the lobby.
       store.leave(code, 0);
+      chat.close(code);
       markChanged(code);
     }
   };
@@ -139,9 +150,12 @@ export function createApp(config: ServerConfig, options: AppOptions = {}): App {
     now: options.now,
     onClosed: (code) => {
       game.close(code);
+      chat.close(code);
       markChanged(code);
     },
     onResumed: game.sendState,
+    onEntered: chat.sendHistory,
+    onPresence: (code, seat, change) => chat.log(code, { type: "presence", seat, change }),
     onAbandoned: game.abandon,
     addressOf:
       config.trustProxy > 0 ? (socket) => forwardedAddress(socket, config.trustProxy) : undefined,
@@ -159,7 +173,16 @@ export function createApp(config: ServerConfig, options: AppOptions = {}): App {
       : undefined,
     reserve: saver ? (code) => saver.reserve(code) : undefined,
   });
-  const handlers: Handlers = { ...lobby.handlers, ...game.handlers, ...options.handlers };
+  const handlers: Handlers = {
+    ...lobby.handlers,
+    ...game.handlers,
+    ...chat.handlers,
+    ...options.handlers,
+  };
+  const sweep = () => {
+    lobby.sweep();
+    chat.prune();
+  };
 
   // A wrong TRUST_PROXY makes every player share one lobby creation limit, or
   // lets clients fake their address. Say so once, when the first request shows it.
@@ -182,7 +205,10 @@ export function createApp(config: ServerConfig, options: AppOptions = {}): App {
       }
     }
     registerHandlers(socket, handlers, { allow: lobby.allow, onEvent: lobby.onEvent });
-    socket.on("disconnect", () => lobby.onDisconnect(socket));
+    socket.on("disconnect", () => {
+      chat.forget(socket);
+      lobby.onDisconnect(socket);
+    });
   });
 
   let timer: NodeJS.Timeout | undefined;
@@ -192,12 +218,12 @@ export function createApp(config: ServerConfig, options: AppOptions = {}): App {
     io,
     store,
     gameFor: game.gameFor,
-    sweep: lobby.sweep,
+    sweep,
     listen: () =>
       new Promise((resolve, reject) => {
         httpServer.once("error", reject);
         httpServer.listen(config.port, config.host, () => {
-          timer = setInterval(lobby.sweep, SWEEP_INTERVAL_MS);
+          timer = setInterval(sweep, SWEEP_INTERVAL_MS);
           timer.unref();
           resolve((httpServer.address() as AddressInfo).port);
         });

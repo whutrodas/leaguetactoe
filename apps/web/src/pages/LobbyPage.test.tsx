@@ -18,6 +18,8 @@ vi.mock("../lib/connection.js", () => ({
   request: vi.fn(),
   enterLobby: vi.fn(),
   leaveLobby: vi.fn(),
+  // The chat panel in the waiting room loads the champion list from here.
+  SERVER_URL: "",
 }));
 const request = vi.mocked(connection.request);
 const enterLobby = vi.mocked(connection.enterLobby);

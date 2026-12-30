@@ -14,6 +14,7 @@ import {
   useSecondsLeft,
 } from "../../lib/game.js";
 import { championName, useChampions } from "../../lib/champions.js";
+import { ChatPanel } from "../chat/ChatPanel.js";
 import { Board } from "./Board.js";
 import { ChampionPicker } from "./ChampionPicker.js";
 import { PlayerCard } from "./PlayerCard.js";
@@ -223,113 +224,120 @@ export function GameScreen({ lobby }: { lobby: LobbyState }) {
       </div>
 
       <aside className="game-side">
-        {lobby.settings.steals && playing && (
-          <p className="hint">
-            {t("game.stealsLeft", {
-              mine: round.stealsLeft[seat],
-              theirs: round.stealsLeft[opponentSeat],
-            })}
-          </p>
-        )}
+        <div className="side-top">
+          {lobby.settings.steals && playing && (
+            <p className="hint">
+              {t("game.stealsLeft", {
+                mine: round.stealsLeft[seat],
+                theirs: round.stealsLeft[opponentSeat],
+              })}
+            </p>
+          )}
 
-        {myTurn && selected === null && <p className="hint">{t("game.pickACell")}</p>}
+          {myTurn && selected === null && <p className="hint">{t("game.pickACell")}</p>}
 
-        {latestText && (
-          <p className="latest" aria-live="polite">
-            {latestText}
-          </p>
-        )}
-        {error && (
-          <p role="alert" className="error">
-            {error}
-          </p>
-        )}
+          {/* The chat's log shows what happened; this keeps it read out when the chat is closed. */}
+          {latestText && (
+            <p className="visually-hidden" aria-live="polite">
+              {latestText}
+            </p>
+          )}
+          {error && (
+            <p role="alert" className="error">
+              {error}
+            </p>
+          )}
 
-        {playing && round.drawOffer === opponentSeat && (
-          <section className="draw panel" aria-live="polite">
-            <h2>{t("game.drawOffered", { name: nameOf(opponentSeat) })}</h2>
-            <div className="panel-actions">
-              <button
-                type="button"
-                disabled={busy}
-                onClick={() => void act(() => respondToDraw(true))}
-              >
-                {t("game.accept")}
-              </button>
-              <button
-                type="button"
-                disabled={busy}
-                onClick={() => void act(() => respondToDraw(false))}
-              >
-                {t("game.decline")}
-              </button>
-            </div>
-          </section>
-        )}
-        {playing && round.drawOffer === seat && <p className="hint">{t("game.drawWaiting")}</p>}
-        {myTurn && round.canOfferDraw && (
-          <button type="button" disabled={busy} onClick={() => void act(offerDraw)}>
-            {t("game.offerDraw")}
-          </button>
-        )}
-
-        {!playing && (
-          <section className={`result ${resultTone}`} aria-live="polite">
-            {roundText && !seriesText && <h2>{roundText}</h2>}
-            {seriesText && <h2>{seriesText}</h2>}
-            {series.status === "finished" && opponentLeft && (
-              <p>{t("game.opponentLeft", { name: nameOf(opponentSeat) })}</p>
-            )}
-            {series.status === "playing" && nextRoundSeconds !== null && (
-              <p>{t("game.nextRound", { count: nextRoundSeconds })}</p>
-            )}
-            {series.status === "finished" && series.endedBy === "score" && !opponentLeft && (
-              <>
-                {state.rematch.includes(opponentSeat) && !state.rematch.includes(seat) && (
-                  <p>{t("game.rematchAsked", { name: nameOf(opponentSeat) })}</p>
-                )}
-                <button
-                  type="button"
-                  className="primary"
-                  disabled={state.rematch.includes(seat) || busy}
-                  onClick={() => void act(requestRematch)}
-                >
-                  {state.rematch.includes(seat) ? t("game.rematchWaiting") : t("game.rematch")}
-                </button>
-              </>
-            )}
-            {series.status === "finished" && (
-              <button type="button" onClick={() => void leave()}>
-                {t("lobby.back")}
-              </button>
-            )}
-          </section>
-        )}
-
-        {series.status === "playing" &&
-          (confirmForfeit ? (
-            // The question in a box beside the board, like a draw offer.
-            <section className="panel forfeit-panel" aria-labelledby={forfeitTitle}>
-              <h2 id={forfeitTitle}>{t("game.forfeitConfirm")}</h2>
+          {playing && round.drawOffer === opponentSeat && (
+            <section className="draw panel" aria-live="polite">
+              <h2>{t("game.drawOffered", { name: nameOf(opponentSeat) })}</h2>
               <div className="panel-actions">
                 <button
                   type="button"
-                  className="danger"
                   disabled={busy}
-                  onClick={() => void act(forfeitGame)}
+                  onClick={() => void act(() => respondToDraw(true))}
                 >
-                  {t("game.forfeitYes")}
+                  {t("game.accept")}
                 </button>
-                <button ref={keepPlaying} type="button" onClick={() => setConfirmForfeit(false)}>
-                  {t("game.forfeitNo")}
+                <button
+                  type="button"
+                  disabled={busy}
+                  onClick={() => void act(() => respondToDraw(false))}
+                >
+                  {t("game.decline")}
                 </button>
               </div>
             </section>
-          ) : (
-            <button type="button" className="forfeit" onClick={() => setConfirmForfeit(true)}>
-              {t("game.forfeit")}
+          )}
+          {playing && round.drawOffer === seat && <p className="hint">{t("game.drawWaiting")}</p>}
+          {!playing && (
+            <section className={`result ${resultTone}`} aria-live="polite">
+              {roundText && !seriesText && <h2>{roundText}</h2>}
+              {seriesText && <h2>{seriesText}</h2>}
+              {series.status === "finished" && opponentLeft && (
+                <p>{t("game.opponentLeft", { name: nameOf(opponentSeat) })}</p>
+              )}
+              {series.status === "playing" && nextRoundSeconds !== null && (
+                <p>{t("game.nextRound", { count: nextRoundSeconds })}</p>
+              )}
+              {series.status === "finished" && series.endedBy === "score" && !opponentLeft && (
+                <>
+                  {state.rematch.includes(opponentSeat) && !state.rematch.includes(seat) && (
+                    <p>{t("game.rematchAsked", { name: nameOf(opponentSeat) })}</p>
+                  )}
+                  <button
+                    type="button"
+                    className="primary"
+                    disabled={state.rematch.includes(seat) || busy}
+                    onClick={() => void act(requestRematch)}
+                  >
+                    {state.rematch.includes(seat) ? t("game.rematchWaiting") : t("game.rematch")}
+                  </button>
+                </>
+              )}
+              {series.status === "finished" && (
+                <button type="button" onClick={() => void leave()}>
+                  {t("lobby.back")}
+                </button>
+              )}
+            </section>
+          )}
+        </div>
+
+        <ChatPanel lobby={lobby} seat={seat} />
+
+        <div className="side-bottom">
+          {myTurn && round.canOfferDraw && (
+            <button type="button" disabled={busy} onClick={() => void act(offerDraw)}>
+              {t("game.offerDraw")}
             </button>
-          ))}
+          )}
+
+          {series.status === "playing" &&
+            (confirmForfeit ? (
+              // The question in a box beside the board, like a draw offer.
+              <section className="panel forfeit-panel" aria-labelledby={forfeitTitle}>
+                <h2 id={forfeitTitle}>{t("game.forfeitConfirm")}</h2>
+                <div className="panel-actions">
+                  <button
+                    type="button"
+                    className="danger"
+                    disabled={busy}
+                    onClick={() => void act(forfeitGame)}
+                  >
+                    {t("game.forfeitYes")}
+                  </button>
+                  <button ref={keepPlaying} type="button" onClick={() => setConfirmForfeit(false)}>
+                    {t("game.forfeitNo")}
+                  </button>
+                </div>
+              </section>
+            ) : (
+              <button type="button" className="forfeit" onClick={() => setConfirmForfeit(true)}>
+                {t("game.forfeit")}
+              </button>
+            ))}
+        </div>
       </aside>
     </div>
   );

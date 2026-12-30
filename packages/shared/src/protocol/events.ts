@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { ChatEntrySchema, ChatHistorySchema, ChatSendPayloadSchema } from "./chat.js";
 import {
   EmptyPayloadSchema,
   GameAnswerPayloadSchema,
@@ -32,6 +33,7 @@ export const clientEvents = {
   "game:draw-respond": GameDrawRespondPayloadSchema,
   "game:forfeit": EmptyPayloadSchema,
   "game:rematch": EmptyPayloadSchema,
+  "chat:send": ChatSendPayloadSchema,
 } as const;
 
 /** Every event the server can send. */
@@ -41,6 +43,8 @@ export const serverEvents = {
   "game:state": GameStateSchema,
   "game:turn-result": GameTurnResultSchema,
   "game:reveal": GameRevealSchema,
+  "chat:entry": ChatEntrySchema,
+  "chat:history": ChatHistorySchema,
 } as const;
 
 export type ClientEventName = keyof typeof clientEvents;
@@ -74,6 +78,7 @@ export interface ClientAckData {
   "game:draw-respond": undefined;
   "game:forfeit": undefined;
   "game:rematch": undefined;
+  "chat:send": undefined;
 }
 
 /** Event maps in the shape Socket.IO's generics expect. */

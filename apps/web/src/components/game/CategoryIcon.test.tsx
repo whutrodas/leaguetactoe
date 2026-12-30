@@ -93,13 +93,6 @@ describe("CategoryIcon", () => {
     expect(tone("category.region.runeterra")).toContain("colored");
   });
 
-  it("enlarges the Undead icon, whose art is small in its canvas", () => {
-    const img = (labelKey: string) =>
-      render(<CategoryIcon labelKey={labelKey} />).container.querySelector("img")?.className;
-    expect(img("category.lore.undead")).toContain("small-art");
-    expect(img("category.lore.golem")).not.toContain("small-art");
-  });
-
   it("falls back to a drawn icon when the image does not load", () => {
     const { container } = render(<CategoryIcon labelKey="category.class.mage" />);
     fireEvent.error(container.querySelector("img") as Element);

@@ -17,6 +17,12 @@ Each round shows a 3×3 grid. Every row and every column has a category, such as
 - A draw can be offered on your own turn once 3 or fewer cells are empty, or after 8 turns. The turn timer keeps running while the offer is open.
 - Series come in several formats (for example best of 1 or best of 5). Draws don't count toward the score, and every round has a new grid.
 
+### Chat
+
+Every room has a chat, in the waiting room and during the game. It shows what the players write and a log of what happened: plays, wrong answers, timeouts, draw offers, round and series results, and players leaving or coming back. The server writes the log, so both players see the same one, and a player who reconnects gets it back. The room keeps the newest 200 entries (saved with the lobby when `REDIS_URL` is set).
+
+Messages are plain text of up to 200 characters, and a player can send about 6 every 10 seconds. Links are refused. Slurs are replaced with asterisks, using the short lists in `apps/server/src/chat/blocklist.ts`: add words there, per language. A player can mute the other one, which hides their messages on their own screen.
+
 Categories come from several families: attributes (class, lane, range, resource), lore (regions, species), cosmetics (skin lines), pro play (Worlds finals, player champion pools) and kit (abilities such as dashes, shields and global ultimates).
 
 ## Repository layout
